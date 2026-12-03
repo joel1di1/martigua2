@@ -60,6 +60,19 @@ describe 'Selections' do
 
     it { expect(do_delete).to redirect_to(root_path) }
 
+    context 'with turbo_stream' do
+      it 'destroys the selection and returns turbo stream updates' do
+        selection
+        expect do
+          delete section_selection_path(section_id: section.to_param, match_id: match.id, id: selection.id,
+                                        format: :turbo_stream)
+        end.to change(Selection, :count).by(-1)
+        expect(response).to have_http_status(:success)
+        expect(response.media_type).to eq(Mime[:turbo_stream].to_s)
+        expect(response.body).to include('turbo-stream action="update" target="available_players"')
+      end
+    end
+
     context 'when the selection belongs to a match from another section' do
       let(:other_championship) { create(:championship) }
       let(:other_match) { create(:match, championship: other_championship) }

@@ -1,0 +1,31 @@
+= turbo_stream.update "available_players_count" do
+  = "#{@available_players.count} dispos"
+
+= turbo_stream.update "available_players" do
+  - @available_players.each do |player|
+    = render partial: 'selections/player', object: player, locals: { teams_with_matches: @teams_with_matches, selection: nil }
+
+= turbo_stream.update "no_response_players_count" do
+  = "#{@no_response_players.count} sans réponses"
+
+= turbo_stream.update "no_response_players" do
+  - @no_response_players.each do |player|
+    = render partial: 'selections/player', object: player, locals: { teams_with_matches: @teams_with_matches, selection: nil }
+
+= turbo_stream.update "non_available_players_count" do
+  = "#{@non_available_players.count} non dispos"
+
+= turbo_stream.update "non_available_players" do
+  - @non_available_players.each do |player|
+    = render partial: 'selections/player', object: player, locals: { teams_with_matches: @teams_with_matches, selection: nil }
+
+- @teams_with_matches.each do |team, match|
+  - selections = match.selections_for(team).includes(:match, :team, user: %i[match_availabilities user_championship_stats]).sort_by { |s| s.user.short_name }
+  = turbo_stream.update "selection-match-#{match.id}-team-#{team.id}-count" do
+    = " (#{selections.count})"
+  = turbo_stream.update "selection-match-#{match.id}-team-#{team.id}" do
+    - selections.each do |selection|
+      = render partial: 'selections/player', object: selection.user, locals: { teams_with_matches: @teams_with_matches, selection: selection }
+
+= turbo_stream.update "selections_mail_summary" do
+  = render partial: 'selections/mail_summary'

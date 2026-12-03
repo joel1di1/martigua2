@@ -28,7 +28,7 @@ li.p-1.text-sm draggable="true" data-player-id=player.id data-controller=(curren
                 .ml-2.text-red-700.line-through= "🔥#{team.name} "
 
               - else
-                = form_tag selection_section_match_path(current_section, match, user_id: player.id, team_id: team.id), class: 'inline with-waiter ml-2', role: 'form', remote: true do
+                = form_tag selection_section_match_path(current_section, match, user_id: player.id, team_id: team.id), class: 'inline with-waiter ml-2', role: 'form' do
                   - class_color = { \
                     true => 'text-green-700', \
                     false => 'text-red-700 line-through', \
@@ -39,7 +39,7 @@ li.p-1.text-sm draggable="true" data-player-id=player.id data-controller=(curren
 
       - if selection.present? && current_user.coach_of?(current_section)
         .mx-2
-          = form_tag section_selection_path(current_section, selection.match, selection), class: 'inline with-waiter', role: 'form', method: :delete, remote: false do
+          = form_tag section_selection_path(current_section, selection.match, selection), class: 'inline with-waiter', role: 'form', method: :delete do
             button.btn.btn-link.btn-xs type='submit'
               svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"
                 path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"
@@ -48,7 +48,7 @@ li.p-1.text-sm draggable="true" data-player-id=player.id data-controller=(curren
     ul.hidden.absolute.mt-2.w-56.origin-top-right.rounded-md.bg-white.shadow-lg.ring-1.ring-black.ring-opacity-5.focus:outline-hidden aria-labelledby="assign-#{player.id}" data-dropdown-target="menu"
       - teams_with_matches.each do |team, match|
         li.p-1
-          = form_tag selection_section_match_path(current_section, match, user_id: player.id, team_id: team.id), class: 'inline with-waiter', role: 'form', id: "mtp-#{match.id}-#{team.id}-#{player.id}", remote: true do
+          = form_tag selection_section_match_path(current_section, match, user_id: player.id, team_id: team.id), class: 'inline with-waiter', role: 'form', id: "mtp-#{match.id}-#{team.id}-#{player.id}" do
             - class_color = { \
                 true => 'text-green-700', \
                 false => 'text-red-700', \

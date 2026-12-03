@@ -17,8 +17,6 @@ class ApplicationController < ActionController::Base
 
   helper_method :current_section, :origin_path_or
 
-  LOCAL_REFERRER_RE = %r{^(https://www.martigua.org)|(https?://localhost)}
-
   def catch404
     Rails.logger.debug { "404 : #{request.url}" }
     respond_to do |format|
@@ -93,12 +91,9 @@ class ApplicationController < ActionController::Base
     url || fallback
   end
 
+  # url_from keeps the referrer only when it points to this app's host (open-redirect guard)
   def filtered_referrer
-    request.referer if local_referrer?
-  end
-
-  def local_referrer?
-    request.referer && request.referer[LOCAL_REFERRER_RE]
+    url_from(request.referer)
   end
 
   def current_section

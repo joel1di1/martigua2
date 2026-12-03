@@ -1,0 +1,6 @@
+/ Answer of a selection create/destroy: morphs the pool, the changed team columns and the mail summary
+= turbo_stream.replace 'selection-pool', partial: 'selections/pool', method: :morph
+- @teams_with_matches.each do |team, match|
+  - if changed_match_ids.include?(match.id)
+    = turbo_stream.replace selection_column_id(match, team), partial: 'selections/team_column', locals: { team:, match: }, method: :morph
+= turbo_stream.replace 'selection-mail', partial: 'selections/mail', method: :morph

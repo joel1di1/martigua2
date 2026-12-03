@@ -8,7 +8,9 @@
   div class="pointer-events-none fixed inset-0 flex items-end px-4 py-6 sm:items-start sm:p-6"
     div class="flex w-full flex-col items-center space-y-4 sm:items-end"
       - if flash[alert_type].present?
+        / A fresh id per render: the morph inserts a new notice, so its controller connects and shows it
         div{
+          id="flash-#{alert_type}-#{SecureRandom.hex(4)}"
           class="transition transform duration-1000 hidden pointer-events-auto w-full max-w-sm overflow-hidden rounded-lg bg-white shadow-lg ring-1 ring-black ring-opacity-5"
           data-controller="notification"
           data-transition-enter-from="opacity-0 translate-x-6"

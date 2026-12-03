@@ -29,6 +29,21 @@ describe 'Trainings' do
 
       it { expect(response).to have_http_status(:success) }
     end
+
+    # The counts come from PrefetchTrainingData
+    context 'with presence answers' do
+      before do
+        training = create(:training, :futur, with_section: section, with_group: section.group_every_players)
+        create(:user, with_section: section).present_for!(training)
+        create(:user, with_section: section).not_present_for!(training)
+        create(:user).present_for!(training) # not in the training groups: ignored
+        sign_in user, scope: :user
+
+        request
+      end
+
+      it { expect(response.body).to include('1 présents / 1 absents / 1 sans réponse') }
+    end
   end
 
   describe 'GET edit' do

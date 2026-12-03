@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+/* Turbo sets aria-busy on a form while it submits: show the click landed, block double submits */
+form[aria-busy="true"] [type="submit"] {
+  opacity: 0.5;
+  pointer-events: none;
+}

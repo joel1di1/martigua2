@@ -43,6 +43,10 @@ bin/rails db:environment:set RAILS_ENV=development
 bin/rails db:migrate
 ```
 
+Uploaded files (avatars…) of that dump live in the production S3 bucket. To see them, add to your
+`.env` (git-ignored): `ACTIVE_STORAGE_SERVICE=amazon`, `AWS_S3_ACCESS_KEY_ID` and `AWS_S3_SECRET_ACCESS_KEY`.
+Without it, uploads go to `storage/` on disk.
+
 ## Several branches in parallel
 
 ```bash

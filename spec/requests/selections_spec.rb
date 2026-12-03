@@ -60,6 +60,21 @@ describe 'Selections' do
 
     it { expect(do_delete).to redirect_to(root_path) }
 
+    context 'with turbo_stream' do
+      let(:team) { section.teams.first }
+      let(:match) { create(:match, championship:, day:, local_team: team) }
+      let(:selection) { create(:selection, match:, team:) }
+
+      it 'morphs the pool, the team column and the mail summary' do
+        delete section_selection_path(section_id: section.to_param, match_id: match.id, id: selection.id,
+                                      format: :turbo_stream)
+
+        expect(response.media_type).to eq('text/vnd.turbo-stream.html')
+        expect(response.body).to include('target="selection-pool"', "target=\"selection-team-#{match.id}-#{team.id}\"",
+                                         'target="selection-mail"')
+      end
+    end
+
     context 'when the selection belongs to a match from another section' do
       let(:other_championship) { create(:championship) }
       let(:other_match) { create(:match, championship: other_championship) }

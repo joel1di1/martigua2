@@ -36,3 +36,4 @@ RSpec/IndexedLet:
 Metrics/BlockLength:
   Exclude:
     - "config/environments/*.rb"
+    - "db/seeds.rb"

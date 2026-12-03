@@ -6,8 +6,10 @@
 - original_user = impersonation_original_user
 - user_options = options_for_select(SwitchUser.all_users.map { |record| [record.label, record.scope_id] }, "user_#{current_user.id}")
 
+/ data-turbo=false on the switch and the way back: a session change reloads the whole page,
+  so no JS state (open menus, widgets) carries over from the previous account.
 div id="switch-user-widget" class="border-t border-gray-200 px-4 py-2"
-  = form_with url: switch_user_path, method: :get, data: { controller: "auto-submit", auto_submit_delay_value: 0 } do
+  = form_with url: switch_user_path, method: :get, data: { controller: "auto-submit", auto_submit_delay_value: 0, turbo: false } do
     / No impersonation in progress: remember the current account so we can come back to it.
     / While impersonating, remember is not sent, so the original admin is never overwritten.
     - if original_user.blank?
@@ -25,4 +27,4 @@ div id="switch-user-widget" class="border-t border-gray-200 px-4 py-2"
       id: "switch-user-back",
       class: "mt-2 block rounded-md bg-gray-100 px-4 py-2 text-sm text-gray-700 whitespace-nowrap hover:bg-gray-200",
       role: "menuitem", tabindex: "-1",
-      data: { turbo_prefetch: false }
+      data: { turbo_prefetch: false, turbo: false }

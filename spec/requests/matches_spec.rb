@@ -128,6 +128,34 @@ describe 'Matches' do
       it { expect { do_request }.to change(Selection, :count).by(1) }
     end
 
+    context 'with turbo_stream' do
+      let(:format) { :turbo_stream }
+
+      it 'creates the selection and morphs the pool and the mail summary' do
+        expect { do_request }.to change(Selection, :count).by(1)
+        expect(response.media_type).to eq('text/vnd.turbo-stream.html')
+        expect(response.body).to include('target="selection-pool"', 'target="selection-mail"', 'method="morph"')
+      end
+    end
+
+    context 'with turbo_stream when the player is already selected in another match of the day' do
+      let(:format) { :turbo_stream }
+      let(:section_team) { create(:team, with_section: section, enrolled_in: championship) }
+      let(:other_team) { create(:team, with_section: section, enrolled_in: championship) }
+      let(:match) { create(:match, championship:, local_team: section_team) }
+      let(:other_match) { create(:match, championship:, day: match.day, local_team: other_team) }
+      let(:params) { { user_id: user.id, team_id: section_team.id } }
+
+      before { create(:selection, match: other_match, team: other_team, user:) }
+
+      it 'moves the selection and morphs both team columns' do
+        expect { do_request }.not_to change(Selection, :count)
+        expect(Selection.find_by!(user:).match).to eq(match)
+        expect(response.body).to include("target=\"selection-team-#{match.id}-#{section_team.id}\"",
+                                         "target=\"selection-team-#{other_match.id}-#{other_team.id}\"")
+      end
+    end
+
     context 'when user_id belongs to a user from another section' do
       let(:format) { :json }
       let(:other_user) { create(:user, with_section: create(:section)) }

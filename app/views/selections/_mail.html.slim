@@ -1,0 +1,23 @@
+.select-all id="selection-mail"
+  - @teams_with_matches.each do |team, match|
+    - selections = match.selections_for(team).includes(:user).sort{|a, b| a.user.short_name <=> b.user.short_name}
+    p.py-4
+      h3.text-xl= team.name
+      'Match :
+      strong= "#{match.local_team.name} - #{match.visitor_team.name}"
+      br
+      'Début du Match :
+      strong= match.date
+      - if match.meeting_datetime
+        br
+        'Rendez-vous :
+        strong= match.meeting_datetime.to_fs(:short)
+      br
+      'Lieu :
+      strong
+        = render partial: 'locations/gmaps_link', locals: { location: match.location }
+
+    p.py-4
+      = "Composition (#{selections.size}) : "
+      strong
+        = selections.map(&:user).map(&:short_name).join(', ')

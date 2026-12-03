@@ -19,10 +19,23 @@ export default class extends Controller {
       this.observer.observe(this.element, { childList: true })
     })
     this.observer.observe(this.element, { childList: true })
+
+    // A morph refresh drops Tom Select's generated DOM without reconnecting this controller
+    this.rebuildAfterMorph = () => this.#rebuild()
+    window.addEventListener("turbo:morph", this.rebuildAfterMorph)
   }
 
   disconnect() {
+    window.removeEventListener("turbo:morph", this.rebuildAfterMorph)
     this.observer?.disconnect()
     this.tomSelect?.destroy()
+  }
+
+  // destroy() restores the options captured at init: keep the server's morphed ones
+  #rebuild() {
+    const options = [ ...this.element.children ].map(node => node.cloneNode(true))
+    this.disconnect()
+    this.element.replaceChildren(...options)
+    this.connect()
   }
 }

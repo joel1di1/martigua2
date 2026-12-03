@@ -1,0 +1,15 @@
+- selections = match.selections_for(team).includes(:match).includes(:team).includes(user: [:match_availabilities, :user_championship_stats]).sort{|a, b| a.user.short_name <=> b.user.short_name}
+div id=selection_column_id(match, team) data-selection-target="list"
+  .overflow-hidden.shadow-sm.shadow-sky-600.ring-1.ring-black.ring-opacity-5.rounded-xs data-match_id=match.id data-team_id=team.id
+    .bg-sky-600.p-1.text-white.text-center
+      strong= team.name
+      |  (
+      span data-selection-counter=true = selections.count
+      | )
+      .text-center
+        = link_to section_match_path(current_section, match) do
+          em= "#{match.local_team.name} - #{match.visitor_team.name}"
+          p= match.date
+    ul.divide-y.divide-sky-600 id="selection-match-#{match.id}" data-selection-items=true
+      - selections.each do |selection|
+        = render partial: 'selections/player', object: selection.user, locals: { teams_with_matches: @teams_with_matches, selection: selection, display_teams: false}

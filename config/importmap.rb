@@ -7,13 +7,6 @@ pin '@hotwired/turbo-rails', to: 'turbo.min.js', preload: true
 pin '@hotwired/stimulus', to: '@hotwired--stimulus.js' # @3.2.2
 pin '@hotwired/stimulus-loading', to: 'stimulus-loading.js', preload: true
 pin_all_from 'app/javascript/controllers', under: 'controllers'
-pin 'react' # @19.2.0
-pin '@headlessui/react', to: 'https://ga.jspm.io/npm:@headlessui/react@1.7.2/dist/headlessui.esm.js'
-pin 'process', to: 'https://ga.jspm.io/npm:@jspm/core@2.0.0-beta.26/nodelibs/browser/process-production.js'
-pin 'react-dom' # @19.2.0
-pin 'scheduler' # @0.27.0
-pin '@heroicons/react/solid', to: 'https://ga.jspm.io/npm:@heroicons/react@2.0.11/solid/index.js'
-pin 'el-transition', to: 'https://ga.jspm.io/npm:el-transition@0.0.7/index.js'
 pin 'trix'
 pin '@rails/actiontext', to: 'actiontext.js'
 pin 'webpush', to: 'webpush.js'

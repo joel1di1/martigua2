@@ -11,16 +11,12 @@ class Team < ApplicationRecord
 
   validates :name, presence: true
 
+  # [team, match] for each section team playing that day; a team playing twice gets its last match
   def self.team_with_match_on(day, section)
-    section_teams = section.teams
-    day_teams = day.matches.includes(:local_team, :visitor_team, :location).map(&:teams).flatten
-    teams = section_teams & day_teams
-    teams.map do |team|
-      match = nil
-      day.matches.each do |m|
-        match = m if m.teams.include? team
-      end
-      [team, match]
+    matches = day.matches.includes(:local_team, :visitor_team, :location, :championship).to_a
+    section.teams.to_a.uniq.filter_map do |team|
+      match = matches.rfind { |m| [m.local_team_id, m.visitor_team_id].include?(team.id) }
+      [team, match] if match
     end
   end
 

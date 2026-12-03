@@ -2,6 +2,10 @@ title Martigua
 meta name="viewport" content="width=device-width,initial-scale=1"
 = csrf_meta_tags
 = csp_meta_tag
+/ An action redirecting back to the page it came from (redirect_with) morphs the changed
+  nodes and keeps the scroll position.
+meta name="turbo-refresh-method" content="morph"
+meta name="turbo-refresh-scroll" content="preserve"
 meta name="vapid-public-key" content=ENV.fetch('VAPID_PUBLIC_KEY', 'BHgdMBM2bvdF6k4lkgInRs4QgeBzXohkaO6nOWMdQQji1PLggxT4hDCT02ZJqB6BG-lwUvnkqLZoL2OBnGCZZ6Q=')
 
 / Propshaft has no require_tree, so every stylesheet is linked explicitly, in the order
@@ -10,12 +14,14 @@ meta name="vapid-public-key" content=ENV.fetch('VAPID_PUBLIC_KEY', 'BHgdMBM2bvdF
 - stylesheets = local_assigns.fetch(:legacy_css, true) ? %w[trix actiontext legacy application tailwind] : %w[trix actiontext application tailwind]
 = stylesheet_link_tag(*stylesheets, "data-turbo-track": "reload")
 
-script src="https://js.sentry-cdn.com/5ece076e22c84413bdaa2ee34bf6a9db.min.js" crossorigin="anonymous"
+/ defer: first paint waits on nothing; errors thrown before the loader runs go unreported.
+script src="https://js.sentry-cdn.com/5ece076e22c84413bdaa2ee34bf6a9db.min.js" crossorigin="anonymous" defer=true
 
 
 = javascript_importmap_tags
 
-link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet"
+/ Same version as the tom-select pin in config/importmap.rb
+link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet"
 link rel="manifest" href="/manifest.json"
 link rel="author" href="/humans.txt"
 

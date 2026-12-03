@@ -1,0 +1,26 @@
+div id="selection-pool"
+  .grid.grid-cols-1.gap-4
+    .overflow-hidden.shadow-sm.shadow-green-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-selection-target="list" data-controller="dropdown" data-dropdown-open-value=(params['showAvailables'] || "true") data-dropdown-url-param-value="showAvailables"
+      .bg-green-200.p-1 aria-expanded="true"
+        button.w-full data-action="dropdown#toggle"
+          span> data-selection-counter=true = @available_players.count
+          | dispos
+      ul#available_players.divide-y.divide-green-200 data-dropdown-target="menu" data-selection-keep-class=true class=(params['showAvailables']=='false' && 'hidden')
+        - @available_players.each do |player|
+          = render partial: 'selections/player', object: player, locals: {teams_with_matches: @teams_with_matches, selection: nil, display_teams: true}
+    .overflow-hidden.shadow-sm.shadow-yellow-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-selection-target="list" data-controller="dropdown" data-dropdown-open-value=(params['showNoAnswer'] || "false") data-dropdown-url-param-value="showNoAnswer"
+      .bg-yellow-200.p-1 aria-expanded="true"
+        button.w-full data-action="dropdown#toggle"
+          span> data-selection-counter=true = @no_response_players.count
+          | sans réponses
+      ul#no_response_players.divide-y.divide-yellow-200 data-dropdown-target="menu" data-selection-keep-class=true class=(params['showNoAnswer']!='true' && 'hidden')
+        - @no_response_players.each do |player|
+          = render partial: 'selections/player', object: player, locals: {teams_with_matches: @teams_with_matches, selection: nil, display_teams: true}
+    .overflow-hidden.shadow-sm.shadow-red-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-selection-target="list" data-controller="dropdown" data-dropdown-open-value=(params['showNotAvailable'] || "false") data-dropdown-url-param-value="showNotAvailable"
+      .bg-red-200.p-1 aria-expanded="true"
+        button.w-full data-action="dropdown#toggle"
+          span> data-selection-counter=true = @non_available_players.count
+          | non dispos
+      ul#non_available_players.hidden.divide-y.divide-red-200 data-dropdown-target="menu" data-selection-keep-class=true class=(params['showNotAvailable']!='true' && 'hidden')
+        - @non_available_players.each do |player|
+          = render partial: 'selections/player', object: player, locals: {teams_with_matches: @teams_with_matches, selection: nil, display_teams: true}

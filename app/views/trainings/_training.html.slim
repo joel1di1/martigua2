@@ -32,7 +32,10 @@ li.block.p-1.md:p-2 class=(training.cancelled? ? 'bg-red-200 hover:bg-red-300' :
       .flex.flex-col.items-center.md:items-end
         - if !training.cancelled?
           .flex.flex-row-reverse
-            = render partial: 'matches/presences', locals: {link_url: section_training_path(training, section_id: current_section.to_param), nb_presents: training.nb_presents, nb_not_presents: training.nb_not_presents, nb_no_response: training.nb_presence_not_set}
+            - if defined?(@nb_presents) && @nb_presents
+              = render partial: 'matches/presences', locals: {link_url: section_training_path(training, section_id: current_section.to_param), nb_presents: @nb_presents[training] || 0, nb_not_presents: @nb_not_presents[training] || 0, nb_no_response: @nb_no_response[training]}
+            - else
+              = render partial: 'matches/presences', locals: {link_url: section_training_path(training, section_id: current_section.to_param), nb_presents: training.nb_presents, nb_not_presents: training.nb_not_presents, nb_no_response: training.nb_presence_not_set}
 
           - if current_user.player_of?(current_section)
             .flex.flex-row-reverse.mt-2

@@ -16,6 +16,7 @@ class SelectionsController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream do
+        @moved_player_id = @selection.user_id
         load_selection_board(day)
         render 'selections/board_update'
       end

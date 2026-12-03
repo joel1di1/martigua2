@@ -128,6 +128,7 @@ describe 'Matches' do
           expect(response.media_type).to eq(Mime[:turbo_stream].to_s)
           expect(response.body).to include('turbo-stream action="update" target="available_players"')
           expect(response.body).to include("target=\"selection-match-#{match.id}-team-#{local_team.id}\"")
+          expect(response.body).to include('animate-selection-highlight')
         end
       end
     end

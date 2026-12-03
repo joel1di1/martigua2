@@ -71,6 +71,7 @@ class MatchesController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream do
+        @moved_player_id = @user.id
         load_selection_board(@match.day)
         render 'selections/board_update'
       end

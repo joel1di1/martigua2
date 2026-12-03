@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@keyframes selection-highlight {
+  from {
+    background-color: rgb(224 231 255);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.animate-selection-highlight {
+  animation: selection-highlight 0.8s ease-out;
+}

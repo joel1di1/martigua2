@@ -1,6 +1,8 @@
 / text-green-600 text-red-600
 
-li.p-1.text-sm draggable="true" data-player-id=player.id data-controller=(current_user.coach_of?(current_section) && "dropdown")
+- row_classes = 'p-1 text-sm transition-opacity has-[form[aria-busy=true]]:opacity-50 has-[form[aria-busy=true]]:animate-pulse has-[form[aria-busy=true]]:pointer-events-none'
+- row_classes = "#{row_classes} animate-selection-highlight" if @moved_player_id == player.id
+li class=row_classes draggable="true" data-player-id=player.id data-controller=(current_user.coach_of?(current_section) && "dropdown")
   .flex.justify-between.content-center
     .flex.flex-row
       button.justify-between id="assign-#{player.id}" type="button" aria-haspopup="true" aria-expanded="false" data-action=(current_user.coach_of?(current_section) && "dropdown#toggle click@window->dropdown#hide")

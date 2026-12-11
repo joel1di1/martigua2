@@ -81,7 +81,7 @@ jobs:
         uses: ./.github/actions/install-libvips
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
         with:
           bundler-cache: true
 
@@ -97,7 +97,7 @@ jobs:
       # The runner image already ships Google Chrome (needed if changed specs
       # include system specs); only chromedriver is set up.
       - name: Set up chromedriver
-        uses: nanasess/setup-chromedriver@e913548694400f275b4070efcd90f47dbbc8914c # v3
+        uses: nanasess/setup-chromedriver@7e553dedcb968f1fde07d1566c39f3f97ea60b5b # v3
 
       - name: Check spec relevance
         run: bin/check-spec-relevance "origin/$BASE_REF"

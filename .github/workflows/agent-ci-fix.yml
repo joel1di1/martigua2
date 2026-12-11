@@ -77,7 +77,7 @@ jobs:
             | tail -n 300 > failed.log
           wc -l failed.log
 
-      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
         if: steps.pr.outputs.number != '' && fromJSON(steps.pr.outputs.attempts) < fromJSON(env.MAX_ATTEMPTS)
         with:
           ruby-version: .ruby-version

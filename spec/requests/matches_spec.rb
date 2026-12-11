@@ -118,6 +118,19 @@ describe 'Matches' do
 
         it { expect(response).to have_http_status(:created) }
       end
+
+      context 'with turbo_stream' do
+        let(:format) { :turbo_stream }
+        let(:local_team) { create(:team, with_section: section) }
+
+        it 'returns turbo stream updates for the selection board' do
+          expect(response).to have_http_status(:success)
+          expect(response.media_type).to eq(Mime[:turbo_stream].to_s)
+          expect(response.body).to include('turbo-stream action="update" target="available_players"')
+          expect(response.body).to include("target=\"selection-match-#{match.id}-team-#{local_team.id}\"")
+          expect(response.body).to include('animate-selection-highlight')
+        end
+      end
     end
 
     context 'with json' do

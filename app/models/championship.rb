@@ -22,10 +22,10 @@ class Championship < ApplicationRecord
   after_initialize :init
   before_save :extract_competition_key
 
-  def self.create_from_ffhb!(type_competition:, code_comite:, code_competition:, phase_id:, code_pool:, team_links:, linked_calendar: nil) # rubocop:disable Metrics/ParameterLists
+  def self.create_from_ffhb!(code_comite:, code_competition:, code_pool:, team_links:, linked_calendar: nil)
     championship =
-      FfhbService.instance.build_championship(type_competition:, code_comite: code_comite.to_i, code_competition:,
-                                              phase_id:, code_pool:, team_links:, linked_calendar:)
+      FfhbService.instance.build_championship(code_comite: code_comite.to_i, code_competition:, code_pool:,
+                                              team_links:, linked_calendar:)
 
     championship.save!
     championship
@@ -137,14 +137,5 @@ class Championship < ApplicationRecord
   def extract_competition_key
     parts = ffhb_key.to_s.split
     self.competition_key = parts[2] if parts.size >= 3
-  end
-
-  def find_match_by_team_names(event_team_names)
-    match_teams =
-      event_team_names.map do |team_name|
-        enrolled_team_championships.find { |enrolled_team| enrolled_team.enrolled_name == team_name }
-      end.map(&:team)
-
-    matches.find { |match| match.local_team == match_teams.first && match.visitor_team == match_teams.second }
   end
 end

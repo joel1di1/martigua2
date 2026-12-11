@@ -2,6 +2,7 @@
 
 class MatchesController < ApplicationController
   include PrefetchMatchData
+  include PrefetchSelectionData
 
   before_action :find_championship_for_match, only: %i[edit create update]
   before_action :find_match_by_id, only: %i[show edit update destroy selection invitations]
@@ -69,25 +70,10 @@ class MatchesController < ApplicationController
     @selection = Selection.create! user: @user, team:, match: @match
 
     respond_to do |format|
-      format.js do
-        @players_target = "selection-match-#{@match.id}"
-        @teams_with_matches = Team.team_with_match_on(@match.day, current_section)
-        @availabilities_by_user_and_match = {}
-        player = @user
-        @availabilities_by_user_and_match[player.id] = {}
-
-        matches = @match.day.matches
-        matches.each { |match| @availabilities_by_user_and_match[player.id][match.id] = nil }
-
-        availabilities = MatchAvailability.includes(:user).where(match: matches, user: @user)
-        availabilities.each do |availability|
-          if @availabilities_by_user_and_match[availability.user_id]
-            @availabilities_by_user_and_match[availability.user_id][availability.match_id] =
-              availability.available
-          end
-        end
-        @last_trainings ||= Training.of_section(current_section).with_start_between(2.months.ago,
-                                                                                    6.hours.from_now).last(10)
+      format.turbo_stream do
+        @moved_player_id = @user.id
+        load_selection_board(@match.day)
+        render 'selections/board_update'
       end
       format.html { redirect_with(fallback: section_match_path(current_section, @match)) }
       format.json { render json: {}, status: :created }

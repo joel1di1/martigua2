@@ -23,29 +23,8 @@ div class="sm:flex sm:items-center mb-5"
         div
           '1) Copie le texte qui s'affiche en dessous
           hr
-          .select-all
-            - @teams_with_matches.each do |team, match|
-              - selections = match.selections_for(team).includes(:user).sort{|a, b| a.user.short_name <=> b.user.short_name}
-              p.py-4
-                h3.text-xl= team.name
-                'Match :
-                strong= "#{match.local_team.name} - #{match.visitor_team.name}"
-                br
-                'Début du Match :
-                strong= match.date
-                - if match.meeting_datetime
-                  br
-                  'Rendez-vous :
-                  strong= match.meeting_datetime.to_fs(:short)
-                br
-                'Lieu :
-                strong
-                  = render partial: 'locations/gmaps_link', locals: { location: match.location }
-
-              p.py-4
-                = "Composition (#{selections.size}) : "
-                strong
-                  = selections.map(&:user).map(&:short_name).join(', ')
+          #selections_mail_summary.select-all
+            = render partial: 'selections/mail_summary'
 
           hr
         p
@@ -64,40 +43,41 @@ div class="sm:flex sm:items-center mb-5"
   .grid class="grid-cols-1 md:grid-cols-#{grid_col_number} gap-4" data-controller="drag-item" data-action="dragstart->drag-item#dragstart dragover->drag-item#dragover dragenter->drag-item#dragenter drop->drag-item#drop dragend->drag-item#dragend"
     div
       .grid.grid-cols-1.gap-4
-        .overflow-hidden.shadow-sm.shadow-green-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-controller="dropdown" data-dropdown-open-value=(params['showAvailables'] || "true") data-dropdown-url-param-value="showAvailables"
+        .overflow-hidden.shadow-sm.shadow-green-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-controller="dropdown" data-dropdown-open-value=(params['showAvailables'] || "true")
           .bg-green-200.p-1 aria-expanded="true"
             button.w-full data-action="dropdown#toggle"
-              = "#{@available_players.count} dispos"
+              span#available_players_count= "#{@available_players.count} dispos"
           ul#available_players.divide-y.divide-green-200 data-dropdown-target="menu" class=(params['showAvailables']=='false' && 'hidden')
             - @available_players.each do |player|
-              = render partial: 'player', object: player, locals: {teams_with_matches: @teams_with_matches, selection: nil, display_teams: true}
-        .overflow-hidden.shadow-sm.shadow-yellow-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-controller="dropdown" data-dropdown-open-value=(params['showNoAnswer'] || "false") data-dropdown-url-param-value="showNoAnswer"
+              = render partial: 'player', object: player, locals: { teams_with_matches: @teams_with_matches, selection: nil }
+        .overflow-hidden.shadow-sm.shadow-yellow-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-controller="dropdown" data-dropdown-open-value=(params['showNoAnswer'] || "false")
           .bg-yellow-200.p-1 aria-expanded="true"
             button.w-full data-action="dropdown#toggle"
-              = "#{@no_response_players.count} sans réponses"
+              span#no_response_players_count= "#{@no_response_players.count} sans réponses"
           ul#no_response_players.divide-y.divide-yellow-200 data-dropdown-target="menu" class=(params['showNoAnswer']!='true' && 'hidden')
             - @no_response_players.each do |player|
-              = render partial: 'player', object: player, locals: {teams_with_matches: @teams_with_matches, selection: nil, display_teams: true}
-        .overflow-hidden.shadow-sm.shadow-red-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-controller="dropdown" data-dropdown-open-value=(params['showNotAvailable'] || "false") data-dropdown-url-param-value="showNotAvailable"
+              = render partial: 'player', object: player, locals: { teams_with_matches: @teams_with_matches, selection: nil }
+        .overflow-hidden.shadow-sm.shadow-red-200.ring-1.ring-black.ring-opacity-5.rounded-xs data-controller="dropdown" data-dropdown-open-value=(params['showNotAvailable'] || "false")
           .bg-red-200.p-1 aria-expanded="true"
             button.w-full data-action="dropdown#toggle"
-              = "#{@non_available_players.count} non dispos"
-          ul#non_available_players.hidden.divide-y.divide-red-200 data-dropdown-target="menu" class=(params['showNotAvailable']!='true' && 'hidden')
+              span#non_available_players_count= "#{@non_available_players.count} non dispos"
+          ul#non_available_players.divide-y.divide-red-200 data-dropdown-target="menu" class=(params['showNotAvailable']!='true' && 'hidden')
             - @non_available_players.each do |player|
-              = render partial: 'player', object: player, locals: {teams_with_matches: @teams_with_matches, selection: nil, display_teams: true}
+              = render partial: 'player', object: player, locals: { teams_with_matches: @teams_with_matches, selection: nil }
 
     - @teams_with_matches.each do |team, match|
-      - selections = match.selections_for(team).includes(:match).includes(:team).includes(user: [:match_availabilities, :user_championship_stats]).sort{|a, b| a.user.short_name <=> b.user.short_name}
+      - selections = match.selections_for(team).includes(:match, :team, user: %i[match_availabilities user_championship_stats]).sort_by { |s| s.user.short_name }
       div
         .overflow-hidden.shadow-sm.shadow-sky-600.ring-1.ring-black.ring-opacity-5.rounded-xs data-match_id=match.id data-team_id=team.id
           .bg-sky-600.p-1.text-white.text-center
             strong= team.name
-            = " (#{selections.count})"
+            span id="selection-match-#{match.id}-team-#{team.id}-count"
+              = " (#{selections.count})"
             .text-center
               = link_to section_match_path(current_section, match) do
                 em= "#{match.local_team.name} - #{match.visitor_team.name}"
                 p= match.date
-          ul.divide-y.divide-sky-600 id="selection-match-#{match.id}"
+          ul.divide-y.divide-sky-600 id="selection-match-#{match.id}-team-#{team.id}"
             - selections.each do |selection|
-              = render partial: 'player', object: selection.user, locals: { teams_with_matches: @teams_with_matches, selection: selection, display_teams: false}
+              = render partial: 'player', object: selection.user, locals: { teams_with_matches: @teams_with_matches, selection: selection }
 

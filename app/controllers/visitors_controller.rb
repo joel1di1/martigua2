@@ -15,7 +15,7 @@ class VisitorsController < ApplicationController
     @tarifs = EditorialContent.load('tarifs')
     @partners = EditorialContent.load('partenaires')
     @agenda_items = EditorialAgenda.upcoming_items(limit: 8)
-    @latest_articles = defined?(NewsArticle) ? NewsArticle.published.limit(4) : []
+    @latest_articles = NewsArticle.published.with_attached_photo.limit(4)
   end
 
   def privacy; end

@@ -18,7 +18,7 @@ div class="flex flex-wrap items-center justify-between gap-4 mb-6"
           div class="min-w-0 flex-1"
             h2 class="text-sm font-semibold text-gray-900 truncate" = article.title
             p class="text-xs text-gray-500 mt-0.5"
-              = [article.category, l(article.published_at.to_date, format: :long), truncate(article.body, length: 90)].compact_blank.join(' · ')
+              = [article.category, l(article.published_at.to_date, format: :long), truncate(article.body, length: 90, escape: false)].compact_blank.join(' · ')
         div class="flex items-center gap-2 shrink-0"
           = link_to 'Voir', news_article_path(article), class: 'rounded-md border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50'
           = link_to 'Modifier', edit_editorial_news_article_path(article), class: 'rounded-md border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50'

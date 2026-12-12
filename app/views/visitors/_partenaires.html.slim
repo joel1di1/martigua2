@@ -9,13 +9,13 @@ section id="partenaires" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-
         - if partner['url'].present?
           = link_to partner['url'], target: '_blank', rel: 'noopener', title: partner['name'], class: card_classes do
             - if partner['logo'].present?
-              = image_tag partner['logo'], alt: partner['name'], class: 'max-h-full max-w-full object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all', loading: 'lazy'
+              = image_tag partner['logo'], alt: partner['name'], class: 'h-full w-full object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all'
             - else
               span class="font-bold text-neutral-700 text-sm" = partner['name']
         - else
           div class=card_classes title=partner['name']
             - if partner['logo'].present?
-              = image_tag partner['logo'], alt: partner['name'], class: 'max-h-full max-w-full object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all', loading: 'lazy'
+              = image_tag partner['logo'], alt: partner['name'], class: 'h-full w-full object-contain grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all'
             - else
               span class="font-bold text-neutral-700 text-sm" = partner['name']
 

@@ -16,7 +16,7 @@ section id="bureau" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-1
         article class="rounded-xl border border-[#D6D6CF] bg-white p-7 text-center shadow-xs hover:border-[#F5C800] transition-colors"
           - if member['image'].present?
             div class="mx-auto mb-4 h-20 w-20 rounded-full overflow-hidden border-[3px] #{is_president ? 'border-[#F5C800] shadow-md' : 'border-neutral-200'}"
-              = image_tag member['image'], alt: "#{member['first_name']} #{member['last_name']}", class: 'h-full w-full object-cover', loading: 'lazy'
+              = image_tag member['image'], alt: "#{member['first_name']} #{member['last_name']}", class: 'h-full w-full object-cover'
           - else
             div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full text-2xl font-extrabold #{is_president ? 'text-[#0D0D0D]' : 'text-white'}" style="background-color: #{bg_color}"
               = initials_str

@@ -18,10 +18,11 @@ RSpec.describe 'Contacts' do
       }
     end
 
-    it 'enqueues a contact email via ActionMailer and redirects with notice' do
+    it 'persists the contact message, enqueues a contact email, and redirects with notice' do
       expect do
         post contact_path, params: valid_params
-      end.to have_enqueued_mail(ContactMailer, :contact_email)
+      end.to change(ContactMessage, :count).by(1)
+         .and have_enqueued_mail(ContactMailer, :contact_email)
 
       expect(response).to redirect_to(root_path(anchor: 'contact'))
       expect(flash[:notice]).to be_present

@@ -141,6 +141,11 @@ Rails.application.routes.draw do
     resources :news_articles, path: 'actualites', except: %i[show]
     resources :club_events, path: 'events', except: %i[show]
     resources :club_announcements, path: 'announcements', except: %i[show]
+    resources :contact_messages, path: 'messages', only: %i[index destroy] do
+      member do
+        patch :mark_handled
+      end
+    end
   end
 
   # Reachable at /up, returns 200 when the app boots with no exceptions, 500 otherwise.

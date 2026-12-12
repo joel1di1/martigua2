@@ -686,6 +686,43 @@ ALTER SEQUENCE public.clubs_id_seq OWNED BY public.clubs.id;
 
 
 --
+-- Name: contact_messages; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.contact_messages (
+    id bigint NOT NULL,
+    first_name character varying,
+    last_name character varying,
+    email character varying NOT NULL,
+    subject character varying NOT NULL,
+    body text NOT NULL,
+    handled_at timestamp(6) without time zone,
+    handled_by_id bigint,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: contact_messages_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.contact_messages_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: contact_messages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.contact_messages_id_seq OWNED BY public.contact_messages.id;
+
+
+--
 -- Name: days; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3434,6 +3471,13 @@ ALTER TABLE ONLY public.clubs ALTER COLUMN id SET DEFAULT nextval('public.clubs_
 
 
 --
+-- Name: contact_messages id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contact_messages ALTER COLUMN id SET DEFAULT nextval('public.contact_messages_id_seq'::regclass);
+
+
+--
 -- Name: days id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -4102,6 +4146,14 @@ ALTER TABLE ONLY public.club_events
 
 ALTER TABLE ONLY public.clubs
     ADD CONSTRAINT clubs_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: contact_messages contact_messages_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contact_messages
+    ADD CONSTRAINT contact_messages_pkey PRIMARY KEY (id);
 
 
 --
@@ -4921,6 +4973,27 @@ CREATE INDEX index_club_events_on_author_id ON public.club_events USING btree (a
 --
 
 CREATE INDEX index_club_events_on_starts_at ON public.club_events USING btree (starts_at);
+
+
+--
+-- Name: index_contact_messages_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_contact_messages_on_created_at ON public.contact_messages USING btree (created_at);
+
+
+--
+-- Name: index_contact_messages_on_handled_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_contact_messages_on_handled_at ON public.contact_messages USING btree (handled_at);
+
+
+--
+-- Name: index_contact_messages_on_handled_by_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_contact_messages_on_handled_by_id ON public.contact_messages USING btree (handled_by_id);
 
 
 --
@@ -6131,6 +6204,14 @@ ALTER TABLE ONLY public.player_match_stats
 
 
 --
+-- Name: contact_messages fk_rails_57eaaa051a; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contact_messages
+    ADD CONSTRAINT fk_rails_57eaaa051a FOREIGN KEY (handled_by_id) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
 -- Name: math_trainer_answers fk_rails_5a2d47b89b; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -6513,6 +6594,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261212004111'),
 ('20261212003923'),
 ('20261212003708'),
 ('20261212003419'),

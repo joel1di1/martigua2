@@ -1,4 +1,4 @@
-- if user_signed_in?
+- if user_signed_in? && editorial_site_enabled?
   - unseen = ClubAnnouncement.unseen_for(current_user)
   - if unseen.present?
     div class="bg-[#F5C800] text-[#0D0D0D] px-4 py-3 shadow-sm" role="region" aria-label="Annonce du club"

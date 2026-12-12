@@ -1,0 +1,24 @@
+= render 'editorial/nav'
+
+div class="mb-6"
+  h1 class="text-2xl font-bold text-gray-900" Droits Communication / Éditorial
+  p class="text-sm text-gray-500 mt-1"
+    | Les membres listés ci-dessous peuvent gérer les actualités, événements, annonces, documents et messages reçus — sans aucun droit d'administration sur les sections ou les matchs.
+
+div class="rounded-xl border border-gray-200 bg-white p-5 mb-6"
+  h2 class="text-sm font-bold text-gray-900 mb-3" Ajouter un membre à l'équipe communication
+  = form_with url: editorial_roles_path, method: :post, class: 'flex flex-wrap items-center gap-3' do |f|
+    = f.select :user_id, @available_users.map { |u| [u.full_name_with_email, u.id] }, { prompt: 'Choisir un membre…' }, required: true, class: 'min-w-72 flex-1 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm'
+    = f.submit 'Accorder les droits', class: 'rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 cursor-pointer'
+
+- if @roles.present?
+  div class="overflow-hidden rounded-xl border border-gray-200 bg-white divide-y divide-gray-200"
+    - @roles.each do |role|
+      div class="flex flex-wrap items-center justify-between gap-4 p-4"
+        div
+          p class="text-sm font-semibold text-gray-900" = role.user.full_name_with_email
+          p class="text-xs text-gray-500" = "Rôle : communication (#{role.club.name})"
+        = button_to 'Retirer', editorial_role_path(role), method: :delete, data: { turbo_confirm: 'Retirer les droits communication à ce membre ?' }, class: 'rounded-md border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 cursor-pointer'
+- else
+  div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500"
+    | Aucun membre n'a encore le rôle communication.

@@ -146,6 +146,7 @@ Rails.application.routes.draw do
         patch :mark_handled
       end
     end
+    resources :roles, only: %i[index create destroy]
   end
 
   # Reachable at /up, returns 200 when the app boots with no exceptions, 500 otherwise.

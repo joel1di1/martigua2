@@ -3,9 +3,11 @@
 class VisitorsController < ApplicationController
   skip_before_action :authenticate_user!
 
-  layout 'public', only: %i[index]
+  layout :visitors_layout, only: %i[index]
 
   def index
+    return render_legacy_home unless editorial_site_enabled?
+
     return redirect_to section_path(current_user.sections.first) if params[:user_token].present? && user_signed_in? && current_user.sections.any?
 
     @site = EditorialContent.load('site')
@@ -19,4 +21,16 @@ class VisitorsController < ApplicationController
   end
 
   def privacy; end
+
+  private
+
+  def visitors_layout
+    editorial_site_enabled? ? 'public' : 'application'
+  end
+
+  def render_legacy_home
+    return redirect_to section_path(current_user.sections.first) if user_signed_in? && current_user.sections.any?
+
+    render :legacy_index
+  end
 end

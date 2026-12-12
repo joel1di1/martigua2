@@ -1,0 +1,27 @@
+section id="adhesion" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
+  div class="mx-auto max-w-7xl"
+    div class="max-w-xl mb-14"
+      p class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00] mb-3" Rejoindre le club
+      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" = @tarifs[:title]
+      div class="text-base text-neutral-600 leading-relaxed"
+        == @tarifs.html
+
+    div class="grid grid-cols-1 md:grid-cols-3 gap-6"
+      - Array(@tarifs[:plans]).each do |plan|
+        - featured = plan['featured'] == true
+        article class="relative flex flex-col rounded-xl border-2 p-8 text-center #{featured ? 'border-[#F5C800] bg-[#FFFBE5]' : 'border-[#E3E3DF] bg-white'}"
+          - if plan['badge'].present?
+            span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#F5C800] px-4 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#0D0D0D] whitespace-nowrap"
+              = plan['badge']
+          div class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00] mb-3" = plan['category']
+          div class="font-display text-6xl leading-none text-neutral-900 mb-1" = plan['price']
+          div class="text-xs text-neutral-500 mb-6" = plan['period']
+          ul class="mb-8 space-y-2.5 text-left text-sm text-neutral-700 flex-1"
+            - Array(plan['features']).each do |feat|
+              li class="flex items-center gap-2.5 border-b border-[#ECECE8] pb-2 last:border-b-0"
+                span class="font-bold text-[#8A6D00]" ✓
+                span = feat
+          - if plan['signup_url'].present?
+            = link_to "S'inscrire", plan['signup_url'], target: '_blank', rel: 'noopener', class: 'block w-full rounded bg-[#F5C800] py-3.5 text-sm font-extrabold tracking-wider uppercase text-[#0D0D0D] hover:bg-[#D4A900] transition-colors'
+          - else
+            = link_to "S'inscrire", '#contact', class: 'block w-full rounded bg-[#F5C800] py-3.5 text-sm font-extrabold tracking-wider uppercase text-[#0D0D0D] hover:bg-[#D4A900] transition-colors'

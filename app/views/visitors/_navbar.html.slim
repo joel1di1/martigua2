@@ -1,0 +1,45 @@
+- member_home_path = user_signed_in? ? (current_user.sections.first ? section_path(current_user.sections.first) : edit_user_path(current_user)) : nil
+
+header class="fixed inset-x-0 top-0 z-50 h-[72px] bg-[#0D0D0D]/95 backdrop-blur-md border-b-2 border-[#F5C800]"
+  nav class="mx-auto flex h-full max-w-7xl items-center justify-between px-5 lg:px-10" aria-label="Navigation principale"
+    = link_to root_path, class: 'flex items-center gap-3.5 focus-visible:outline-2 focus-visible:outline-[#F5C800] rounded' do
+      = image_tag 'editorial/logo.png', alt: 'Logo Martigua SCL', class: 'h-12 w-auto rounded-md border border-[#F5C800]'
+      span class="font-display text-2xl leading-none tracking-wider text-[#F5C800]"
+        | Martigua
+        br
+        | Handball
+
+    ul class="hidden lg:flex items-center gap-7"
+      li
+        = link_to 'Actualités', root_path(anchor: 'actualites'), class: 'text-xs font-semibold tracking-widest uppercase text-white hover:text-[#F5C800] transition-colors'
+      li
+        = link_to 'Équipes', root_path(anchor: 'equipes'), class: 'text-xs font-semibold tracking-widest uppercase text-white hover:text-[#F5C800] transition-colors'
+      li
+        = link_to 'Agenda', root_path(anchor: 'agenda'), class: 'text-xs font-semibold tracking-widest uppercase text-white hover:text-[#F5C800] transition-colors'
+      li
+        = link_to 'Bureau', root_path(anchor: 'bureau'), class: 'text-xs font-semibold tracking-widest uppercase text-white hover:text-[#F5C800] transition-colors'
+      li
+        = link_to 'Adhésion', root_path(anchor: 'adhesion'), class: 'text-xs font-semibold tracking-widest uppercase text-white hover:text-[#F5C800] transition-colors'
+      li
+        = link_to 'Contact', root_path(anchor: 'contact'), class: 'text-xs font-semibold tracking-widest uppercase text-white hover:text-[#F5C800] transition-colors'
+      li
+        = link_to 'Boutique', shop_path, class: 'rounded-full border border-[#F5C800] px-4 py-1.5 text-xs font-semibold tracking-widest uppercase text-[#F5C800] hover:bg-[#F5C800] hover:text-[#0D0D0D] transition-colors'
+
+    div class="flex items-center gap-3"
+      - if user_signed_in?
+        = link_to 'Mon espace', member_home_path, class: 'rounded bg-[#F5C800] px-4 py-2 text-xs font-bold tracking-wider uppercase text-[#0D0D0D] hover:bg-[#D4A900] transition-colors'
+      - else
+        = link_to 'Connexion', new_user_session_path, class: 'rounded border-2 border-[#F5C800] px-4 py-2 text-xs font-bold tracking-wider uppercase text-[#F5C800] hover:bg-[#F5C800] hover:text-[#0D0D0D] transition-colors'
+
+      button type="button" class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-md border-2 border-[#F5C800] text-[#F5C800] text-xl" aria-label="Ouvrir le menu" data-action="public-nav#toggleMenu"
+        | ☰
+
+  div class="hidden lg:hidden fixed inset-x-0 top-[72px] bg-[#0D0D0D]/98 backdrop-blur-md border-b-2 border-[#F5C800] divide-y divide-neutral-800" data-public-nav-target="mobileMenu"
+    = link_to 'Actualités', root_path(anchor: 'actualites'), class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-white hover:text-[#F5C800]', data: { action: 'public-nav#closeMenu' }
+    = link_to 'Équipes', root_path(anchor: 'equipes'), class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-white hover:text-[#F5C800]', data: { action: 'public-nav#closeMenu' }
+    = link_to 'Agenda', root_path(anchor: 'agenda'), class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-white hover:text-[#F5C800]', data: { action: 'public-nav#closeMenu' }
+    = link_to 'Le Club', root_path(anchor: 'histoire'), class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-white hover:text-[#F5C800]', data: { action: 'public-nav#closeMenu' }
+    = link_to 'Bureau', root_path(anchor: 'bureau'), class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-white hover:text-[#F5C800]', data: { action: 'public-nav#closeMenu' }
+    = link_to 'Adhésion', root_path(anchor: 'adhesion'), class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-white hover:text-[#F5C800]', data: { action: 'public-nav#closeMenu' }
+    = link_to 'Contact', root_path(anchor: 'contact'), class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-white hover:text-[#F5C800]', data: { action: 'public-nav#closeMenu' }
+    = link_to 'Boutique', shop_path, class: 'block px-6 py-4 text-sm font-bold tracking-wider uppercase text-[#F5C800] hover:bg-[#F5C800]/10', data: { action: 'public-nav#closeMenu' }

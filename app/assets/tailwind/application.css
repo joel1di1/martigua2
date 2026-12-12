@@ -12,3 +12,19 @@
 .animate-selection-highlight {
   animation: selection-highlight 0.8s ease-out;
 }
+
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+.font-sans-editorial {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.hero-diagonal-clip {
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.hero-video-clip {
+  clip-path: polygon(calc(18% + 14px) 0, 100% 0, 100% 100%, 14px 100%);
+}

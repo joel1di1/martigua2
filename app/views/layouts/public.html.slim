@@ -1,0 +1,30 @@
+doctype html
+html lang="fr" class="scroll-smooth"
+  head
+    meta charset="utf-8"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    title = content_for?(:title) ? "#{yield(:title)} – Martigua Handball" : 'Martigua Handball – Paris 19e'
+    = csrf_meta_tags
+    = csp_meta_tag
+    link rel="preconnect" href="https://fonts.googleapis.com"
+    link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"
+    link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"
+    = stylesheet_link_tag 'tailwind', 'data-turbo-track': 'reload'
+    = javascript_importmap_tags
+    link rel="manifest" href="/manifest.json"
+  body class="font-sans-editorial bg-[#0D0D0D] text-white antialiased overflow-x-hidden" data-controller="public-nav"
+    = render 'visitors/navbar'
+
+    - if flash[:notice].present? || flash[:alert].present?
+      div class="fixed top-20 right-4 z-50 max-w-md space-y-2"
+        - if flash[:notice].present?
+          div class="rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-xl" role="status"
+            = flash[:notice]
+        - if flash[:alert].present?
+          div class="rounded-lg bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-xl" role="alert"
+            = flash[:alert]
+
+    main
+      = yield
+
+    = render 'visitors/footer'

@@ -1,0 +1,30 @@
+section id="agenda" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
+  div class="mx-auto max-w-7xl"
+    div class="max-w-xl mb-10"
+      p class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00] mb-3" Calendrier
+      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" Prochains matchs & événements
+      p class="text-base text-neutral-600 leading-relaxed" Venez encourager nos équipes et participer à la vie du club !
+
+    - if @upcoming_matches.present?
+      div class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        - @upcoming_matches.each do |match|
+          - dt = match.calculated_start_datetime
+          div class="flex items-center gap-5 rounded-lg bg-[#F4F4F1] p-5 border-l-4 border-[#F5C800]"
+            div class="min-w-14 rounded-md bg-[#F5C800] px-3 py-2 text-center text-[#0D0D0D] shrink-0"
+              - if dt.present?
+                div class="font-display text-3xl leading-none" = dt.strftime('%d')
+                div class="text-[10px] font-extrabold tracking-wider uppercase" = l(dt.to_date, format: '%b')
+              - else
+                div class="font-display text-xl leading-none" —
+            div class="min-w-0 flex-1"
+              h3 class="text-sm sm:text-base font-bold text-neutral-900 truncate"
+                = "#{match.local_team.name} vs #{match.visitor_team.name}"
+              p class="text-xs sm:text-sm text-neutral-600 mt-0.5"
+                - parts = []
+                - parts << match.location.name if match.location.present?
+                - parts << match.start_datetime.strftime('%Hh%M') if match.start_datetime.present?
+                = parts.join(' · ').presence || match.day&.name
+            span class="shrink-0 rounded border border-neutral-900 px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase text-neutral-900"
+              = truncate(match.championship.name, length: 18)
+    - else
+      p class="text-neutral-500 text-sm" Le calendrier des prochains matchs sera bientôt publié.

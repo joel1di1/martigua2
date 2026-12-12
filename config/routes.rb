@@ -124,6 +124,9 @@ Rails.application.routes.draw do
 
   root to: 'visitors#index'
   get 'confidentialite' => 'visitors#privacy', as: :privacy
+  get 'boutique' => 'shop#index', as: :shop
+  get 'boutique/:slug' => 'shop#show', as: :shop_product
+  post 'contact' => 'contacts#create', as: :contact
 
   # Reachable at /up, returns 200 when the app boots with no exceptions, 500 otherwise.
   # Used by load balancers and uptime monitors (see config.silence_healthcheck_path).

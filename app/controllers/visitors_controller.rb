@@ -3,10 +3,17 @@
 class VisitorsController < ApplicationController
   skip_before_action :authenticate_user!
 
-  def index
-    return unless user_signed_in?
+  layout 'public', only: %i[index]
 
-    redirect_to section_path(current_user.sections.first) if current_user.sections.size.positive?
+  def index
+    @site = EditorialContent.load('site')
+    @teams_doc = EditorialContent.load('equipes')
+    @history = EditorialContent.load('histoire')
+    @bureau = EditorialContent.load('bureau')
+    @tarifs = EditorialContent.load('tarifs')
+    @partners = EditorialContent.load('partenaires')
+    @upcoming_matches = EditorialAgenda.upcoming_matches(limit: 8)
+    @latest_articles = defined?(NewsArticle) ? NewsArticle.published.limit(4) : []
   end
 
   def privacy; end

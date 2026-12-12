@@ -1,0 +1,60 @@
+- contact_info = @site[:contact] || {}
+- socials = @site[:socials] || {}
+
+section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
+  div class="mx-auto max-w-7xl"
+    p class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00] mb-3" Contact
+    h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-12" Venez nous rejoindre
+
+    div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20"
+      = form_with url: contact_path, scope: :contact, method: :post, class: 'space-y-4' do |f|
+        / Honeypot anti-spam field (hidden from humans)
+        div class="hidden" aria-hidden="true"
+          = f.text_field :website, tabindex: -1, autocomplete: 'off'
+
+        div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          div
+            = f.label :first_name, 'Prénom', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
+            = f.text_field :first_name, required: true, placeholder: 'Jean', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#F5C800] focus:outline-none'
+          div
+            = f.label :last_name, 'Nom', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
+            = f.text_field :last_name, required: true, placeholder: 'Dupont', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#F5C800] focus:outline-none'
+
+        div
+          = f.label :email, 'Email', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
+          = f.email_field :email, required: true, placeholder: 'jean.dupont@email.com', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#F5C800] focus:outline-none'
+
+        div
+          = f.label :subject, 'Objet', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
+          = f.select :subject, Array(contact_info['subjects']), {}, id: 'contact_subject', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#F5C800] focus:outline-none'
+
+        div
+          = f.label :message, 'Message', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
+          = f.text_area :message, id: 'contact_message', required: true, rows: 5, placeholder: 'Votre message…', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#F5C800] focus:outline-none'
+
+        = f.submit 'Envoyer le message', class: 'w-full rounded-md bg-[#F5C800] py-4 text-sm font-extrabold tracking-wider uppercase text-[#0D0D0D] hover:bg-[#D4A900] transition-colors cursor-pointer'
+
+      div class="space-y-8"
+        div
+          h3 class="font-display text-2xl text-neutral-900 mb-4" Coordonnées
+          div class="space-y-4 text-sm text-neutral-700"
+            - if contact_info['address'].present?
+              div class="flex gap-3.5 items-start"
+                span class="text-lg" 📍
+                p = safe_join(Array(contact_info['address']), tag.br)
+            - if contact_info['email'].present?
+              div class="flex gap-3.5 items-center"
+                span class="text-lg" 📧
+                a href="mailto:#{contact_info['email']}" class="hover:text-[#8A6D00] underline-offset-2 hover:underline" = contact_info['email']
+            - if contact_info['phone'].present?
+              div class="flex gap-3.5 items-center"
+                span class="text-lg" 📞
+                p = contact_info['phone']
+
+        - active_socials = socials.select { |_, url| url.present? }
+        - if active_socials.present?
+          div
+            h3 class="font-display text-2xl text-neutral-900 mb-4" Suivez-nous
+            div class="flex gap-3"
+              - active_socials.each do |network, url|
+                = link_to network.capitalize, url, target: '_blank', rel: 'noopener', class: 'inline-flex items-center rounded-lg border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-2.5 text-sm font-semibold text-neutral-900 hover:border-[#F5C800] hover:bg-[#FFFBE5] transition-colors'

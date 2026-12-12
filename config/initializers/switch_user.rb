@@ -43,7 +43,11 @@ SwitchUser.setup do |config|
 
   # redirect_path is a block, it returns which page will be redirected
   # after switching a user.
-  config.redirect_path = ->(_request, _params) { '/' }
+  config.redirect_path = lambda do |request, _params|
+    user = request.env['warden']&.user(:user)
+    section = user&.sections&.first
+    section ? Rails.application.routes.url_helpers.section_path(section) : '/'
+  end
 
   # helper_with_guest is a boolean value, if it set to false
   # the guest item in the helper won't be shown

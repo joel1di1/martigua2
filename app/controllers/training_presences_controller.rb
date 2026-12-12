@@ -11,12 +11,12 @@ class TrainingPresencesController < ApplicationController
 
   def create
     current_user.present_for! @training
-    redirect_with(fallback: root_path)
+    redirect_with(fallback: section_path(current_section))
   end
 
   def destroy
     current_user.not_present_for! @training
-    redirect_with(fallback: root_path)
+    redirect_with(fallback: section_path(current_section))
   end
 
   def confirm_presence

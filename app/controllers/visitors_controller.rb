@@ -6,6 +6,8 @@ class VisitorsController < ApplicationController
   layout 'public', only: %i[index]
 
   def index
+    return redirect_to section_path(current_user.sections.first) if params[:user_token].present? && user_signed_in? && current_user.sections.any?
+
     @site = EditorialContent.load('site')
     @teams_doc = EditorialContent.load('equipes')
     @history = EditorialContent.load('histoire')

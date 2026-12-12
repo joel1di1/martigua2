@@ -14,7 +14,7 @@ gem 'bootsnap', require: false
 gem 'colorist'
 gem 'devise'
 gem 'devise-i18n'
-gem 'devise_invitable'
+gem 'devise_invitable', '~> 2.0'
 gem 'google-api-client'
 gem 'icalendar'
 gem 'importmap-rails'
@@ -52,7 +52,7 @@ gem 'watir'
 gem 'web-push'
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem 'image_processing', '~> 2.2'
+gem 'image_processing', '~> 2.3'
 gem 'ruby-vips', '~> 2.2'
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]

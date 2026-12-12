@@ -210,6 +210,29 @@ describe User do
     end
   end
 
+  describe '#editorial_manager?' do
+    let(:club) { create(:club) }
+
+    it 'returns false for a regular user' do
+      expect(user).not_to be_editorial_manager
+    end
+
+    it 'returns true for a super admin' do
+      user.update!(super_admin: true)
+      expect(user).to be_editorial_manager
+    end
+
+    it 'returns true for a club admin' do
+      ClubAdminRole.create!(club:, user:, name: ClubAdminRole::ADMIN)
+      expect(user).to be_editorial_manager
+    end
+
+    it 'returns true for a communication role' do
+      ClubAdminRole.create!(club:, user:, name: ClubAdminRole::COMMUNICATION)
+      expect(user).to be_editorial_manager
+    end
+  end
+
   describe '#coach_of?' do
     subject { user.coach_of?(section) }
 
@@ -371,6 +394,12 @@ describe User do
       before { club.add_admin!(user) }
 
       it { expect(user).to be_admin_of(club) }
+    end
+
+    context 'with club as communication role' do
+      before { ClubAdminRole.create!(club:, user:, name: ClubAdminRole::COMMUNICATION) }
+
+      it { expect(user).not_to be_admin_of(club) }
     end
   end
 

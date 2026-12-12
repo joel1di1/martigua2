@@ -106,9 +106,13 @@ class User < ApplicationRecord
   end
 
   def admin_of?(club)
-    return false if club.nil?
+    return false if club.blank?
 
-    club_admin_roles.exists?(club:)
+    club_admin_roles.exists?(club:, name: ClubAdminRole::ADMIN)
+  end
+
+  def editorial_manager?
+    super_admin? || club_admin_roles.exists?(name: [ClubAdminRole::ADMIN, ClubAdminRole::COMMUNICATION])
   end
 
   def full_name

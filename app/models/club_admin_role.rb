@@ -2,6 +2,7 @@
 
 class ClubAdminRole < ApplicationRecord
   ADMIN = 'admin'
+  COMMUNICATION = 'communication'
 
   belongs_to :club
   belongs_to :user

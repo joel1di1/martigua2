@@ -33,5 +33,12 @@ RSpec.describe Club do
       it { expect(user).to be_admin_of(club) }
       it { expect { club.add_admin!(user) }.not_to(change { club.admins.count }) }
     end
+
+    context 'with user having only communication role' do
+      before { ClubAdminRole.create!(club:, user:, name: ClubAdminRole::COMMUNICATION) }
+
+      it { expect(user).not_to be_admin_of(club) }
+      it { expect(club.admins).not_to include(user) }
+    end
   end
 end

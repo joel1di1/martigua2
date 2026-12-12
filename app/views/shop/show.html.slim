@@ -1,0 +1,55 @@
+- content_for :title, @product[:name]
+- images = ([ @product[:image] ] + Array(@product[:photos])).compact_blank
+- colors = Array(@product[:colors]).compact_blank
+- sizes = Array(@product[:sizes]).compact_blank
+
+section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px-10" data-controller="lightbox"
+  div class="mx-auto max-w-6xl"
+    = link_to '← Tous les articles', shop_path, class: 'inline-block text-sm font-bold text-[#8A6D00] hover:underline mb-8'
+
+    div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start"
+      div
+        - if images.present?
+          button type="button" class="relative w-full aspect-square rounded-2xl border border-[#E0E0DA] bg-white overflow-hidden cursor-zoom-in block" data-action="lightbox#open" data-lightbox-index-param="0" aria-label="Agrandir la photo"
+            = image_tag images.first, alt: @product[:name], class: 'h-full w-full object-contain', data: { lightbox_target: 'source' }
+            span class="absolute right-3 bottom-3 rounded-full bg-neutral-900/80 px-3 py-1.5 text-xs font-bold text-white" 🔍 Agrandir
+          - if images.size > 1
+            div class="flex flex-wrap gap-3 mt-3"
+              - images.each_with_index do |img, idx|
+                button type="button" class="h-20 w-20 rounded-lg border border-[#E0E0DA] bg-white overflow-hidden hover:border-[#F5C800]" data-action="lightbox#open" data-lightbox-index-param=idx
+                  = image_tag img, alt: "#{@product[:name]} (#{idx + 1})", class: 'h-full w-full object-cover', data: { lightbox_target: 'source' }
+        - else
+          div class="aspect-square rounded-2xl border border-[#E0E0DA] bg-white flex items-center justify-center text-6xl" 🛍️
+
+      div class="flex flex-col gap-5"
+        p class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00]" Boutique Martigua
+        h1 class="font-display text-5xl leading-none text-neutral-900" = @product[:name]
+        span class="self-start rounded-lg bg-[#F5C800] px-4 py-1 font-display text-4xl leading-none text-[#0D0D0D]" = @product[:price]
+        div class="text-base text-neutral-700 leading-relaxed space-y-3"
+          == @product.html
+
+        - if colors.present?
+          div
+            h2 class="text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-2" Couleurs
+            div class="flex flex-wrap gap-2"
+              - colors.each do |color|
+                span class="rounded-md border border-[#D6D6CF] bg-white px-3 py-1.5 text-sm font-bold text-neutral-800" = color
+
+        - if sizes.present?
+          div
+            h2 class="text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-2" Tailles
+            div class="flex flex-wrap gap-2"
+              - sizes.each do |size|
+                span class="rounded-md border border-[#D6D6CF] bg-white px-3 py-1.5 text-sm font-bold text-neutral-800" = size
+
+        - if @product[:buy_url].present?
+          = link_to 'Acheter', @product[:buy_url], target: '_blank', rel: 'noopener', class: 'mt-2 block w-full rounded-md bg-[#F5C800] py-4 text-center text-sm font-extrabold tracking-wider uppercase text-[#0D0D0D] hover:bg-[#D4A900] transition-colors'
+          p class="text-xs text-neutral-500" Vous êtes redirigé·e vers la page de paiement sécurisée du club.
+        - else
+          button type="button" disabled="disabled" class="mt-2 block w-full rounded-md bg-[#F5C800]/50 py-4 text-center text-sm font-extrabold tracking-wider uppercase text-[#0D0D0D]/60 cursor-not-allowed" Bientôt disponible
+
+  div class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center gap-4 p-6" data-lightbox-target="modal" data-action="click->lightbox#backdropClose keydown.window->lightbox#keydown"
+    button type="button" class="absolute top-5 right-6 text-3xl text-white hover:text-[#F5C800]" data-action="lightbox#close" aria-label="Fermer" ✕
+    button type="button" class="h-12 w-12 rounded-full bg-white/15 text-3xl text-white hover:bg-[#F5C800] hover:text-[#0D0D0D]" data-lightbox-target="prev" data-action="lightbox#prev" aria-label="Photo précédente" ‹
+    img class="max-h-[85vh] max-w-[85vw] rounded-lg bg-white object-contain" src="" alt="" data-lightbox-target="image"
+    button type="button" class="h-12 w-12 rounded-full bg-white/15 text-3xl text-white hover:bg-[#F5C800] hover:text-[#0D0D0D]" data-lightbox-target="next" data-action="lightbox#next" aria-label="Photo suivante" ›

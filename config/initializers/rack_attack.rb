@@ -42,6 +42,10 @@ Rack::Attack.throttle('logins/ip', limit: 5, period: 20.seconds) do |req|
   req.ip if req.path == '/users/sign_in' && req.post?
 end
 
+Rack::Attack.throttle('contact/ip', limit: 5, period: 10.minutes) do |req|
+  req.ip if req.path == '/contact' && req.post?
+end
+
 # Throttle POST requests to /login by email param
 #
 # Key: "rack::attack:#{Time.now.to_i/:period}:logins/email:#{normalized_email}"

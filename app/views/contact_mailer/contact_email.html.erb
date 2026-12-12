@@ -1,0 +1,8 @@
+<h2>Nouveau message depuis martigua.org</h2>
+
+<p><strong>Objet :</strong> <%= @subject %></p>
+<p><strong>De :</strong> <%= [@first_name, @last_name].compact_blank.join(' ') %> (<%= @sender_email %>)</p>
+
+<hr>
+
+<%= simple_format(@message) %>

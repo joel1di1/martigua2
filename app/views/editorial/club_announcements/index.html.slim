@@ -1,0 +1,24 @@
+= render 'editorial/nav'
+
+div class="flex flex-wrap items-center justify-between gap-4 mb-6"
+  div
+    h1 class="text-2xl font-bold text-gray-900" Annonces aux membres
+    p class="text-sm text-gray-500 mt-1" Affichées sous forme de bannière jaune aux adhérent·es connecté·es à leur prochaine visite.
+  = link_to '+ Nouvelle annonce', new_editorial_club_announcement_path, class: 'rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500'
+
+- if @announcements.present?
+  div class="overflow-hidden rounded-xl border border-gray-200 bg-white divide-y divide-gray-200"
+    - @announcements.each do |announcement|
+      div class="flex flex-wrap items-center justify-between gap-4 p-4"
+        div class="min-w-0 flex-1"
+          h2 class="text-sm font-semibold text-gray-900 truncate" = "📣 #{announcement.title}"
+          p class="text-xs text-gray-500 mt-0.5"
+            = [l(announcement.created_at.to_date, format: :long), truncate(announcement.body, length: 100)].join(' · ')
+        div class="flex items-center gap-2 shrink-0"
+          = link_to 'Modifier', edit_editorial_club_announcement_path(announcement), class: 'rounded-md border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50'
+          = button_to 'Supprimer', editorial_club_announcement_path(announcement), method: :delete, data: { turbo_confirm: 'Supprimer cette annonce ?' }, class: 'rounded-md border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50'
+  div class="mt-6"
+    = paginate @announcements
+- else
+  div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500"
+    | Aucune annonce envoyée pour le moment.

@@ -28,6 +28,14 @@ nav id=nav_id class="flex flex-1 flex-col"
                   = initials(section.to_s)
                 span class="truncate"= section
 
+    li
+      div class="text-xs/6 font-semibold text-gray-400" Club
+      ul role="list" class="-mx-2 mt-2 space-y-1"
+        li
+          = link_to club_announcements_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{request.path.start_with?('/announcements') ? 'bg-gray-50 text-indigo-600' : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600'}" do
+            = heroicon(:megaphone, css_class: "size-6 shrink-0 #{request.path.start_with?('/announcements') ? 'text-indigo-600' : 'text-gray-400 group-hover:text-indigo-600'}")
+            span class="truncate" Annonces
+
     - if current_user.editorial_manager?
       li
         div class="text-xs/6 font-semibold text-gray-400" Communication

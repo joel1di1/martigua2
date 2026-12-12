@@ -12,7 +12,7 @@ class VisitorsController < ApplicationController
     @bureau = EditorialContent.load('bureau')
     @tarifs = EditorialContent.load('tarifs')
     @partners = EditorialContent.load('partenaires')
-    @upcoming_matches = EditorialAgenda.upcoming_matches(limit: 8)
+    @agenda_items = EditorialAgenda.upcoming_items(limit: 8)
     @latest_articles = defined?(NewsArticle) ? NewsArticle.published.limit(4) : []
   end
 

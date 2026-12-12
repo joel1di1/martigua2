@@ -552,6 +552,76 @@ ALTER SEQUENCE public.club_admin_roles_id_seq OWNED BY public.club_admin_roles.i
 
 
 --
+-- Name: club_announcements; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.club_announcements (
+    id bigint NOT NULL,
+    author_id bigint,
+    title character varying NOT NULL,
+    body text NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: club_announcements_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.club_announcements_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: club_announcements_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.club_announcements_id_seq OWNED BY public.club_announcements.id;
+
+
+--
+-- Name: club_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.club_events (
+    id bigint NOT NULL,
+    author_id bigint,
+    title character varying NOT NULL,
+    description text,
+    category character varying,
+    location character varying,
+    starts_at timestamp(6) without time zone NOT NULL,
+    ends_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: club_events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.club_events_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: club_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.club_events_id_seq OWNED BY public.club_events.id;
+
+
+--
 -- Name: clubs; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3107,7 +3177,8 @@ CREATE TABLE public.users (
     invited_by_type character varying(255),
     invitations_count integer DEFAULT 0,
     super_admin boolean DEFAULT false NOT NULL,
-    new_design boolean DEFAULT false NOT NULL
+    new_design boolean DEFAULT false NOT NULL,
+    last_announcement_seen_at timestamp(6) without time zone
 );
 
 
@@ -3267,6 +3338,20 @@ ALTER TABLE ONLY public.channels ALTER COLUMN id SET DEFAULT nextval('public.cha
 --
 
 ALTER TABLE ONLY public.club_admin_roles ALTER COLUMN id SET DEFAULT nextval('public.club_admin_roles_id_seq'::regclass);
+
+
+--
+-- Name: club_announcements id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_announcements ALTER COLUMN id SET DEFAULT nextval('public.club_announcements_id_seq'::regclass);
+
+
+--
+-- Name: club_events id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_events ALTER COLUMN id SET DEFAULT nextval('public.club_events_id_seq'::regclass);
 
 
 --
@@ -3906,6 +3991,22 @@ ALTER TABLE ONLY public.channels
 
 ALTER TABLE ONLY public.club_admin_roles
     ADD CONSTRAINT club_admin_roles_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: club_announcements club_announcements_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_announcements
+    ADD CONSTRAINT club_announcements_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: club_events club_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_events
+    ADD CONSTRAINT club_events_pkey PRIMARY KEY (id);
 
 
 --
@@ -4683,6 +4784,34 @@ CREATE INDEX index_club_admin_roles_on_club_id ON public.club_admin_roles USING 
 --
 
 CREATE INDEX index_club_admin_roles_on_user_id ON public.club_admin_roles USING btree (user_id);
+
+
+--
+-- Name: index_club_announcements_on_author_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_club_announcements_on_author_id ON public.club_announcements USING btree (author_id);
+
+
+--
+-- Name: index_club_announcements_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_club_announcements_on_created_at ON public.club_announcements USING btree (created_at);
+
+
+--
+-- Name: index_club_events_on_author_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_club_events_on_author_id ON public.club_events USING btree (author_id);
+
+
+--
+-- Name: index_club_events_on_starts_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_club_events_on_starts_at ON public.club_events USING btree (starts_at);
 
 
 --
@@ -6182,6 +6311,22 @@ ALTER TABLE ONLY public.math_trainer_answers
 
 
 --
+-- Name: club_announcements fk_rails_d3f16b647f; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_announcements
+    ADD CONSTRAINT fk_rails_d3f16b647f FOREIGN KEY (author_id) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
+-- Name: club_events fk_rails_d42990e4d4; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_events
+    ADD CONSTRAINT fk_rails_d42990e4d4 FOREIGN KEY (author_id) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
 -- Name: resajaaf_participations fk_rails_d529d7027f; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -6236,6 +6381,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261212003708'),
 ('20261212003419'),
 ('20261011120000'),
 ('20261007120000'),

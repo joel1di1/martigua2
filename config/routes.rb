@@ -129,9 +129,16 @@ Rails.application.routes.draw do
   post 'contact' => 'contacts#create', as: :contact
 
   resources :news_articles, path: 'actualites', only: %i[index show]
+  resources :club_announcements, path: 'announcements', only: %i[index] do
+    collection do
+      post :dismiss
+    end
+  end
 
   namespace :editorial do
     resources :news_articles, path: 'actualites', except: %i[show]
+    resources :club_events, path: 'events', except: %i[show]
+    resources :club_announcements, path: 'announcements', except: %i[show]
   end
 
   # Reachable at /up, returns 200 when the app boots with no exceptions, 500 otherwise.

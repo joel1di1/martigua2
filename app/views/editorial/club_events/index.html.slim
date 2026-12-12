@@ -1,0 +1,28 @@
+= render 'editorial/nav'
+
+div class="flex flex-wrap items-center justify-between gap-4 mb-6"
+  div
+    h1 class="text-2xl font-bold text-gray-900" Événements du club
+    p class="text-sm text-gray-500 mt-1" Affichés dans l'agenda de la page d'accueil avec les prochains matchs.
+  = link_to '+ Nouvel événement', new_editorial_club_event_path, class: 'rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500'
+
+- if @events.present?
+  div class="overflow-hidden rounded-xl border border-gray-200 bg-white divide-y divide-gray-200"
+    - @events.each do |event|
+      div class="flex flex-wrap items-center justify-between gap-4 p-4"
+        div class="flex items-center gap-4 min-w-0 flex-1"
+          div class="min-w-14 rounded-lg bg-[#F5C800] px-2.5 py-1.5 text-center text-[#0D0D0D] shrink-0"
+            div class="text-lg font-extrabold leading-none" = event.starts_at.strftime('%d')
+            div class="text-[10px] font-bold uppercase" = l(event.starts_at.to_date, format: '%b')
+          div class="min-w-0 flex-1"
+            h2 class="text-sm font-semibold text-gray-900 truncate" = event.title
+            p class="text-xs text-gray-500 mt-0.5"
+              = [event.category, event.starts_at.strftime('%Hh%M'), event.location].compact_blank.join(' · ')
+        div class="flex items-center gap-2 shrink-0"
+          = link_to 'Modifier', edit_editorial_club_event_path(event), class: 'rounded-md border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50'
+          = button_to 'Supprimer', editorial_club_event_path(event), method: :delete, data: { turbo_confirm: 'Supprimer cet événement ?' }, class: 'rounded-md border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50'
+  div class="mt-6"
+    = paginate @events
+- else
+  div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500"
+    | Aucun événement programmé pour le moment.

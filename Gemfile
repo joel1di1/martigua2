@@ -14,7 +14,7 @@ gem 'bootsnap', require: false
 gem 'colorist'
 gem 'devise'
 gem 'devise-i18n'
-gem 'devise_invitable'
+gem 'devise_invitable', '~> 2.0'
 gem 'google-api-client'
 gem 'icalendar'
 gem 'importmap-rails'

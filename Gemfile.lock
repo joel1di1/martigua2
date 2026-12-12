@@ -649,7 +649,7 @@ DEPENDENCIES
   derailed_benchmarks!
   devise
   devise-i18n
-  devise_invitable
+  devise_invitable (~> 2.0)
   dotenv-rails
   factory_bot_rails
   faker

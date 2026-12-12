@@ -28,6 +28,15 @@ nav id=nav_id class="flex flex-1 flex-col"
                   = initials(section.to_s)
                 span class="truncate"= section
 
+    - if current_user.editorial_manager?
+      li
+        div class="text-xs/6 font-semibold text-gray-400" Communication
+        ul role="list" class="-mx-2 mt-2 space-y-1"
+          li
+            = link_to editorial_news_articles_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{request.path.start_with?('/editorial') ? 'bg-gray-50 text-indigo-600' : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600'}" do
+              = heroicon(:newspaper, css_class: "size-6 shrink-0 #{request.path.start_with?('/editorial') ? 'text-indigo-600' : 'text-gray-400 group-hover:text-indigo-600'}")
+              span class="truncate" Éditorial
+
     - if current_section
       li class="mt-auto"
         = link_to current_section.club, class: 'group -mx-2 flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold text-gray-700 hover:bg-gray-50 hover:text-indigo-600' do

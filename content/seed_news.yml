@@ -1,0 +1,40 @@
+- title: Bienvenue sur le nouveau site du Martigua !
+  category: Club
+  emoji: "📣"
+  published_at: 2026-11-28
+  body: "Actualités, matchs, équipes, boutique et espace membre : tout le club est désormais réuni au même endroit. Connectez-vous pour accéder aux documents et aux annonces du club."
+- title: Dimanche, on reçoit Puteaux !
+  category: Match
+  emoji: "🤾"
+  published_at: 2026-11-26
+  body: "Les +16 ans masculins accueillent le CSM Puteaux dimanche 29 novembre à 11h30. Un match au sommet de la poule : venez nombreux les encourager !"
+- title: Les +16 ans sur le podium de leur poule
+  category: Résultat
+  emoji: "🏆"
+  published_at: 2026-11-24
+  body: "Après une belle première partie de saison, nos +16 ans masculins pointent à la 3e place de la Division 1 Territoriale 92-75. Bravo à eux et à leurs coachs !"
+- title: Les t-shirts 2026 sont en vente
+  category: Boutique
+  emoji: "👕"
+  published_at: 2026-11-20
+  body: "Nouveaux t-shirts Martigua en blanc, noir et beige, du XXS au 3XL. Commandez-les depuis la boutique du site."
+- title: "Seniors F : l'équipe recrute"
+  category: Équipes
+  emoji: "⭐"
+  published_at: 2026-11-15
+  body: "Vous avez déjà joué ou vous voulez reprendre le handball ? L'équipe féminine accueille de nouvelles joueuses toute la saison. Venez faire une séance d'essai !"
+- title: Tournoi anniversaire – 48 ans du Martigua SCL !
+  category: Événement
+  emoji: "🎉"
+  published_at: 2026-06-13
+  body: "Grand tournoi convivial pour célébrer 48 années d'existence."
+- title: Nouvelle session d'école de handball dès septembre
+  category: Formation
+  emoji: "🎓"
+  published_at: 2026-06-03
+  body: "Inscriptions ouvertes pour les enfants de 6 à 12 ans."
+- title: Victoire éclatante face au PSG4 – 32:24
+  category: Résultat
+  emoji: "🏆"
+  published_at: 2026-05-07
+  body: "Belle performance collective des U15 qui décrochent une belle victoire !!"

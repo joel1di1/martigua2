@@ -1421,6 +1421,42 @@ ALTER SEQUENCE public.messages_id_seq OWNED BY public.messages.id;
 
 
 --
+-- Name: news_articles; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.news_articles (
+    id bigint NOT NULL,
+    author_id bigint,
+    title character varying NOT NULL,
+    body text NOT NULL,
+    category character varying,
+    emoji character varying,
+    published_at timestamp(6) without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: news_articles_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.news_articles_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: news_articles_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.news_articles_id_seq OWNED BY public.news_articles.id;
+
+
+--
 -- Name: participations; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3402,6 +3438,13 @@ ALTER TABLE ONLY public.messages ALTER COLUMN id SET DEFAULT nextval('public.mes
 
 
 --
+-- Name: news_articles id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.news_articles ALTER COLUMN id SET DEFAULT nextval('public.news_articles_id_seq'::regclass);
+
+
+--
 -- Name: participations id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -4071,6 +4114,14 @@ ALTER TABLE ONLY public.math_trainer_users
 
 ALTER TABLE ONLY public.messages
     ADD CONSTRAINT messages_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: news_articles news_articles_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.news_articles
+    ADD CONSTRAINT news_articles_pkey PRIMARY KEY (id);
 
 
 --
@@ -4971,6 +5022,27 @@ CREATE INDEX index_messages_on_user_id ON public.messages USING btree (user_id);
 
 
 --
+-- Name: index_news_articles_on_author_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_news_articles_on_author_id ON public.news_articles USING btree (author_id);
+
+
+--
+-- Name: index_news_articles_on_category; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_news_articles_on_category ON public.news_articles USING btree (category);
+
+
+--
+-- Name: index_news_articles_on_published_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_news_articles_on_published_at ON public.news_articles USING btree (published_at);
+
+
+--
 -- Name: index_participations_on_season_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -5646,14 +5718,6 @@ ALTER TABLE ONLY public.player_match_stats
 
 
 --
--- Name: player_match_stats fk_rails_56199862e3; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.player_match_stats
-    ADD CONSTRAINT fk_rails_56199862e3 FOREIGN KEY (team_id) REFERENCES public.teams(id);
-
-
---
 -- Name: burns fk_rails_0ff98c47ee; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -5766,6 +5830,14 @@ ALTER TABLE ONLY public.user_championship_stats
 
 
 --
+-- Name: news_articles fk_rails_400253b38a; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.news_articles
+    ADD CONSTRAINT fk_rails_400253b38a FOREIGN KEY (author_id) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
 -- Name: user_contact_emails fk_rails_477ea98e45; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -5795,6 +5867,14 @@ ALTER TABLE ONLY public.math_trainer_fights
 
 ALTER TABLE ONLY public.resajaaf_webpush_subscriptions
     ADD CONSTRAINT fk_rails_50dfc5a924 FOREIGN KEY (user_id) REFERENCES public.resajaaf_users(id);
+
+
+--
+-- Name: player_match_stats fk_rails_56199862e3; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.player_match_stats
+    ADD CONSTRAINT fk_rails_56199862e3 FOREIGN KEY (team_id) REFERENCES public.teams(id);
 
 
 --
@@ -6156,6 +6236,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261212003419'),
 ('20261011120000'),
 ('20261007120000'),
 ('20261002090000'),

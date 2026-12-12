@@ -128,6 +128,12 @@ Rails.application.routes.draw do
   get 'boutique/:slug' => 'shop#show', as: :shop_product
   post 'contact' => 'contacts#create', as: :contact
 
+  resources :news_articles, path: 'actualites', only: %i[index show]
+
+  namespace :editorial do
+    resources :news_articles, path: 'actualites', except: %i[show]
+  end
+
   # Reachable at /up, returns 200 when the app boots with no exceptions, 500 otherwise.
   # Used by load balancers and uptime monitors (see config.silence_healthcheck_path).
   get 'up' => 'rails/health#show', as: :rails_health_check

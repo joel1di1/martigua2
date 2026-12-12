@@ -47,6 +47,9 @@
             - current_user.sections.includes(:club).each do |section|
               = link_to section.to_s, section, class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap", role: "menuitem", tabindex: "-1"
 
+            - if current_user.editorial_manager?
+              = link_to 'Éditorial', editorial_news_articles_path, class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap border-t-2 border-grey-50", role: "menuitem", tabindex: "-1"
+
             - if current_section
               = link_to 'Editer son profil', edit_section_user_path(current_user, section_id: current_section.to_param), class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap border-t-2 border-grey-50", role: "menuitem", tabindex: "-1"
             - else

@@ -585,6 +585,39 @@ ALTER SEQUENCE public.club_announcements_id_seq OWNED BY public.club_announcemen
 
 
 --
+-- Name: club_documents; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.club_documents (
+    id bigint NOT NULL,
+    document_folder_id bigint,
+    uploaded_by_id bigint,
+    title character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: club_documents_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.club_documents_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: club_documents_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.club_documents_id_seq OWNED BY public.club_documents.id;
+
+
+--
 -- Name: club_events; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -685,6 +718,38 @@ CREATE SEQUENCE public.days_id_seq
 --
 
 ALTER SEQUENCE public.days_id_seq OWNED BY public.days.id;
+
+
+--
+-- Name: document_folders; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.document_folders (
+    id bigint NOT NULL,
+    name character varying NOT NULL,
+    private boolean DEFAULT false NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: document_folders_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.document_folders_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: document_folders_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.document_folders_id_seq OWNED BY public.document_folders.id;
 
 
 --
@@ -3348,6 +3413,13 @@ ALTER TABLE ONLY public.club_announcements ALTER COLUMN id SET DEFAULT nextval('
 
 
 --
+-- Name: club_documents id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_documents ALTER COLUMN id SET DEFAULT nextval('public.club_documents_id_seq'::regclass);
+
+
+--
 -- Name: club_events id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -3366,6 +3438,13 @@ ALTER TABLE ONLY public.clubs ALTER COLUMN id SET DEFAULT nextval('public.clubs_
 --
 
 ALTER TABLE ONLY public.days ALTER COLUMN id SET DEFAULT nextval('public.days_id_seq'::regclass);
+
+
+--
+-- Name: document_folders id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.document_folders ALTER COLUMN id SET DEFAULT nextval('public.document_folders_id_seq'::regclass);
 
 
 --
@@ -4002,6 +4081,14 @@ ALTER TABLE ONLY public.club_announcements
 
 
 --
+-- Name: club_documents club_documents_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_documents
+    ADD CONSTRAINT club_documents_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: club_events club_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4023,6 +4110,14 @@ ALTER TABLE ONLY public.clubs
 
 ALTER TABLE ONLY public.days
     ADD CONSTRAINT days_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: document_folders document_folders_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.document_folders
+    ADD CONSTRAINT document_folders_pkey PRIMARY KEY (id);
 
 
 --
@@ -4801,6 +4896,20 @@ CREATE INDEX index_club_announcements_on_created_at ON public.club_announcements
 
 
 --
+-- Name: index_club_documents_on_document_folder_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_club_documents_on_document_folder_id ON public.club_documents USING btree (document_folder_id);
+
+
+--
+-- Name: index_club_documents_on_uploaded_by_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_club_documents_on_uploaded_by_id ON public.club_documents USING btree (uploaded_by_id);
+
+
+--
 -- Name: index_club_events_on_author_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -4819,6 +4928,13 @@ CREATE INDEX index_club_events_on_starts_at ON public.club_events USING btree (s
 --
 
 CREATE INDEX index_days_on_calendar_id ON public.days USING btree (calendar_id);
+
+
+--
+-- Name: index_document_folders_on_name; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_document_folders_on_name ON public.document_folders USING btree (name);
 
 
 --
@@ -5887,6 +6003,14 @@ ALTER TABLE ONLY public.group_memberships
 
 
 --
+-- Name: club_documents fk_rails_14e1e9aee8; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_documents
+    ADD CONSTRAINT fk_rails_14e1e9aee8 FOREIGN KEY (uploaded_by_id) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
 -- Name: math_trainer_card_session_problems fk_rails_1a68b9ce67; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -6343,6 +6467,14 @@ ALTER TABLE ONLY public.calendars
 
 
 --
+-- Name: club_documents fk_rails_ec280047b4; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.club_documents
+    ADD CONSTRAINT fk_rails_ec280047b4 FOREIGN KEY (document_folder_id) REFERENCES public.document_folders(id) ON DELETE SET NULL;
+
+
+--
 -- Name: resajaaf_participations fk_rails_efd8161620; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -6381,6 +6513,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261212003923'),
 ('20261212003708'),
 ('20261212003419'),
 ('20261011120000'),

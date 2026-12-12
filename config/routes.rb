@@ -129,6 +129,8 @@ Rails.application.routes.draw do
   post 'contact' => 'contacts#create', as: :contact
 
   resources :news_articles, path: 'actualites', only: %i[index show]
+  resources :documents, only: %i[index show create destroy]
+  resources :document_folders, only: %i[create update destroy]
   resources :club_announcements, path: 'announcements', only: %i[index] do
     collection do
       post :dismiss

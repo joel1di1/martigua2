@@ -1,0 +1,103 @@
+- is_manager = current_user.editorial_manager?
+
+div class="flex flex-wrap items-start justify-between gap-4 mb-6"
+  div
+    nav class="flex items-center gap-2 text-sm text-gray-500 mb-1" aria-label="Fil d'Ariane"
+      = link_to 'Documents du club', documents_path, class: 'font-semibold hover:text-indigo-600'
+      - if @current_folder.present?
+        span /
+        span class="font-semibold text-gray-900" = @current_folder.name
+    h1 class="text-2xl font-bold text-gray-900"
+      = @current_folder.present? ? @current_folder.name : 'Documents du club'
+    p class="text-sm text-gray-500 mt-1" Documents officiels, formulaires et ressources du Martigua SCL.
+
+  = form_with url: documents_path, method: :get, class: 'flex items-center gap-2' do |f|
+    = f.search_field :q, value: @query, placeholder: 'Rechercher un document…', class: 'w-60 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none'
+    - if @query.present?
+      = link_to 'Effacer', documents_path, class: 'text-xs font-semibold text-gray-500 hover:text-gray-800'
+
+- if is_manager
+  div class="mb-8 grid grid-cols-1 lg:grid-cols-2 gap-4"
+    details class="rounded-xl border border-gray-200 bg-white p-4"
+      summary class="cursor-pointer text-sm font-semibold text-gray-900 select-none"
+        | + Ajouter un document#{@current_folder.present? ? " dans « #{@current_folder.name} »" : ' à la racine'}
+      = form_with model: ClubDocument.new(document_folder: @current_folder), url: documents_path, class: 'mt-4 space-y-3' do |f|
+        = f.hidden_field :document_folder_id, value: @current_folder&.id
+        div
+          = f.label :file, 'Fichier (max 10 Mo)', class: 'block text-xs font-semibold text-gray-700 mb-1'
+          = f.file_field :file, required: true, class: 'block w-full rounded-md border border-dashed border-gray-300 p-3 text-sm text-gray-600'
+        div
+          = f.label :title, 'Nom affiché (optionnel, par défaut nom du fichier)', class: 'block text-xs font-semibold text-gray-700 mb-1'
+          = f.text_field :title, placeholder: 'Règlement intérieur 2026', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+        div class="flex justify-end"
+          = f.submit 'Mettre en ligne', class: 'rounded-md bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer'
+
+    - if @current_folder.blank?
+      details class="rounded-xl border border-gray-200 bg-white p-4"
+        summary class="cursor-pointer text-sm font-semibold text-gray-900 select-none"
+          | + Créer un nouveau dossier
+        = form_with model: DocumentFolder.new, url: document_folders_path, class: 'mt-4 space-y-3' do |f|
+          div
+            = f.label :name, 'Nom du dossier', class: 'block text-xs font-semibold text-gray-700 mb-1'
+            = f.text_field :name, required: true, placeholder: 'Administratif, Bureau, Sportif…', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+          div class="flex items-center gap-2"
+            = f.check_box :private, class: 'h-4 w-4 rounded border-gray-300 text-indigo-600'
+            = f.label :private, 'Dossier privé (réservé aux admins / équipe communication)', class: 'text-xs font-medium text-gray-700'
+          div class="flex justify-end"
+            = f.submit 'Créer le dossier', class: 'rounded-md bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800 cursor-pointer'
+
+- if @current_folder.blank? && @query.blank? && @folders.present?
+  div class="mb-8"
+    h2 class="text-xs font-bold tracking-wider uppercase text-gray-400 mb-3" Dossiers
+    div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+      - @folders.each do |folder|
+        div class="rounded-xl border border-gray-200 bg-white p-4 hover:border-indigo-300 transition-colors"
+          div class="flex items-start justify-between gap-2"
+            = link_to documents_path(folder_id: folder.id), class: 'flex items-center gap-3 min-w-0 flex-1' do
+              span class="text-2xl shrink-0" 📁
+              div class="min-w-0"
+                h3 class="text-sm font-semibold text-gray-900 truncate" = folder.name
+                span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold mt-1 #{folder.private? ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}"
+                  = folder.private? ? '🔒 Privé' : '👥 Public'
+
+            - if is_manager
+              div class="flex items-center gap-1 shrink-0"
+                = button_to document_folder_path(folder), method: :patch, params: { document_folder: { private: !folder.private? } }, title: (folder.private? ? 'Rendre public' : 'Rendre privé'), class: 'rounded border border-gray-200 px-2 py-1 text-xs hover:bg-gray-50 cursor-pointer' do
+                  = folder.private? ? '🔒' : '👥'
+                = button_to '🗑', document_folder_path(folder), method: :delete, data: { turbo_confirm: 'Supprimer ce dossier ? Les documents iront à la racine.' }, title: 'Supprimer le dossier', class: 'rounded border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50 cursor-pointer'
+
+          - if is_manager
+            details class="mt-3 pt-2 border-t border-gray-100"
+              summary class="cursor-pointer text-xs font-medium text-gray-500 hover:text-gray-800" Renommer
+              = form_with model: folder, url: document_folder_path(folder), method: :patch, class: 'mt-2 flex gap-2' do |f|
+                = f.text_field :name, required: true, class: 'min-w-0 flex-1 rounded border border-gray-300 px-2 py-1 text-xs'
+                = f.submit 'OK', class: 'rounded bg-indigo-600 px-2.5 py-1 text-xs font-semibold text-white cursor-pointer'
+
+div
+  h2 class="text-xs font-bold tracking-wider uppercase text-gray-400 mb-3"
+    = @query.present? ? "Résultats pour « #{@query} »" : 'Fichiers'
+
+  - if @documents.present?
+    div class="overflow-hidden rounded-xl border border-gray-200 bg-white divide-y divide-gray-200"
+      - @documents.each do |doc|
+        div class="flex flex-wrap items-center justify-between gap-4 p-4"
+          div class="flex items-center gap-3.5 min-w-0 flex-1"
+            span class="rounded bg-indigo-50 px-2 py-1 text-[11px] font-extrabold text-indigo-700 shrink-0"
+              = doc.extension.presence || 'DOC'
+            div class="min-w-0 flex-1"
+              = link_to doc.title, document_path(doc), target: '_blank', rel: 'noopener', class: 'text-sm font-semibold text-gray-900 hover:text-indigo-600 block truncate'
+              p class="text-xs text-gray-500 mt-0.5"
+                - meta = []
+                - meta << (doc.document_folder&.name || 'Racine')
+                - meta << number_to_human_size(doc.file.blob.byte_size) if doc.file.attached?
+                = meta.join(' · ')
+
+          div class="flex items-center gap-2 shrink-0"
+            button type="button" class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer" data-controller="copy-link" data-copy-link-url-value=document_url(doc) data-action="copy-link#copy"
+              | 🔗 Copier le lien
+            = link_to 'Ouvrir', document_path(doc), target: '_blank', rel: 'noopener', class: 'rounded-md bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-gray-800'
+            - if is_manager
+              = button_to 'Supprimer', document_path(doc), method: :delete, data: { turbo_confirm: 'Supprimer ce document ?' }, class: 'rounded-md border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 cursor-pointer'
+  - else
+    div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center text-sm text-gray-500"
+      = @query.present? ? 'Aucun document ne correspond à cette recherche.' : 'Aucun document ici pour le moment.'

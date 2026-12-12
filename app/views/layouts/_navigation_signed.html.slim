@@ -47,7 +47,8 @@
             - current_user.sections.includes(:club).each do |section|
               = link_to section.to_s, section, class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap", role: "menuitem", tabindex: "-1"
 
-            = link_to 'Annonces du club', club_announcements_path, class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap border-t-2 border-grey-50", role: "menuitem", tabindex: "-1"
+            = link_to 'Documents du club', documents_path, class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap border-t-2 border-grey-50", role: "menuitem", tabindex: "-1"
+            = link_to 'Annonces du club', club_announcements_path, class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap", role: "menuitem", tabindex: "-1"
 
             - if current_user.editorial_manager?
               = link_to 'Éditorial', editorial_news_articles_path, class: "block px-4 py-2 text-sm text-gray-700 whitespace-nowrap border-t-2 border-grey-50", role: "menuitem", tabindex: "-1"

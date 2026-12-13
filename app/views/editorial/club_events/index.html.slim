@@ -11,7 +11,7 @@ div class="flex flex-wrap items-center justify-between gap-4 mb-6"
     - @events.each do |event|
       div class="flex flex-wrap items-center justify-between gap-4 p-4"
         div class="flex items-center gap-4 min-w-0 flex-1"
-          div class="min-w-14 rounded-lg bg-[#FFB800] px-2.5 py-1.5 text-center text-[#000000] shrink-0"
+          div class="min-w-14 rounded-lg bg-martigua px-2.5 py-1.5 text-center text-martigua-dark shrink-0"
             div class="text-lg font-extrabold leading-none" = event.starts_at.strftime('%d')
             div class="text-[10px] font-bold uppercase" = l(event.starts_at.to_date, format: '%b')
           div class="min-w-0 flex-1"

@@ -1,6 +1,6 @@
-div class="bg-[#FFB800] px-6 py-7 lg:px-10"
+div class="bg-martigua px-6 py-7 lg:px-10"
   div class="mx-auto max-w-7xl flex flex-wrap justify-center gap-10 sm:gap-16 lg:gap-24"
     - Array(@site[:stats]).each do |stat|
       div class="text-center"
-        div class="font-display text-5xl leading-none text-[#000000]" = stat['value']
-        div class="mt-1 text-xs font-bold tracking-widest uppercase text-[#000000]/65" = stat['label']
+        div class="font-display text-5xl leading-none text-martigua-dark" = stat['value']
+        div class="mt-1 text-xs font-bold tracking-widest uppercase text-martigua-dark/65" = stat['label']

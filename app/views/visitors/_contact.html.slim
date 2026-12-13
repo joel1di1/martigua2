@@ -3,7 +3,7 @@
 
 section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
-    p class="text-xs font-extrabold tracking-widest uppercase text-[#996E00] mb-3" Contact
+    p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Contact
     h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-12" Venez nous rejoindre
 
     div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20"
@@ -15,24 +15,24 @@ section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-
         div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
           div
             = f.label :first_name, 'Prénom', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
-            = f.text_field :first_name, required: true, placeholder: 'Jean', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#FFB800] focus:outline-none'
+            = f.text_field :first_name, required: true, placeholder: 'Jean', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-martigua focus:outline-none'
           div
             = f.label :last_name, 'Nom', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
-            = f.text_field :last_name, required: true, placeholder: 'Dupont', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#FFB800] focus:outline-none'
+            = f.text_field :last_name, required: true, placeholder: 'Dupont', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-martigua focus:outline-none'
 
         div
           = f.label :email, 'Email', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
-          = f.email_field :email, required: true, placeholder: 'jean.dupont@email.com', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#FFB800] focus:outline-none'
+          = f.email_field :email, required: true, placeholder: 'jean.dupont@email.com', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-martigua focus:outline-none'
 
         div
           = f.label :subject, 'Objet', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
-          = f.select :subject, Array(contact_info['subjects']), {}, id: 'contact_subject', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#FFB800] focus:outline-none'
+          = f.select :subject, Array(contact_info['subjects']), {}, id: 'contact_subject', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-martigua focus:outline-none'
 
         div
           = f.label :message, 'Message', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1.5'
-          = f.text_area :message, id: 'contact_message', required: true, rows: 5, placeholder: 'Votre message…', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-[#FFB800] focus:outline-none'
+          = f.text_area :message, id: 'contact_message', required: true, rows: 5, placeholder: 'Votre message…', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-3 text-sm text-neutral-900 focus:border-martigua focus:outline-none'
 
-        = f.submit 'Envoyer le message', class: 'w-full rounded-md bg-[#FFB800] py-4 text-sm font-extrabold tracking-wider uppercase text-[#000000] hover:bg-[#E0A200] transition-colors cursor-pointer'
+        = f.submit 'Envoyer le message', class: 'w-full rounded-md bg-martigua py-4 text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors cursor-pointer'
 
       div class="space-y-8"
         div
@@ -45,7 +45,7 @@ section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-
             - if contact_info['email'].present?
               div class="flex gap-3.5 items-center"
                 span class="text-lg" 📧
-                a href="mailto:#{contact_info['email']}" class="hover:text-[#996E00] underline-offset-2 hover:underline" = contact_info['email']
+                a href="mailto:#{contact_info['email']}" class="hover:text-martigua-ink underline-offset-2 hover:underline" = contact_info['email']
             - if contact_info['phone'].present?
               div class="flex gap-3.5 items-center"
                 span class="text-lg" 📞
@@ -57,4 +57,4 @@ section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-
             h3 class="font-display text-2xl text-neutral-900 mb-4" Suivez-nous
             div class="flex gap-3"
               - active_socials.each do |network, url|
-                = link_to network.capitalize, url, target: '_blank', rel: 'noopener', class: 'inline-flex items-center rounded-lg border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-2.5 text-sm font-semibold text-neutral-900 hover:border-[#FFB800] hover:bg-[#FFFBE5] transition-colors'
+                = link_to network.capitalize, url, target: '_blank', rel: 'noopener', class: 'inline-flex items-center rounded-lg border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-2.5 text-sm font-semibold text-neutral-900 hover:border-martigua hover:bg-[#FFFBE5] transition-colors'

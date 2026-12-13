@@ -1,11 +1,11 @@
 section id="partenaires" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl text-center"
-    p class="text-xs font-extrabold tracking-widest uppercase text-[#996E00] mb-3" Ils nous soutiennent
+    p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Ils nous soutiennent
     h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-12" = @partners[:title]
 
     div class="flex flex-wrap justify-center gap-5"
       - Array(@partners[:partners]).each do |partner|
-        - card_classes = 'flex h-28 w-52 items-center justify-center rounded-xl border border-[#E0E0DA] bg-white p-4 hover:border-[#FFB800] transition-colors group'
+        - card_classes = 'flex h-28 w-52 items-center justify-center rounded-xl border border-[#E0E0DA] bg-white p-4 hover:border-martigua transition-colors group'
         - if partner['url'].present?
           = link_to partner['url'], target: '_blank', rel: 'noopener', title: partner['name'], class: card_classes do
             - if partner['logo'].present?
@@ -20,4 +20,4 @@ section id="partenaires" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-
               span class="font-bold text-neutral-700 text-sm" = partner['name']
 
     div class="mt-10"
-      = link_to 'Devenir partenaire du club', '#contact', data: { action: 'public-nav#becomePartner' }, class: 'inline-block rounded border-2 border-neutral-900 px-7 py-3 text-xs font-bold tracking-wider uppercase text-neutral-900 hover:bg-[#FFB800] hover:border-[#FFB800] transition-colors'
+      = link_to 'Devenir partenaire du club', '#contact', data: { action: 'public-nav#becomePartner' }, class: 'inline-block rounded border-2 border-neutral-900 px-7 py-3 text-xs font-bold tracking-wider uppercase text-neutral-900 hover:bg-martigua hover:border-martigua transition-colors'

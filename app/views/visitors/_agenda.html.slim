@@ -1,7 +1,7 @@
 section id="agenda" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
     div class="max-w-xl mb-10"
-      p class="text-xs font-extrabold tracking-widest uppercase text-[#996E00] mb-3" Calendrier
+      p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Calendrier
       h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" Prochains matchs & événements
       p class="text-base text-neutral-600 leading-relaxed" Venez encourager nos équipes et participer à la vie du club !
 
@@ -9,8 +9,8 @@ section id="agenda" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-1
       div class="grid grid-cols-1 md:grid-cols-2 gap-4"
         - @agenda_items.each do |item|
           - is_event = item.kind == :event
-          div class="flex items-center gap-5 rounded-lg p-5 border-l-4 #{is_event ? 'bg-[#FFFBE5] border-[#000000]' : 'bg-[#F4F4F1] border-[#FFB800]'}"
-            div class="min-w-14 rounded-md px-3 py-2 text-center shrink-0 #{is_event ? 'bg-[#000000] text-[#FFB800]' : 'bg-[#FFB800] text-[#000000]'}"
+          div class="flex items-center gap-5 rounded-lg p-5 border-l-4 #{is_event ? 'bg-[#FFFBE5] border-martigua-dark' : 'bg-[#F4F4F1] border-martigua'}"
+            div class="min-w-14 rounded-md px-3 py-2 text-center shrink-0 #{is_event ? 'bg-martigua-dark text-martigua' : 'bg-martigua text-martigua-dark'}"
               - if item.date.present?
                 div class="font-display text-3xl leading-none" = item.date.strftime('%d')
                 div class="text-[10px] font-extrabold tracking-wider uppercase" = l(item.date.to_date, format: '%b')
@@ -19,7 +19,7 @@ section id="agenda" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-1
             div class="min-w-0 flex-1"
               h3 class="text-sm sm:text-base font-bold text-neutral-900 truncate" = item.title
               p class="text-xs sm:text-sm text-neutral-600 mt-0.5" = item.subtitle
-            span class="shrink-0 rounded px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase #{is_event ? 'bg-[#000000] text-[#FFB800]' : 'border border-neutral-900 text-neutral-900'}"
+            span class="shrink-0 rounded px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase #{is_event ? 'bg-martigua-dark text-martigua' : 'border border-neutral-900 text-neutral-900'}"
               = truncate(item.badge.to_s, length: 18)
     - else
       p class="text-neutral-500 text-sm" Le calendrier des prochains matchs et événements sera bientôt publié.

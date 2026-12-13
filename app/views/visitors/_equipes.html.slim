@@ -1,24 +1,24 @@
 section id="equipes" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
     div class="max-w-xl mb-12"
-      p class="text-xs font-extrabold tracking-widest uppercase text-[#996E00] mb-3" Nos équipes
+      p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Nos équipes
       h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" = @teams_doc[:title]
       div class="text-base text-neutral-600 leading-relaxed"
         == @teams_doc.html
 
     div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
       - Array(@teams_doc[:teams]).each do |team|
-        article class="flex flex-col rounded-xl border border-[#E3E3DF] bg-white overflow-hidden hover:border-[#FFB800] transition-colors"
+        article class="flex flex-col rounded-xl border border-[#E3E3DF] bg-white overflow-hidden hover:border-martigua transition-colors"
           - if team['image'].present?
-            = image_tag team['image'], alt: team['name'], class: 'h-44 w-full object-cover border-b-[3px] border-[#FFB800]', loading: 'lazy'
+            = image_tag team['image'], alt: team['name'], class: 'h-44 w-full object-cover border-b-[3px] border-martigua', loading: 'lazy'
           - else
-            div class="h-32 w-full bg-[#000000] border-b-[3px] border-[#FFB800] flex items-center justify-center text-5xl"
+            div class="h-32 w-full bg-martigua-dark border-b-[3px] border-martigua flex items-center justify-center text-5xl"
               = team['emoji'].presence || '🤾'
           div class="flex flex-1 flex-col p-6 text-center"
             h3 class="font-display text-2xl tracking-wide text-neutral-900 mb-1" = team['name']
             p class="text-sm text-neutral-600 leading-relaxed" = team['description']
             div class="mt-4"
-              span class="inline-block rounded-full bg-[#FFB800] px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#000000]" = team['badge']
+              span class="inline-block rounded-full bg-martigua px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase text-martigua-dark" = team['badge']
             - if team['training_place'].present? || team['training_schedule'].present?
               div class="mt-4 pt-3 border-t border-[#ECECE8] text-left text-xs text-neutral-600 space-y-1"
                 - if team['training_place'].present?
@@ -26,4 +26,4 @@ section id="equipes" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg
                 - if team['training_schedule'].present?
                   p = "🕒 #{team['training_schedule']}"
             - if team['ffhb_url'].present?
-              = link_to 'Calendrier & résultats FFHB', team['ffhb_url'], target: '_blank', rel: 'noopener', class: 'mt-4 block rounded-md border border-neutral-900 px-3 py-2 text-xs font-bold text-neutral-900 hover:bg-[#FFB800] hover:border-[#FFB800] transition-colors'
+              = link_to 'Calendrier & résultats FFHB', team['ffhb_url'], target: '_blank', rel: 'noopener', class: 'mt-4 block rounded-md border border-neutral-900 px-3 py-2 text-xs font-bold text-neutral-900 hover:bg-martigua hover:border-martigua transition-colors'

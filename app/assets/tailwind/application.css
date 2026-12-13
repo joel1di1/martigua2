@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+  --color-martigua: #FFB800;
+  --color-martigua-hover: #E0A200;
+  --color-martigua-ink: #996E00;
+  --color-martigua-dark: #000000;
+}
+
 @keyframes selection-highlight {
   from {
     background-color: rgb(224 231 255);

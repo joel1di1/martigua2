@@ -2,26 +2,26 @@ section id="actualites" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:
   div class="mx-auto max-w-7xl"
     div class="flex flex-wrap items-end justify-between gap-6 mb-12"
       div
-        p class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00] mb-3" Actualités
+        p class="text-xs font-extrabold tracking-widest uppercase text-[#996E00] mb-3" Actualités
         h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900" Les dernières nouvelles du club
       - if respond_to?(:news_articles_path)
-        = link_to 'Toutes les actualités', news_articles_path, class: 'rounded border-2 border-neutral-900 px-6 py-3 text-xs font-bold tracking-wider uppercase text-neutral-900 hover:bg-[#F5C800] hover:border-[#F5C800] transition-colors'
+        = link_to 'Toutes les actualités', news_articles_path, class: 'rounded border-2 border-neutral-900 px-6 py-3 text-xs font-bold tracking-wider uppercase text-neutral-900 hover:bg-[#FFB800] hover:border-[#FFB800] transition-colors'
 
     - if @latest_articles.present?
       div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
         - @latest_articles.each do |article|
-          = link_to news_article_path(article), class: 'group flex flex-col rounded-lg border border-[#E3E3DF] bg-white overflow-hidden shadow-xs hover:border-[#F5C800] transition-colors' do
-            div class="h-40 w-full bg-[#0D0D0D] border-b-[3px] border-[#F5C800] flex items-center justify-center overflow-hidden"
+          = link_to news_article_path(article), class: 'group flex flex-col rounded-lg border border-[#E3E3DF] bg-white overflow-hidden shadow-xs hover:border-[#FFB800] transition-colors' do
+            div class="h-40 w-full bg-[#000000] border-b-[3px] border-[#FFB800] flex items-center justify-center overflow-hidden"
               - if article.photo.attached?
                 = image_tag article.photo.variant(:card), alt: article.title, class: 'h-full w-full object-cover'
               - else
                 span class="text-5xl" = article.emoji.presence || '📰'
             div class="flex flex-1 flex-col p-5"
-              span class="text-[11px] font-extrabold tracking-widest uppercase text-[#8A6D00] mb-2" = article.category.presence || 'Club'
-              h3 class="text-base font-bold text-neutral-900 leading-snug mb-2 group-hover:text-[#8A6D00] transition-colors" = article.title
+              span class="text-[11px] font-extrabold tracking-widest uppercase text-[#996E00] mb-2" = article.category.presence || 'Club'
+              h3 class="text-base font-bold text-neutral-900 leading-snug mb-2 group-hover:text-[#996E00] transition-colors" = article.title
               p class="text-sm text-neutral-600 leading-relaxed mb-4 line-clamp-3" = truncate(article.body.to_s, length: 110)
               div class="mt-auto pt-3 border-t border-[#ECECE8] flex items-center justify-between text-xs"
                 span class="text-neutral-500" = l(article.published_at.to_date, format: :long)
-                span class="font-bold text-[#8A6D00]" Lire
+                span class="font-bold text-[#996E00]" Lire
     - else
       p class="text-neutral-500 text-sm" Les prochaines actualités du club seront bientôt publiées.

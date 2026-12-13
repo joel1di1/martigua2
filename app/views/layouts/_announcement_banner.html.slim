@@ -1,11 +1,11 @@
 - if user_signed_in? && editorial_site_enabled?
   - unseen = ClubAnnouncement.unseen_for(current_user)
   - if unseen.present?
-    div class="bg-[#F5C800] text-[#0D0D0D] px-4 py-3 shadow-sm" role="region" aria-label="Annonce du club"
+    div class="bg-[#FFB800] text-[#000000] px-4 py-3 shadow-sm" role="region" aria-label="Annonce du club"
       div class="mx-auto max-w-5xl flex flex-wrap items-center justify-between gap-3"
         div class="flex items-start gap-3 min-w-0 flex-1"
           span class="text-xl shrink-0" 📣
           div class="min-w-0"
             p class="text-sm font-extrabold" = unseen.title
-            p class="text-xs sm:text-sm text-[#0D0D0D]/80" = truncate(unseen.body, length: 180)
-        = button_to "✓ J'ai vu", dismiss_club_announcements_path, method: :post, class: 'shrink-0 rounded-md bg-[#0D0D0D] px-4 py-2 text-xs font-extrabold tracking-wider uppercase text-[#F5C800] hover:bg-neutral-800 cursor-pointer'
+            p class="text-xs sm:text-sm text-[#000000]/80" = truncate(unseen.body, length: 180)
+        = button_to "✓ J'ai vu", dismiss_club_announcements_path, method: :post, class: 'shrink-0 rounded-md bg-[#000000] px-4 py-2 text-xs font-extrabold tracking-wider uppercase text-[#FFB800] hover:bg-neutral-800 cursor-pointer'

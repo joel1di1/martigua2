@@ -1,10 +1,10 @@
-footer class="bg-[#0D0D0D] border-t-2 border-[#F5C800] px-6 py-12 lg:px-10"
+footer class="bg-[#000000] border-t-2 border-[#FFB800] px-6 py-12 lg:px-10"
   div class="mx-auto max-w-7xl"
     div class="flex flex-col gap-10 md:flex-row md:justify-between mb-10"
       div class="flex items-center gap-4"
-        = image_tag 'editorial/logo.png', alt: 'Logo Martigua SCL', class: 'h-20 w-auto rounded-lg border border-[#F5C800]'
+        = image_tag 'editorial/logo.png', alt: 'Logo Martigua SCL', class: 'h-20 w-auto rounded-lg border border-[#FFB800]'
         div
-          h2 class="font-display text-2xl tracking-widest text-[#F5C800]" Martigua Handball
+          h2 class="font-display text-2xl tracking-widest text-[#FFB800]" Martigua Handball
           p class="text-sm text-neutral-400 mt-1"
             | Martigua Sports Culture Loisirs
             br
@@ -14,29 +14,29 @@ footer class="bg-[#0D0D0D] border-t-2 border-[#F5C800] px-6 py-12 lg:px-10"
         div
           h3 class="text-xs font-extrabold tracking-widest uppercase text-neutral-400 mb-4" Navigation
           ul class="space-y-2.5 text-sm text-neutral-300"
-            li = link_to 'Actualités', root_path(anchor: 'actualites'), class: 'hover:text-[#F5C800] transition-colors'
-            li = link_to 'Équipes', root_path(anchor: 'equipes'), class: 'hover:text-[#F5C800] transition-colors'
-            li = link_to 'Agenda', root_path(anchor: 'agenda'), class: 'hover:text-[#F5C800] transition-colors'
-            li = link_to 'Bureau', root_path(anchor: 'bureau'), class: 'hover:text-[#F5C800] transition-colors'
-            li = link_to 'Adhésion', root_path(anchor: 'adhesion'), class: 'hover:text-[#F5C800] transition-colors'
-            li = link_to 'Boutique', shop_path, class: 'hover:text-[#F5C800] transition-colors'
+            li = link_to 'Actualités', root_path(anchor: 'actualites'), class: 'hover:text-[#FFB800] transition-colors'
+            li = link_to 'Équipes', root_path(anchor: 'equipes'), class: 'hover:text-[#FFB800] transition-colors'
+            li = link_to 'Agenda', root_path(anchor: 'agenda'), class: 'hover:text-[#FFB800] transition-colors'
+            li = link_to 'Bureau', root_path(anchor: 'bureau'), class: 'hover:text-[#FFB800] transition-colors'
+            li = link_to 'Adhésion', root_path(anchor: 'adhesion'), class: 'hover:text-[#FFB800] transition-colors'
+            li = link_to 'Boutique', shop_path, class: 'hover:text-[#FFB800] transition-colors'
 
         div
           h3 class="text-xs font-extrabold tracking-widest uppercase text-neutral-400 mb-4" Membre
           ul class="space-y-2.5 text-sm text-neutral-300"
             - if user_signed_in?
-              li = link_to 'Mon espace', (current_user.sections.first ? section_path(current_user.sections.first) : edit_user_path(current_user)), class: 'hover:text-[#F5C800] transition-colors'
+              li = link_to 'Mon espace', (current_user.sections.first ? section_path(current_user.sections.first) : edit_user_path(current_user)), class: 'hover:text-[#FFB800] transition-colors'
             - else
-              li = link_to 'Se connecter', new_user_session_path, class: 'hover:text-[#F5C800] transition-colors'
-            li = link_to 'Contact', root_path(anchor: 'contact'), class: 'hover:text-[#F5C800] transition-colors'
-            li = link_to 'Confidentialité', privacy_path, class: 'hover:text-[#F5C800] transition-colors'
+              li = link_to 'Se connecter', new_user_session_path, class: 'hover:text-[#FFB800] transition-colors'
+            li = link_to 'Contact', root_path(anchor: 'contact'), class: 'hover:text-[#FFB800] transition-colors'
+            li = link_to 'Confidentialité', privacy_path, class: 'hover:text-[#FFB800] transition-colors'
 
     div class="border-t border-neutral-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-neutral-500"
       p
         | © #{Time.zone.today.year} 
-        span class="text-[#F5C800]" Martigua Sports Culture Loisirs
+        span class="text-[#FFB800]" Martigua Sports Culture Loisirs
         |  – Tous droits réservés
       p
         | Fait avec 
-        span class="text-[#F5C800]" ♥
+        span class="text-[#FFB800]" ♥
         |  à Paris 19e

@@ -12,7 +12,7 @@ html lang="fr" class="scroll-smooth"
     = stylesheet_link_tag 'tailwind', 'data-turbo-track': 'reload'
     = javascript_importmap_tags
     link rel="manifest" href="/manifest.json"
-  body class="font-sans-editorial bg-[#0D0D0D] text-white antialiased overflow-x-hidden" data-controller="public-nav"
+  body class="font-sans-editorial bg-[#000000] text-white antialiased overflow-x-hidden" data-controller="public-nav"
     = render 'visitors/navbar'
 
     - if flash[:notice].present? || flash[:alert].present?

@@ -8,7 +8,7 @@ Référence prototype : [martigua.netlify.app](https://martigua.netlify.app/) (e
 
 - **Mono-club en pratique** : Martigua2 ne gère qu'un seul club (Martigua SCL). La table `clubs` reste utilisée pour les équipes adverses, mais les nouveaux modèles éditoriaux/documentaires ne s'y couplent pas (pas de `club_id`, pas de lien vers `/clubs`).
 - **Deux univers qui ne se marchent pas sur les pieds** :
-  - **Univers Vitrine publique** (`/`, `/actualites`, `/boutique`, `/contact`) : layout dédié `app/views/layouts/public.html.slim` (charte noir `#0D0D0D` / jaune `#F5C800` / sections claires, sans CSS legacy).
+  - **Univers Vitrine publique** (`/`, `/actualites`, `/boutique`, `/contact`) : layout dédié `app/views/layouts/public.html.slim` (charte noir `#000000` / jaune `#FFB800` / sections claires, sans CSS legacy).
   - **Univers App connectée** (sections, matchs, entraînements, documents, annonces, admin `/editorial/...`) : **cohabitation des deux designs existants** (`application.html.slim` classique et `app_shell.html.slim` via `NewDesign`). Les nouvelles pages connectées fonctionnent dans les deux layouts sans imposer de migrer le reste de l'app.
 - **Approche hybride pour le contenu** :
   - **Contenu statique en Markdown (avec frontmatter YAML)** dans `content/` + médias dans `app/assets/images/editorial/`, splitté en petits fichiers par rubrique. Éditable par PR ou via un agent autonome sur issue GitHub.

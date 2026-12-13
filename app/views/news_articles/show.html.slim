@@ -2,17 +2,17 @@
 
 article class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px-10"
   div class="mx-auto max-w-3xl"
-    = link_to '← Toutes les actualités', news_articles_path, class: 'inline-block text-sm font-bold text-[#8A6D00] hover:underline mb-7'
+    = link_to '← Toutes les actualités', news_articles_path, class: 'inline-block text-sm font-bold text-[#996E00] hover:underline mb-7'
 
     div class="rounded-2xl border border-[#E3E3DF] bg-white overflow-hidden shadow-xs"
       - if @article.photo.attached?
-        = image_tag @article.photo.variant(:hero), alt: @article.title, class: 'w-full max-h-[420px] object-cover border-b-4 border-[#F5C800]'
+        = image_tag @article.photo.variant(:hero), alt: @article.title, class: 'w-full max-h-[420px] object-cover border-b-4 border-[#FFB800]'
       - else
-        div class="bg-[#0D0D0D] border-b-4 border-[#F5C800] py-12 text-center text-6xl" = @article.emoji.presence || '📰'
+        div class="bg-[#000000] border-b-4 border-[#FFB800] py-12 text-center text-6xl" = @article.emoji.presence || '📰'
 
       div class="p-8 sm:p-10"
         div class="flex items-center gap-3 text-xs mb-4"
-          span class="font-extrabold tracking-widest uppercase text-[#8A6D00]" = @article.category.presence || 'Club'
+          span class="font-extrabold tracking-widest uppercase text-[#996E00]" = @article.category.presence || 'Club'
           span class="text-neutral-300" ·
           time class="text-neutral-500" datetime=@article.published_at.iso8601 = l(@article.published_at.to_date, format: :long)
 

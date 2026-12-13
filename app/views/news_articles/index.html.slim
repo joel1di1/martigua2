@@ -2,32 +2,32 @@
 
 section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
-    = link_to '← Retour au site', root_path, class: 'inline-block text-sm font-bold text-[#8A6D00] hover:underline mb-7'
-    p class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00] mb-3" Actualités
+    = link_to '← Retour au site', root_path, class: 'inline-block text-sm font-bold text-[#996E00] hover:underline mb-7'
+    p class="text-xs font-extrabold tracking-widest uppercase text-[#996E00] mb-3" Actualités
     h1 class="font-display text-5xl sm:text-6xl leading-none text-neutral-900 mb-8" Toutes les nouvelles du club
 
     - if @categories.present?
       div class="flex flex-wrap gap-2 mb-10"
-        = link_to 'Toutes', news_articles_path, class: "rounded-full px-4 py-1.5 text-xs font-bold border transition-colors #{@selected_category.blank? ? 'bg-[#F5C800] border-[#F5C800] text-[#0D0D0D]' : 'bg-white border-[#DDDDD8] text-neutral-700 hover:border-[#F5C800]'}"
+        = link_to 'Toutes', news_articles_path, class: "rounded-full px-4 py-1.5 text-xs font-bold border transition-colors #{@selected_category.blank? ? 'bg-[#FFB800] border-[#FFB800] text-[#000000]' : 'bg-white border-[#DDDDD8] text-neutral-700 hover:border-[#FFB800]'}"
         - @categories.each do |cat|
-          = link_to cat, news_articles_path(category: cat), class: "rounded-full px-4 py-1.5 text-xs font-bold border transition-colors #{@selected_category == cat ? 'bg-[#F5C800] border-[#F5C800] text-[#0D0D0D]' : 'bg-white border-[#DDDDD8] text-neutral-700 hover:border-[#F5C800]'}"
+          = link_to cat, news_articles_path(category: cat), class: "rounded-full px-4 py-1.5 text-xs font-bold border transition-colors #{@selected_category == cat ? 'bg-[#FFB800] border-[#FFB800] text-[#000000]' : 'bg-white border-[#DDDDD8] text-neutral-700 hover:border-[#FFB800]'}"
 
     - if @articles.present?
       div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
         - @articles.each do |article|
-          = link_to news_article_path(article), class: 'group flex flex-col rounded-lg border border-[#E3E3DF] bg-white overflow-hidden shadow-xs hover:border-[#F5C800] transition-colors' do
-            div class="h-40 w-full bg-[#0D0D0D] border-b-[3px] border-[#F5C800] flex items-center justify-center overflow-hidden"
+          = link_to news_article_path(article), class: 'group flex flex-col rounded-lg border border-[#E3E3DF] bg-white overflow-hidden shadow-xs hover:border-[#FFB800] transition-colors' do
+            div class="h-40 w-full bg-[#000000] border-b-[3px] border-[#FFB800] flex items-center justify-center overflow-hidden"
               - if article.photo.attached?
                 = image_tag article.photo.variant(:card), alt: article.title, class: 'h-full w-full object-cover', loading: 'lazy'
               - else
                 span class="text-5xl" = article.emoji.presence || '📰'
             div class="flex flex-1 flex-col p-5"
-              span class="text-[11px] font-extrabold tracking-widest uppercase text-[#8A6D00] mb-2" = article.category.presence || 'Club'
-              h2 class="text-base font-bold text-neutral-900 leading-snug mb-2 group-hover:text-[#8A6D00] transition-colors" = article.title
+              span class="text-[11px] font-extrabold tracking-widest uppercase text-[#996E00] mb-2" = article.category.presence || 'Club'
+              h2 class="text-base font-bold text-neutral-900 leading-snug mb-2 group-hover:text-[#996E00] transition-colors" = article.title
               p class="text-sm text-neutral-600 leading-relaxed mb-4 line-clamp-3" = truncate(article.body.to_s, length: 120)
               div class="mt-auto pt-3 border-t border-[#ECECE8] flex items-center justify-between text-xs"
                 span class="text-neutral-500" = l(article.published_at.to_date, format: :long)
-                span class="font-bold text-[#8A6D00]" Lire
+                span class="font-bold text-[#996E00]" Lire
 
       div class="mt-10 flex justify-center"
         = paginate @articles

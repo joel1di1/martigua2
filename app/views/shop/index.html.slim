@@ -2,15 +2,15 @@
 
 section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
-    = link_to '← Retour au site', root_path, class: 'inline-block text-sm font-bold text-[#8A6D00] hover:underline mb-7'
-    p class="text-xs font-extrabold tracking-widest uppercase text-[#8A6D00] mb-3" Boutique du club
+    = link_to '← Retour au site', root_path, class: 'inline-block text-sm font-bold text-[#996E00] hover:underline mb-7'
+    p class="text-xs font-extrabold tracking-widest uppercase text-[#996E00] mb-3" Boutique du club
     h1 class="font-display text-5xl sm:text-6xl leading-none text-neutral-900 mb-4" Portez les couleurs du Martigua
     p class="text-base text-neutral-600 max-w-xl mb-12" Choisissez un article pour voir le modèle, les couleurs et les tailles disponibles.
 
     - if @products.present?
       div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         - @products.each do |product|
-          = link_to shop_product_path(product[:slug]), class: 'group flex flex-col rounded-xl border border-[#E0E0DA] bg-white overflow-hidden hover:border-[#F5C800] transition-colors' do
+          = link_to shop_product_path(product[:slug]), class: 'group flex flex-col rounded-xl border border-[#E0E0DA] bg-white overflow-hidden hover:border-[#FFB800] transition-colors' do
             div class="h-56 bg-[#F4F4F1] flex items-center justify-center overflow-hidden"
               - if product[:image].present?
                 = image_tag product[:image], alt: product[:name], class: 'h-full w-full object-cover', loading: 'lazy'
@@ -19,13 +19,13 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
             div class="flex flex-1 flex-col gap-2.5 p-5"
               div class="flex items-baseline justify-between gap-2"
                 h2 class="text-base font-extrabold text-neutral-900" = product[:name]
-                span class="shrink-0 rounded-md bg-[#F5C800] px-2.5 py-0.5 font-display text-2xl leading-tight text-[#0D0D0D]" = product[:price]
+                span class="shrink-0 rounded-md bg-[#FFB800] px-2.5 py-0.5 font-display text-2xl leading-tight text-[#000000]" = product[:price]
               p class="text-sm text-neutral-600 leading-relaxed" = product.body
               - sizes = Array(product[:sizes]).compact_blank
               - if sizes.present?
                 div class="flex flex-wrap gap-1.5 pt-1"
                   - sizes.each do |size|
                     span class="rounded border border-[#D6D6CF] px-2 py-0.5 text-xs font-bold text-neutral-700" = size
-              span class="mt-auto pt-3 text-sm font-extrabold text-neutral-900 group-hover:text-[#8A6D00]" Voir l'article
+              span class="mt-auto pt-3 text-sm font-extrabold text-neutral-900 group-hover:text-[#996E00]" Voir l'article
     - else
       p class="text-neutral-600" La boutique sera bientôt en ligne.

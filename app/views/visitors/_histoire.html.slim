@@ -1,9 +1,9 @@
-section id="histoire" class="bg-[#F5C800] text-[#0D0D0D] py-20 lg:py-24 px-6 lg:px-10"
+section id="histoire" class="bg-[#FFB800] text-[#000000] py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
     div class="max-w-xl mb-14"
-      p class="text-xs font-extrabold tracking-widest uppercase text-[#0D0D0D]/55 mb-3" Notre histoire
-      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-[#0D0D0D] mb-4" = @history[:title]
-      div class="text-base text-[#0D0D0D]/75 leading-relaxed"
+      p class="text-xs font-extrabold tracking-widest uppercase text-[#000000]/55 mb-3" Notre histoire
+      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-[#000000] mb-4" = @history[:title]
+      div class="text-base text-[#000000]/75 leading-relaxed"
         == @history.html
 
     div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center"
@@ -11,14 +11,14 @@ section id="histoire" class="bg-[#F5C800] text-[#0D0D0D] py-20 lg:py-24 px-6 lg:
         - events = Array(@history[:events])
         - events.each_with_index do |event, idx|
           li class="flex gap-6"
-            div class="font-display text-3xl leading-none text-[#0D0D0D] min-w-16 text-right" = event['year']
+            div class="font-display text-3xl leading-none text-[#000000] min-w-16 text-right" = event['year']
             div class="relative flex flex-col items-center"
-              span class="mt-1.5 h-3.5 w-3.5 rounded-full bg-[#0D0D0D] shrink-0"
+              span class="mt-1.5 h-3.5 w-3.5 rounded-full bg-[#000000] shrink-0"
               - if idx < events.length - 1
-                span class="w-0.5 flex-1 bg-[#0D0D0D]/20 mt-1"
+                span class="w-0.5 flex-1 bg-[#000000]/20 mt-1"
             div class="pb-2"
-              h3 class="text-base font-bold text-[#0D0D0D] mb-1" = event['title']
-              p class="text-sm text-[#0D0D0D]/70 leading-relaxed" = event['text']
+              h3 class="text-base font-bold text-[#000000] mb-1" = event['title']
+              p class="text-sm text-[#000000]/70 leading-relaxed" = event['text']
 
       div class="flex items-center justify-center"
         = image_tag 'editorial/logo.png', alt: 'Logo Martigua SCL', class: 'w-56 sm:w-72 lg:w-80 h-auto rounded-2xl shadow-2xl'

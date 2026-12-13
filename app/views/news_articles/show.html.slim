@@ -19,4 +19,4 @@ article class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
         h1 class="text-2xl sm:text-3xl font-extrabold text-neutral-900 leading-tight mb-6" = @article.title
 
         div class="prose max-w-none text-neutral-700 leading-relaxed space-y-4"
-          == sanitize(EditorialContent.render_markdown(@article.body))
+          = sanitize(EditorialContent.render_markdown(@article.body))

@@ -73,6 +73,6 @@ class ShopProduct < ApplicationRecord
     return if buy_url.blank?
     return if safe_buy_url.present?
 
-    errors.add(:buy_url, 'doit commencer par http:// ou https://')
+    errors.add(:buy_url, 'doit commencer par https://')
   end
 end

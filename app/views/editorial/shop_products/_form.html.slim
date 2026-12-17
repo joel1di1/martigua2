@@ -17,12 +17,6 @@
     = f.label :description, 'Description (Markdown accepté)', class: 'block text-sm font-semibold text-gray-700 mb-1'
     = f.text_area :description, rows: 4, placeholder: 'Modèle, matière, détails…', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
 
-  - unless Helloasso::Client.configured?
-    div
-      = f.label :buy_url, "Lien d'achat AssoConnect", class: 'block text-sm font-semibold text-gray-700 mb-1'
-      = f.url_field :buy_url, placeholder: 'https://futur.martigua.org/collect/description/...', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
-      p class="text-xs text-gray-500 mt-1" Laisser vide pour afficher « Bientôt disponible » sur la fiche produit.
-
   div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
     div
       = f.label :colors, 'Couleurs disponibles (séparées par ; ou ,)', class: 'block text-sm font-semibold text-gray-700 mb-1'
@@ -42,6 +36,15 @@
   div
     = f.label :photos, 'Ajouter des photos (la 1re est la photo principale)', class: 'block text-sm font-semibold text-gray-700 mb-1'
     = f.file_field :photos, multiple: true, accept: 'image/*', class: 'block w-full rounded-md border border-dashed border-gray-300 p-3 text-sm text-gray-600'
+
+  div class="border-t border-gray-100 pt-4"
+    = f.label :buy_url, "Lien d'achat AssoConnect (optionnel)", class: 'block text-sm font-semibold text-gray-700 mb-1'
+    = f.url_field :buy_url, placeholder: 'https://futur.martigua.org/collect/description/...', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+    p class="text-xs text-gray-500 mt-1"
+      - if Helloasso::Client.configured?
+        | Utilisé uniquement en secours si le paiement HelloAsso est désactivé. Actuellement le panier et le paiement HelloAsso sont actifs.
+      - else
+        | Lien vers la page de paiement AssoConnect du club. Laisser vide pour afficher « Bientôt disponible » sur la fiche produit.
 
   div class="flex justify-end gap-3 pt-2"
     = link_to 'Annuler', editorial_shop_products_path, class: 'rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50'

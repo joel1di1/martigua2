@@ -8,7 +8,8 @@ div class="mb-6"
 div class="rounded-xl border border-gray-200 bg-white p-5 mb-6"
   h2 class="text-sm font-bold text-gray-900 mb-3" Ajouter un membre à l'équipe communication
   = form_with url: editorial_roles_path, method: :post, class: 'flex flex-wrap items-center gap-3' do |f|
-    = f.select :user_id, @available_users.map { |u| [u.full_name_with_email, u.id] }, { prompt: 'Choisir un membre…' }, required: true, class: 'min-w-72 flex-1 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm'
+    div class="min-w-72 flex-1"
+      = f.select :user_id, @available_users.map { |u| [u.full_name_with_email, u.id] }, { include_blank: 'Choisir un membre…' }, required: true, data: { controller: 'ts--select' }, class: 'w-full'
     = f.submit 'Accorder les droits', class: 'rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 cursor-pointer'
 
 - if @roles.present?

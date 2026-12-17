@@ -17,6 +17,23 @@ RSpec.describe 'Editorial::Roles' do
     expect(response).to redirect_to(editorial_news_articles_path)
   end
 
+  it 'lists only current-season members in alphabetical order with autocomplete' do
+    section = create(:section, club:)
+    zoe = create(:user, first_name: 'Zoé', last_name: 'Martin', email: 'zoe@example.com')
+    alice = create(:user, first_name: 'Alice', last_name: 'Dupont', email: 'alice@example.com')
+    inactive = create(:user, first_name: 'Ancien', last_name: 'Joueur', email: 'ancien@example.com')
+    section.add_player!(zoe)
+    section.add_player!(alice)
+
+    sign_in super_admin, scope: :user
+    get editorial_roles_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('data-controller="ts--select"')
+    expect(response.body).not_to include(inactive.email)
+    expect(response.body.index(alice.email)).to be < response.body.index(zoe.email)
+  end
+
   it 'allows super_admin to grant and revoke communication role' do
     sign_in super_admin, scope: :user
 

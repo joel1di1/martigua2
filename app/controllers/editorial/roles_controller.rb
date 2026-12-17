@@ -7,9 +7,12 @@ module Editorial
     def index
       @roles = ClubAdminRole.where(name: ClubAdminRole::COMMUNICATION).includes(:user, :club).order('users.last_name, users.first_name')
       existing_user_ids = @roles.map(&:user_id)
-      @available_users = User.where.not(id: existing_user_ids)
+      @available_users = User.joins(:participations)
+                             .where(participations: { season: Season.current })
+                             .where.not(id: existing_user_ids)
                              .where.not('email LIKE ?', "%@#{User::ANONYMIZED_EMAIL_DOMAIN}")
-                             .order(:last_name, :first_name)
+                             .distinct
+                             .sort_by { |u| u.full_name_with_email.downcase }
     end
 
     def create

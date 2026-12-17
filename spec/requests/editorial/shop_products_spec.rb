@@ -69,4 +69,17 @@ RSpec.describe 'Editorial::ShopProducts' do
 
     expect(response).to have_http_status(:unprocessable_content)
   end
+
+  it 'reorders products up and down even when positions are tied' do
+    sign_in com_user, scope: :user
+    first = ShopProduct.create!(name: 'Premier', position: 1)
+    second = ShopProduct.create!(name: 'Deuxième', position: 1)
+    third = ShopProduct.create!(name: 'Troisième', position: 5)
+
+    patch move_editorial_shop_product_path(second, direction: 'up')
+    expect(ShopProduct.ordered.pluck(:id)).to eq([second.id, first.id, third.id])
+
+    patch move_editorial_shop_product_path(second, direction: 'down')
+    expect(ShopProduct.ordered.pluck(:id)).to eq([first.id, second.id, third.id])
+  end
 end

@@ -34,6 +34,22 @@ class ShopProduct < ApplicationRecord
     nil
   end
 
+  def move!(direction)
+    ordered = ShopProduct.ordered.to_a
+    idx = ordered.index(self)
+    return if idx.nil?
+
+    target = direction.to_s == 'up' ? idx - 1 : idx + 1
+    return if target.negative? || target >= ordered.size
+
+    ordered[idx], ordered[target] = ordered[target], ordered[idx]
+    ShopProduct.transaction do
+      ordered.each_with_index do |product, i|
+        product.update!(position: i + 1) if product.position != i + 1
+      end
+    end
+  end
+
   private
 
   def assign_slug

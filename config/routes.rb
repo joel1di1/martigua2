@@ -143,6 +143,7 @@ Rails.application.routes.draw do
     resources :club_announcements, path: 'announcements', except: %i[show]
     resources :shop_products, path: 'boutique', except: %i[show] do
       member do
+        patch :move
         delete 'photos/:attachment_id', action: :destroy_photo, as: :destroy_photo
       end
     end

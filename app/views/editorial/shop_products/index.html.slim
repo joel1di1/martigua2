@@ -8,9 +8,12 @@ div class="flex flex-wrap items-center justify-between gap-4 mb-6"
 
 - if @products.present?
   div class="overflow-hidden rounded-xl border border-gray-200 bg-white divide-y divide-gray-200"
-    - @products.each do |product|
+    - @products.each_with_index do |product, idx|
       div class="flex flex-wrap items-center justify-between gap-4 p-4"
-        div class="flex items-center gap-4 min-w-0 flex-1"
+        div class="flex items-center gap-3 min-w-0 flex-1"
+          div class="flex flex-col gap-1 shrink-0"
+            = button_to '↑', move_editorial_shop_product_path(product, direction: 'up'), method: :patch, disabled: idx.zero?, title: 'Monter', aria: { label: "Monter #{product.name}" }, class: "inline-flex h-6 w-6 items-center justify-center rounded border text-xs font-bold #{idx.zero? ? 'border-gray-100 text-gray-300 cursor-not-allowed' : 'border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900 cursor-pointer'}"
+            = button_to '↓', move_editorial_shop_product_path(product, direction: 'down'), method: :patch, disabled: idx == @products.size - 1, title: 'Descendre', aria: { label: "Descendre #{product.name}" }, class: "inline-flex h-6 w-6 items-center justify-center rounded border text-xs font-bold #{idx == @products.size - 1 ? 'border-gray-100 text-gray-300 cursor-not-allowed' : 'border-gray-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900 cursor-pointer'}"
           - if product.photos.attached?
             = image_tag product.photos.first.variant(:thumb), alt: '', class: 'h-14 w-14 rounded-lg object-cover shrink-0 border border-gray-200'
           - else

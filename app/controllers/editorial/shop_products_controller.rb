@@ -2,7 +2,7 @@
 
 module Editorial
   class ShopProductsController < BaseController
-    before_action :set_product, only: %i[edit update destroy destroy_photo]
+    before_action :set_product, only: %i[edit update destroy destroy_photo move]
 
     def index
       @products = ShopProduct.ordered.with_attached_photos
@@ -44,6 +44,11 @@ module Editorial
       attachment = @product.photos.attachments.find(params.expect(:attachment_id))
       attachment.purge
       redirect_to edit_editorial_shop_product_path(@product), notice: 'Photo supprimée.'
+    end
+
+    def move
+      @product.move!(params[:direction])
+      redirect_to editorial_shop_products_path
     end
 
     private

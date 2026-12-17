@@ -141,6 +141,11 @@ Rails.application.routes.draw do
     resources :news_articles, path: 'actualites', except: %i[show]
     resources :club_events, path: 'events', except: %i[show]
     resources :club_announcements, path: 'announcements', except: %i[show]
+    resources :shop_products, path: 'boutique', except: %i[show] do
+      member do
+        delete 'photos/:attachment_id', action: :destroy_photo, as: :destroy_photo
+      end
+    end
     resources :contact_messages, path: 'messages', only: %i[index destroy] do
       member do
         patch :mark_handled

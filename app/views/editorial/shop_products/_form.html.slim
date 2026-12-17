@@ -1,0 +1,59 @@
+= form_with model: [:editorial, @product], class: 'space-y-5 rounded-xl border border-gray-200 bg-white p-6' do |f|
+  - if @product.errors.any?
+    div class="rounded-md bg-red-50 p-4 text-sm text-red-800"
+      ul class="list-disc pl-5 space-y-1"
+        - @product.errors.full_messages.each do |msg|
+          li = msg
+
+  div class="grid grid-cols-1 sm:grid-cols-3 gap-4"
+    div class="sm:col-span-2"
+      = f.label :name, "Nom de l'article", class: 'block text-sm font-semibold text-gray-700 mb-1'
+      = f.text_field :name, required: true, placeholder: 'T-shirts 2026', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+    div
+      = f.label :price, 'Prix affiché', class: 'block text-sm font-semibold text-gray-700 mb-1'
+      = f.text_field :price, placeholder: '25 €', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+
+  div
+    = f.label :description, 'Description (Markdown accepté)', class: 'block text-sm font-semibold text-gray-700 mb-1'
+    = f.text_area :description, rows: 4, placeholder: 'Modèle, matière, détails…', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+
+  div
+    = f.label :buy_url, "Lien d'achat AssoConnect", class: 'block text-sm font-semibold text-gray-700 mb-1'
+    = f.url_field :buy_url, placeholder: 'https://futur.martigua.org/collect/description/...', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+    p class="text-xs text-gray-500 mt-1" Laisser vide pour afficher « Bientôt disponible » sur la fiche produit.
+
+  div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+    div
+      = f.label :colors, 'Couleurs disponibles (séparées par ; ou ,)', class: 'block text-sm font-semibold text-gray-700 mb-1'
+      = f.text_field :colors, placeholder: 'Blanc; Beige; Noir', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+    div
+      = f.label :sizes, 'Tailles disponibles (séparées par ; ou ,)', class: 'block text-sm font-semibold text-gray-700 mb-1'
+      = f.text_field :sizes, placeholder: 'XS; S; M; L; XL; XXL', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+
+  div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center"
+    div
+      = f.label :position, "Ordre d'affichage", class: 'block text-sm font-semibold text-gray-700 mb-1'
+      = f.number_field :position, class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+    div class="flex items-center gap-2 pt-5"
+      = f.check_box :available, class: 'h-4 w-4 rounded border-gray-300 text-indigo-600'
+      = f.label :available, 'Visible en vente sur /boutique', class: 'text-sm font-semibold text-gray-700'
+
+  div
+    = f.label :photos, 'Ajouter des photos (la 1re est la photo principale)', class: 'block text-sm font-semibold text-gray-700 mb-1'
+    = f.file_field :photos, multiple: true, accept: 'image/*', class: 'block w-full rounded-md border border-dashed border-gray-300 p-3 text-sm text-gray-600'
+
+  div class="flex justify-end gap-3 pt-2"
+    = link_to 'Annuler', editorial_shop_products_path, class: 'rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50'
+    = f.submit 'Enregistrer', class: 'rounded-md bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 cursor-pointer'
+
+- if @product.persisted? && @product.photos.attached?
+  div class="mt-6 rounded-xl border border-gray-200 bg-white p-6"
+    h2 class="text-sm font-bold text-gray-900 mb-3" Photos actuelles (#{@product.photos.attachments.size})
+    div class="flex flex-wrap gap-4"
+      - @product.photos.attachments.each_with_index do |photo, idx|
+        div class="flex flex-col items-center gap-2"
+          div class="relative h-24 w-24 rounded-lg overflow-hidden border border-gray-200 bg-gray-50"
+            = image_tag photo.variant(:thumb), alt: '', class: 'h-full w-full object-cover'
+            - if idx.zero?
+              span class="absolute top-1 left-1 rounded bg-martigua px-1.5 py-0.5 text-[10px] font-extrabold text-martigua-dark" Principale
+          = button_to 'Supprimer', destroy_photo_editorial_shop_product_path(@product, attachment_id: photo.id), method: :delete, data: { turbo_confirm: 'Supprimer cette photo ?' }, class: 'text-xs font-semibold text-red-600 hover:underline cursor-pointer'

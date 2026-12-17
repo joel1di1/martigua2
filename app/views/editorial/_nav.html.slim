@@ -4,6 +4,8 @@ nav class="mb-6 flex flex-wrap gap-2 border-b border-gray-200 pb-4" aria-label="
     = link_to 'Événements', editorial_club_events_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'club_events' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
   - if respond_to?(:editorial_club_announcements_path)
     = link_to 'Annonces', editorial_club_announcements_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'club_announcements' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
+  - if respond_to?(:editorial_shop_products_path)
+    = link_to 'Boutique', editorial_shop_products_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'shop_products' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
   - if respond_to?(:documents_path)
     = link_to 'Documents', documents_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'documents' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
   - if respond_to?(:editorial_contact_messages_path)

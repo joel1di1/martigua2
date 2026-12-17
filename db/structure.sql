@@ -2294,6 +2294,45 @@ ALTER SEQUENCE public.selections_id_seq OWNED BY public.selections.id;
 
 
 --
+-- Name: shop_products; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.shop_products (
+    id bigint NOT NULL,
+    name character varying NOT NULL,
+    slug character varying NOT NULL,
+    price character varying,
+    description text,
+    colors character varying,
+    sizes character varying,
+    buy_url character varying,
+    "position" integer DEFAULT 0 NOT NULL,
+    available boolean DEFAULT true NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: shop_products_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.shop_products_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: shop_products_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.shop_products_id_seq OWNED BY public.shop_products.id;
+
+
+--
 -- Name: sms_notifications; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3707,6 +3746,13 @@ ALTER TABLE ONLY public.selections ALTER COLUMN id SET DEFAULT nextval('public.s
 
 
 --
+-- Name: shop_products id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_products ALTER COLUMN id SET DEFAULT nextval('public.shop_products_id_seq'::regclass);
+
+
+--
 -- Name: sms_notifications id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -4444,6 +4490,14 @@ ALTER TABLE ONLY public.sections
 
 ALTER TABLE ONLY public.selections
     ADD CONSTRAINT selections_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: shop_products shop_products_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_products
+    ADD CONSTRAINT shop_products_pkey PRIMARY KEY (id);
 
 
 --
@@ -5452,6 +5506,20 @@ CREATE INDEX index_selections_on_team_id ON public.selections USING btree (team_
 --
 
 CREATE INDEX index_selections_on_user_id ON public.selections USING btree (user_id);
+
+
+--
+-- Name: index_shop_products_on_available_and_position; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_shop_products_on_available_and_position ON public.shop_products USING btree (available, "position");
+
+
+--
+-- Name: index_shop_products_on_slug; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_shop_products_on_slug ON public.shop_products USING btree (slug);
 
 
 --
@@ -6471,6 +6539,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261217205438'),
 ('20261212120000'),
 ('20261212004111'),
 ('20261212003923'),

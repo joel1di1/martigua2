@@ -7,6 +7,8 @@
       = link_to 'Annonces', editorial_club_announcements_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'club_announcements' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
     - if respond_to?(:editorial_shop_products_path)
       = link_to 'Boutique', editorial_shop_products_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'shop_products' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
+    - if respond_to?(:editorial_shop_orders_path)
+      = link_to 'Commandes', editorial_shop_orders_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'shop_orders' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
     - if respond_to?(:documents_path)
       = link_to 'Documents', documents_path, class: "rounded-md px-3.5 py-2 text-sm font-semibold #{controller_name == 'documents' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'}"
     - if respond_to?(:editorial_contact_messages_path)

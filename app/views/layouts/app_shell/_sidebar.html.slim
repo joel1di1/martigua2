@@ -43,7 +43,7 @@ nav id=nav_id class="flex flex-1 flex-col"
 
     - if current_user.editorial_manager?
       - unread_messages = ContactMessage.unhandled.count
-      - editorial_links = [['Actualités', editorial_news_articles_path, :newspaper, '/editorial/actualites'], ['Événements', editorial_club_events_path, :calendar, '/editorial/events'], ['Annonces', editorial_club_announcements_path, :megaphone, '/editorial/announcements'], ['Boutique', editorial_shop_products_path, :shopping_bag, '/editorial/boutique'], ['Messages reçus', editorial_contact_messages_path, :inbox, '/editorial/messages', unread_messages]]
+      - editorial_links = [['Actualités', editorial_news_articles_path, :newspaper, '/editorial/actualites'], ['Événements', editorial_club_events_path, :calendar, '/editorial/events'], ['Annonces', editorial_club_announcements_path, :megaphone, '/editorial/announcements'], ['Boutique', editorial_shop_products_path, :shopping_bag, '/editorial/boutique'], ['Commandes', editorial_shop_orders_path, :clipboard_document_check, '/editorial/commandes'], ['Messages reçus', editorial_contact_messages_path, :inbox, '/editorial/messages', unread_messages]]
       - editorial_links << ['Droits Com', editorial_roles_path, :shield_check, '/editorial/roles'] if current_user.super_admin?
       li
         div class="text-xs/6 font-semibold text-gray-400" Éditorial

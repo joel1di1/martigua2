@@ -34,7 +34,7 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
           span class="text-sm font-extrabold tracking-widest uppercase text-neutral-500" Total à payer
           span class="font-display text-4xl text-neutral-900" = ShopOrder.format_cents(@cart.total_cents)
 
-        = form_with url: shop_orders_path, scope: :shop_order, method: :post, class: 'space-y-4' do |f|
+        = form_with url: shop_orders_path, scope: :shop_order, method: :post, data: { turbo: false }, class: 'space-y-4' do |f|
           h2 class="text-sm font-extrabold tracking-wider uppercase text-neutral-700" Vos coordonnées (pour le retrait au club)
           div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
             div

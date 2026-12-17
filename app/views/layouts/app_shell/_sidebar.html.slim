@@ -16,9 +16,9 @@ nav id=nav_id class="flex flex-1 flex-col"
               span class="truncate"= icon == :home ? 'Accueil' : title
 
     - sections = current_user.sections.includes(:club).to_a
-    - if sections.size > 1
+    - if sections.size > 1 || (sections.any? && current_section.blank?)
       li
-        div class="text-xs/6 font-semibold text-gray-400" Mes sections
+        div class="text-xs/6 font-semibold text-gray-400" = sections.size > 1 ? 'Mes sections' : 'Ma section'
         ul role="list" class="-mx-2 mt-2 space-y-1"
           - sections.each do |section|
             - current = section == current_section
@@ -42,13 +42,20 @@ nav id=nav_id class="flex flex-1 flex-col"
               span class="truncate" Annonces
 
     - if current_user.editorial_manager?
+      - unread_messages = ContactMessage.unhandled.count
+      - editorial_links = [['Actualités', editorial_news_articles_path, :newspaper, '/editorial/actualites'], ['Événements', editorial_club_events_path, :calendar, '/editorial/events'], ['Annonces', editorial_club_announcements_path, :megaphone, '/editorial/announcements'], ['Boutique', editorial_shop_products_path, :shopping_bag, '/editorial/boutique'], ['Messages reçus', editorial_contact_messages_path, :inbox, '/editorial/messages', unread_messages]]
+      - editorial_links << ['Droits Com', editorial_roles_path, :shield_check, '/editorial/roles'] if current_user.super_admin?
       li
-        div class="text-xs/6 font-semibold text-gray-400" Communication
+        div class="text-xs/6 font-semibold text-gray-400" Éditorial
         ul role="list" class="-mx-2 mt-2 space-y-1"
-          li
-            = link_to editorial_news_articles_path, class: "group flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{request.path.start_with?('/editorial') ? 'bg-gray-50 text-indigo-600' : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600'}" do
-              = heroicon(:newspaper, css_class: "size-6 shrink-0 #{request.path.start_with?('/editorial') ? 'text-indigo-600' : 'text-gray-400 group-hover:text-indigo-600'}")
-              span class="truncate" Éditorial
+          - editorial_links.each do |title, path, icon, prefix, badge|
+            - active = request.path.start_with?(prefix)
+            li
+              = link_to path, class: "group flex items-center gap-x-3 rounded-md p-2 text-sm/6 font-semibold #{active ? 'bg-gray-50 text-indigo-600' : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600'}", aria: { current: (active ? 'page' : nil) } do
+                = heroicon(icon, css_class: "size-6 shrink-0 #{active ? 'text-indigo-600' : 'text-gray-400 group-hover:text-indigo-600'}")
+                span class="truncate flex-1" = title
+                - if badge.to_i.positive?
+                  span class="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white" = badge
 
     - if current_section
       li class="mt-auto"

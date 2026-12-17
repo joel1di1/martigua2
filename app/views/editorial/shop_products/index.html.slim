@@ -21,12 +21,13 @@ div class="flex flex-wrap items-center justify-between gap-4 mb-6"
           div class="min-w-0 flex-1"
             div class="flex flex-wrap items-center gap-2"
               h2 class="text-sm font-semibold text-gray-900 truncate" = product.name
-              - if product.price.present?
-                span class="rounded bg-martigua px-2 py-0.5 text-xs font-bold text-martigua-dark" = product.price
+              - if product.display_price.present?
+                span class="rounded bg-martigua px-2 py-0.5 text-xs font-bold text-martigua-dark" = product.display_price
               span class="rounded-full px-2 py-0.5 text-[11px] font-semibold #{product.available? ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600'}"
                 = product.available? ? 'En vente' : 'Masqué'
             p class="text-xs text-gray-500 mt-0.5"
-              = [product.safe_buy_url.present? ? '🔗 Lien AssoConnect renseigné' : '⚠️ Pas de lien d’achat (affiché « Bientôt disponible »)', "Ordre : #{product.position}"].join(' · ')
+              - payment_info = Helloasso::Client.configured? ? (product.price_cents.to_i.positive? ? '💳 Paiement HelloAsso actif' : '⚠️ Prix requis pour la vente') : (product.safe_buy_url.present? ? '🔗 Lien AssoConnect renseigné' : '⚠️ Pas de lien d’achat (affiché « Bientôt disponible »)')
+              = [payment_info, "Ordre : #{product.position}"].join(' · ')
         div class="flex items-center gap-2 shrink-0"
           - if product.available?
             = link_to 'Voir', shop_product_path(product.slug), class: 'rounded-md border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50'

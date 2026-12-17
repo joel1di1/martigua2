@@ -29,7 +29,7 @@ RSpec.describe 'Editorial::ShopProducts' do
       post editorial_shop_products_path, params: {
         shop_product: {
           name: 'Sweat Martigua 2026',
-          price: '45 €',
+          price_euros: '45',
           description: 'Sweat capuche noir et jaune.',
           colors: 'Noir, Jaune',
           sizes: 'S; M; L',
@@ -47,9 +47,9 @@ RSpec.describe 'Editorial::ShopProducts' do
     expect(product.sizes_list).to eq(%w[S M L])
 
     patch editorial_shop_product_path(product), params: {
-      shop_product: { price: '42 €', photos: [sample_photo] }
+      shop_product: { price_euros: '42', photos: [sample_photo] }
     }
-    expect(product.reload.price).to eq('42 €')
+    expect(product.reload.price_cents).to eq(4200)
     expect(product.photos.attachments.size).to eq(2)
 
     delete destroy_photo_editorial_shop_product_path(product, attachment_id: product.photos.attachments.first.id)

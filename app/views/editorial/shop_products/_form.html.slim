@@ -10,17 +10,18 @@
       = f.label :name, "Nom de l'article", class: 'block text-sm font-semibold text-gray-700 mb-1'
       = f.text_field :name, required: true, placeholder: 'T-shirts 2026', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
     div
-      = f.label :price, 'Prix affiché', class: 'block text-sm font-semibold text-gray-700 mb-1'
-      = f.text_field :price, placeholder: '25 €', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+      = f.label :price_euros, 'Prix (€)', class: 'block text-sm font-semibold text-gray-700 mb-1'
+      = f.number_field :price_euros, step: 0.01, min: 0, placeholder: '25', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
 
   div
     = f.label :description, 'Description (Markdown accepté)', class: 'block text-sm font-semibold text-gray-700 mb-1'
     = f.text_area :description, rows: 4, placeholder: 'Modèle, matière, détails…', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
 
-  div
-    = f.label :buy_url, "Lien d'achat AssoConnect", class: 'block text-sm font-semibold text-gray-700 mb-1'
-    = f.url_field :buy_url, placeholder: 'https://futur.martigua.org/collect/description/...', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
-    p class="text-xs text-gray-500 mt-1" Laisser vide pour afficher « Bientôt disponible » sur la fiche produit.
+  - unless Helloasso::Client.configured?
+    div
+      = f.label :buy_url, "Lien d'achat AssoConnect", class: 'block text-sm font-semibold text-gray-700 mb-1'
+      = f.url_field :buy_url, placeholder: 'https://futur.martigua.org/collect/description/...', class: 'w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
+      p class="text-xs text-gray-500 mt-1" Laisser vide pour afficher « Bientôt disponible » sur la fiche produit.
 
   div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
     div

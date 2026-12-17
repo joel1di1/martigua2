@@ -14,7 +14,7 @@ namespace :editorial do
     EditorialContent.products.each do |doc|
       product = ShopProduct.find_or_create_by!(slug: doc[:slug]) do |p|
         p.assign_attributes(
-          name: doc[:name], price: doc[:price], description: doc.body,
+          name: doc[:name], price_cents: ShopProduct.parse_price_cents(doc[:price]), description: doc.body,
           colors: Array(doc[:colors]).join('; '), sizes: Array(doc[:sizes]).join('; '),
           buy_url: doc[:buy_url].presence, position: doc[:order].to_i, available: doc[:available] != false
         )

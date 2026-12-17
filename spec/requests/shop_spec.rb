@@ -7,7 +7,7 @@ RSpec.describe 'Shop' do
     ShopProduct.create!(
       name: 'T-shirts 2026',
       slug: 't-shirts-2026',
-      price: '25 €',
+      price_cents: 2500,
       description: 'Modèle Stanley Stella Blaster 2.0, disponible en trois couleurs.',
       colors: 'Blanc; Beige; Noir',
       sizes: 'S; M; L; XL',
@@ -18,7 +18,7 @@ RSpec.describe 'Shop' do
   end
 
   before do
-    ShopProduct.create!(name: 'Article masqué', slug: 'masque', price: '10 €', available: false)
+    ShopProduct.create!(name: 'Article masqué', slug: 'masque', price_cents: 1000, available: false)
   end
 
   describe 'GET /boutique' do

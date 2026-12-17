@@ -3,13 +3,15 @@
 require 'rails_helper'
 
 RSpec.describe ShopOrder do
-  describe 'ShopProduct price parsing' do
-    it 'parses price_cents automatically from price string' do
-      product = ShopProduct.create!(name: 'T-shirt', price: '25 €')
+  describe 'ShopProduct price_euros conversion' do
+    it 'stores price_cents from price_euros and formats display_price' do
+      product = ShopProduct.create!(name: 'T-shirt', price_euros: '25')
       expect(product.price_cents).to eq(2500)
+      expect(product.display_price).to eq('25 €')
 
-      product.update!(price: '12,50 €')
+      product.update!(price_euros: '12,50')
       expect(product.price_cents).to eq(1250)
+      expect(product.display_price).to eq('12,50 €')
     end
   end
 

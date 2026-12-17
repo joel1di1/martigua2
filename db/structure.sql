@@ -2380,7 +2380,6 @@ CREATE TABLE public.shop_products (
     id bigint NOT NULL,
     name character varying NOT NULL,
     slug character varying NOT NULL,
-    price character varying,
     description text,
     colors character varying,
     sizes character varying,
@@ -6722,6 +6721,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261217222745'),
 ('20261217215204'),
 ('20261217205438'),
 ('20261212120000'),

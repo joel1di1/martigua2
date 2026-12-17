@@ -19,8 +19,8 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
             div class="flex flex-1 flex-col gap-2.5 p-5"
               div class="flex items-baseline justify-between gap-2"
                 h2 class="text-base font-extrabold text-neutral-900" = product.name
-                - if product.price.present?
-                  span class="shrink-0 rounded-md bg-martigua px-2.5 py-0.5 font-display text-2xl leading-tight text-martigua-dark" = product.price
+                - if product.display_price.present?
+                  span class="shrink-0 rounded-md bg-martigua px-2.5 py-0.5 font-display text-2xl leading-tight text-martigua-dark" = product.display_price
               - if product.description.present?
                 p class="text-sm text-neutral-600 leading-relaxed line-clamp-3" = product.description
               - if product.sizes_list.present?

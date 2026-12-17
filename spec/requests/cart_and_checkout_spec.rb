@@ -9,7 +9,7 @@ RSpec.describe 'Cart & HelloAsso Checkout' do
     ShopProduct.create!(
       name: 'T-shirts 2026',
       slug: 't-shirts-2026',
-      price: '25 €',
+      price_cents: 2500,
       colors: 'Blanc; Noir',
       sizes: 'M; L',
       available: true

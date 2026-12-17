@@ -58,7 +58,7 @@ module Editorial
     end
 
     def product_attributes
-      params.expect(shop_product: %i[name price description colors sizes buy_url position available])
+      params.expect(shop_product: %i[name price_euros description colors sizes buy_url position available])
     end
 
     def attach_new_photos(product)

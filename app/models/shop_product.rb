@@ -8,7 +8,6 @@ class ShopProduct < ApplicationRecord
   end
 
   before_validation :assign_slug
-  before_validation :sync_price_cents
 
   validates :name, presence: true
   validates :slug, presence: true, uniqueness: true
@@ -30,12 +29,21 @@ class ShopProduct < ApplicationRecord
     nil
   end
 
-  def display_price
-    return price if price.present?
+  def price_euros
     return nil if price_cents.blank?
 
     euros = price_cents / 100.0
-    format(euros == euros.to_i ? '%d €' : '%.2f €', euros).tr('.', ',')
+    euros == euros.to_i ? euros.to_i : euros
+  end
+
+  def price_euros=(value)
+    self.price_cents = self.class.parse_price_cents(value)
+  end
+
+  def display_price
+    return nil if price_cents.blank?
+
+    ShopOrder.format_cents(price_cents)
   end
 
   def colors_list
@@ -95,12 +103,5 @@ class ShopProduct < ApplicationRecord
     return if safe_buy_url.present?
 
     errors.add(:buy_url, 'doit commencer par https://')
-  end
-
-  def sync_price_cents
-    return if price.blank?
-    return unless price_cents.blank? || will_save_change_to_price?
-
-    self.price_cents = self.class.parse_price_cents(price)
   end
 end

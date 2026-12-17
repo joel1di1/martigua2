@@ -1,0 +1,36 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe ShopOrder do
+  describe 'ShopProduct price parsing' do
+    it 'parses price_cents automatically from price string' do
+      product = ShopProduct.create!(name: 'T-shirt', price: '25 €')
+      expect(product.price_cents).to eq(2500)
+
+      product.update!(price: '12,50 €')
+      expect(product.price_cents).to eq(1250)
+    end
+  end
+
+  describe '#mark_paid!' do
+    let(:order) do
+      ShopOrder.create!(
+        buyer_first_name: 'Jean',
+        buyer_last_name: 'Dupont',
+        buyer_email: 'jean@example.com',
+        total_cents: 2500
+      )
+    end
+
+    it 'transitions pending order to paid only once (idempotent)' do
+      expect(order.mark_paid!(helloasso_order_id: 'HA-123')).to be(true)
+      expect(order.reload).to be_paid
+      expect(order.helloasso_order_id).to eq('HA-123')
+      expect(order.paid_at).to be_present
+
+      expect(order.mark_paid!(helloasso_order_id: 'HA-999')).to be(false)
+      expect(order.reload.helloasso_order_id).to eq('HA-123')
+    end
+  end
+end

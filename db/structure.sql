@@ -2294,6 +2294,85 @@ ALTER SEQUENCE public.selections_id_seq OWNED BY public.selections.id;
 
 
 --
+-- Name: shop_order_items; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.shop_order_items (
+    id bigint NOT NULL,
+    shop_order_id bigint NOT NULL,
+    shop_product_id bigint,
+    product_name character varying NOT NULL,
+    color character varying,
+    size character varying,
+    quantity integer DEFAULT 1 NOT NULL,
+    unit_price_cents integer NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: shop_order_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.shop_order_items_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: shop_order_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.shop_order_items_id_seq OWNED BY public.shop_order_items.id;
+
+
+--
+-- Name: shop_orders; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.shop_orders (
+    id bigint NOT NULL,
+    user_id bigint,
+    reference character varying NOT NULL,
+    public_token character varying NOT NULL,
+    buyer_first_name character varying NOT NULL,
+    buyer_last_name character varying NOT NULL,
+    buyer_email character varying NOT NULL,
+    total_cents integer DEFAULT 0 NOT NULL,
+    status character varying DEFAULT 'pending'::character varying NOT NULL,
+    helloasso_checkout_intent_id character varying,
+    helloasso_order_id character varying,
+    paid_at timestamp(6) without time zone,
+    delivered_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: shop_orders_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.shop_orders_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: shop_orders_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.shop_orders_id_seq OWNED BY public.shop_orders.id;
+
+
+--
 -- Name: shop_products; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2309,7 +2388,8 @@ CREATE TABLE public.shop_products (
     "position" integer DEFAULT 0 NOT NULL,
     available boolean DEFAULT true NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    price_cents integer
 );
 
 
@@ -3746,6 +3826,20 @@ ALTER TABLE ONLY public.selections ALTER COLUMN id SET DEFAULT nextval('public.s
 
 
 --
+-- Name: shop_order_items id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_order_items ALTER COLUMN id SET DEFAULT nextval('public.shop_order_items_id_seq'::regclass);
+
+
+--
+-- Name: shop_orders id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_orders ALTER COLUMN id SET DEFAULT nextval('public.shop_orders_id_seq'::regclass);
+
+
+--
 -- Name: shop_products id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -4490,6 +4584,22 @@ ALTER TABLE ONLY public.sections
 
 ALTER TABLE ONLY public.selections
     ADD CONSTRAINT selections_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: shop_order_items shop_order_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_order_items
+    ADD CONSTRAINT shop_order_items_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: shop_orders shop_orders_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_orders
+    ADD CONSTRAINT shop_orders_pkey PRIMARY KEY (id);
 
 
 --
@@ -5509,6 +5619,55 @@ CREATE INDEX index_selections_on_user_id ON public.selections USING btree (user_
 
 
 --
+-- Name: index_shop_order_items_on_shop_order_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_shop_order_items_on_shop_order_id ON public.shop_order_items USING btree (shop_order_id);
+
+
+--
+-- Name: index_shop_order_items_on_shop_product_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_shop_order_items_on_shop_product_id ON public.shop_order_items USING btree (shop_product_id);
+
+
+--
+-- Name: index_shop_orders_on_helloasso_checkout_intent_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_shop_orders_on_helloasso_checkout_intent_id ON public.shop_orders USING btree (helloasso_checkout_intent_id);
+
+
+--
+-- Name: index_shop_orders_on_public_token; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_shop_orders_on_public_token ON public.shop_orders USING btree (public_token);
+
+
+--
+-- Name: index_shop_orders_on_reference; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_shop_orders_on_reference ON public.shop_orders USING btree (reference);
+
+
+--
+-- Name: index_shop_orders_on_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_shop_orders_on_status ON public.shop_orders USING btree (status);
+
+
+--
+-- Name: index_shop_orders_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_shop_orders_on_user_id ON public.shop_orders USING btree (user_id);
+
+
+--
 -- Name: index_shop_products_on_available_and_position; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -5965,6 +6124,14 @@ ALTER TABLE ONLY public.groups
 
 
 --
+-- Name: shop_order_items fk_rails_05960c81d0; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_order_items
+    ADD CONSTRAINT fk_rails_05960c81d0 FOREIGN KEY (shop_product_id) REFERENCES public.shop_products(id) ON DELETE SET NULL;
+
+
+--
 -- Name: user_channel_messages fk_rails_06ba0d9ef5; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -6117,6 +6284,14 @@ ALTER TABLE ONLY public.user_contact_emails
 
 
 --
+-- Name: shop_order_items fk_rails_4910394dfc; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_order_items
+    ADD CONSTRAINT fk_rails_4910394dfc FOREIGN KEY (shop_order_id) REFERENCES public.shop_orders(id) ON DELETE CASCADE;
+
+
+--
 -- Name: solid_queue_blocked_executions fk_rails_4cd34e2228; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -6226,6 +6401,14 @@ ALTER TABLE ONLY public.resajaaf_active_storage_variant_records
 
 ALTER TABLE ONLY public.math_trainer_answer_fights
     ADD CONSTRAINT fk_rails_792464e76b FOREIGN KEY (answer_id) REFERENCES public.math_trainer_answers(id);
+
+
+--
+-- Name: shop_orders fk_rails_7a6bec8977; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.shop_orders
+    ADD CONSTRAINT fk_rails_7a6bec8977 FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
 --
@@ -6539,6 +6722,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261217215204'),
 ('20261217205438'),
 ('20261212120000'),
 ('20261212004111'),

@@ -8,14 +8,35 @@ class ShopProduct < ApplicationRecord
   end
 
   before_validation :assign_slug
+  before_validation :sync_price_cents
 
   validates :name, presence: true
   validates :slug, presence: true, uniqueness: true
   validates :position, numericality: { only_integer: true }
+  validates :price_cents, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
   validate :buy_url_scheme
 
   scope :available, -> { where(available: true) }
   scope :ordered, -> { order(:position, :id) }
+
+  def self.parse_price_cents(raw)
+    return nil if raw.blank?
+
+    cleaned = raw.to_s.tr(',', '.').gsub(/[^\d.]/, '')
+    return nil if cleaned.blank?
+
+    (BigDecimal(cleaned) * 100).round
+  rescue ArgumentError
+    nil
+  end
+
+  def display_price
+    return price if price.present?
+    return nil if price_cents.blank?
+
+    euros = price_cents / 100.0
+    format(euros == euros.to_i ? '%d €' : '%.2f €', euros).tr('.', ',')
+  end
 
   def colors_list
     split_list(colors)
@@ -74,5 +95,12 @@ class ShopProduct < ApplicationRecord
     return if safe_buy_url.present?
 
     errors.add(:buy_url, 'doit commencer par https://')
+  end
+
+  def sync_price_cents
+    return if price.blank?
+    return unless price_cents.blank? || will_save_change_to_price?
+
+    self.price_cents = self.class.parse_price_cents(price)
   end
 end

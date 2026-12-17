@@ -1,0 +1,18 @@
+<h2>Merci pour votre commande <%= @order.buyer_first_name %> !</h2>
+
+<p>Votre paiement HelloAsso a bien été confirmé pour la commande <strong><%= @order.reference %></strong>.</p>
+
+<ul>
+  <% @order.items.each do |item| %>
+    <li>
+      <strong><%= item.quantity %>x <%= item.product_name %></strong>
+      <% details = [item.color, item.size].compact_blank %>
+      <% if details.any? %> (<%= details.join(' / ') %>)<% end %>
+      — <%= ShopOrder.format_cents(item.line_total_cents) %>
+    </li>
+  <% end %>
+</ul>
+
+<p><strong>Total payé : <%= @order.formatted_total %></strong></p>
+
+<p>Vos articles seront à retirer directement au club / gymnase. Nous vous préviendrons dès qu'ils seront prêts.</p>

@@ -1,0 +1,55 @@
+- content_for :title, 'Panier'
+
+section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px-10"
+  div class="mx-auto max-w-4xl"
+    = link_to '← Continuer mes achats', shop_path, class: 'inline-block text-sm font-bold text-martigua-ink hover:underline mb-7'
+    h1 class="font-display text-5xl leading-none text-neutral-900 mb-8" Mon panier
+
+    - if @items.present?
+      div class="space-y-4 mb-8"
+        - @items.each do |item|
+          div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E0E0DA] bg-white p-4"
+            div class="flex items-center gap-4 min-w-0 flex-1"
+              - if item.product.photos.attached?
+                = image_tag item.product.photos.first.variant(:thumb), alt: item.product.name, class: 'h-16 w-16 rounded-lg object-cover border border-[#E0E0DA] shrink-0'
+              - else
+                div class="flex h-16 w-16 items-center justify-center rounded-lg bg-[#F4F4F1] text-2xl shrink-0" 🛍️
+              div class="min-w-0"
+                = link_to item.product.name, shop_product_path(item.product.slug), class: 'font-bold text-neutral-900 hover:text-martigua-ink'
+                - details = [item.color, item.size].compact_blank
+                - if details.present?
+                  p class="text-xs text-neutral-500 mt-0.5" = details.join(' · ')
+                p class="text-xs text-neutral-600 mt-0.5" = "#{ShopOrder.format_cents(item.unit_price_cents)} / unité"
+
+            div class="flex items-center gap-3 shrink-0"
+              = form_with url: update_item_cart_path, method: :patch, class: 'flex items-center gap-1.5' do |f|
+                = f.hidden_field :index, value: item.index
+                = f.number_field :quantity, value: item.quantity, min: 1, max: 99, aria: { label: 'Quantité' }, class: 'w-16 rounded border border-[#DDDDD8] px-2 py-1 text-center text-sm font-semibold'
+                = f.submit 'OK', class: 'rounded border border-[#DDDDD8] bg-[#F4F4F1] px-2.5 py-1 text-xs font-bold text-neutral-700 hover:border-martigua cursor-pointer'
+              span class="min-w-16 text-right font-display text-2xl text-neutral-900" = ShopOrder.format_cents(item.line_total_cents)
+              = button_to '✕', remove_item_cart_path(index: item.index), method: :delete, aria: { label: 'Retirer' }, class: 'rounded border border-red-200 px-2.5 py-1 text-xs font-bold text-red-600 hover:bg-red-50 cursor-pointer'
+
+      div class="rounded-2xl border border-[#E0E0DA] bg-white p-6 sm:p-8"
+        div class="flex items-baseline justify-between border-b border-[#ECECE8] pb-5 mb-6"
+          span class="text-sm font-extrabold tracking-widest uppercase text-neutral-500" Total à payer
+          span class="font-display text-4xl text-neutral-900" = ShopOrder.format_cents(@cart.total_cents)
+
+        = form_with url: shop_orders_path, scope: :shop_order, method: :post, class: 'space-y-4' do |f|
+          h2 class="text-sm font-extrabold tracking-wider uppercase text-neutral-700" Vos coordonnées (pour le retrait au club)
+          div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            div
+              = f.label :buyer_first_name, 'Prénom', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1'
+              = f.text_field :buyer_first_name, value: @buyer[:first_name], required: true, class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-3.5 py-2.5 text-sm'
+            div
+              = f.label :buyer_last_name, 'Nom', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1'
+              = f.text_field :buyer_last_name, value: @buyer[:last_name], required: true, class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-3.5 py-2.5 text-sm'
+          div
+            = f.label :buyer_email, 'Email (reçu de confirmation)', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1'
+            = f.email_field :buyer_email, value: @buyer[:email], required: true, class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-3.5 py-2.5 text-sm'
+
+          = f.submit 'Payer avec HelloAsso →', class: 'mt-2 w-full rounded-md bg-martigua py-4 text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors cursor-pointer'
+          p class="text-xs text-neutral-500 text-center" Paiement 100 % sécurisé par carte bancaire via HelloAsso (retrait au gymnase).
+    - else
+      div class="rounded-2xl border border-dashed border-[#D6D6CF] bg-white p-12 text-center"
+        p class="text-neutral-600 mb-5" Votre panier est vide.
+        = link_to 'Découvrir la boutique', shop_path, class: 'inline-block rounded-md bg-martigua px-6 py-3 text-xs font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover'

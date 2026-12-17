@@ -30,25 +30,43 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
           div class="text-base text-neutral-700 leading-relaxed space-y-3"
             = sanitize(EditorialContent.render_markdown(@product.description))
 
-        - if colors.present?
-          div
-            h2 class="text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-2" Couleurs disponibles
-            div class="flex flex-wrap gap-2"
-              - colors.each do |color|
-                span class="rounded-md border border-[#D6D6CF] bg-white px-3 py-1.5 text-sm font-bold text-neutral-800" = color
-
-        - if sizes.present?
-          div
-            h2 class="text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-2" Tailles disponibles
-            div class="flex flex-wrap gap-2"
-              - sizes.each do |size|
-                span class="rounded-md border border-[#D6D6CF] bg-white px-3 py-1.5 text-sm font-bold text-neutral-800" = size
-
-        - if @product.safe_buy_url.present?
-          = link_to 'Commander sur AssoConnect →', @product.safe_buy_url, target: '_blank', rel: 'noopener', class: 'mt-2 block w-full rounded-md bg-martigua py-4 text-center text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors'
-          p class="text-xs text-neutral-500" Le choix des tailles, couleurs, quantités et le paiement sécurisé se font directement sur la page AssoConnect du club.
+        - if Helloasso::Client.configured? && @product.price_cents.to_i.positive?
+          = form_with url: add_item_cart_path, method: :post, class: 'space-y-4 mt-1' do |f|
+            = f.hidden_field :product_id, value: @product.id
+            - if colors.present?
+              div
+                = f.label :color, 'Couleur', class: 'block text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-1.5'
+                = f.select :color, colors, {}, class: 'w-full rounded-md border border-[#D6D6CF] bg-white px-3.5 py-2.5 text-sm font-semibold text-neutral-900'
+            - if sizes.present?
+              div
+                = f.label :size, 'Taille', class: 'block text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-1.5'
+                = f.select :size, sizes, {}, class: 'w-full rounded-md border border-[#D6D6CF] bg-white px-3.5 py-2.5 text-sm font-semibold text-neutral-900'
+            div class="flex items-end gap-3"
+              div class="w-24"
+                = f.label :quantity, 'Quantité', class: 'block text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-1.5'
+                = f.number_field :quantity, value: 1, min: 1, max: 99, class: 'w-full rounded-md border border-[#D6D6CF] bg-white px-3 py-2.5 text-center text-sm font-bold text-neutral-900'
+              = f.submit 'Ajouter au panier', class: 'flex-1 rounded-md bg-martigua py-3 px-6 text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors cursor-pointer'
+          p class="text-xs text-neutral-500" Paiement sécurisé via HelloAsso au moment de valider le panier (retrait au gymnase).
         - else
-          button type="button" disabled="disabled" class="mt-2 block w-full rounded-md bg-martigua/50 py-4 text-center text-sm font-extrabold tracking-wider uppercase text-martigua-dark/60 cursor-not-allowed" Bientôt disponible
+          - if colors.present?
+            div
+              h2 class="text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-2" Couleurs disponibles
+              div class="flex flex-wrap gap-2"
+                - colors.each do |color|
+                  span class="rounded-md border border-[#D6D6CF] bg-white px-3 py-1.5 text-sm font-bold text-neutral-800" = color
+
+          - if sizes.present?
+            div
+              h2 class="text-xs font-extrabold tracking-widest uppercase text-neutral-500 mb-2" Tailles disponibles
+              div class="flex flex-wrap gap-2"
+                - sizes.each do |size|
+                  span class="rounded-md border border-[#D6D6CF] bg-white px-3 py-1.5 text-sm font-bold text-neutral-800" = size
+
+          - if @product.safe_buy_url.present?
+            = link_to 'Commander sur AssoConnect →', @product.safe_buy_url, target: '_blank', rel: 'noopener', class: 'mt-2 block w-full rounded-md bg-martigua py-4 text-center text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors'
+            p class="text-xs text-neutral-500" Le choix des tailles, couleurs, quantités et le paiement sécurisé se font directement sur la page AssoConnect du club.
+          - else
+            button type="button" disabled="disabled" class="mt-2 block w-full rounded-md bg-martigua/50 py-4 text-center text-sm font-extrabold tracking-wider uppercase text-martigua-dark/60 cursor-not-allowed" Bientôt disponible
 
   div class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center gap-4 p-6" data-lightbox-target="modal" data-action="click->lightbox#backdropClose keydown.window->lightbox#keydown"
     button type="button" class="absolute top-5 right-6 text-3xl text-white hover:text-martigua" data-action="lightbox#close" aria-label="Fermer" ✕

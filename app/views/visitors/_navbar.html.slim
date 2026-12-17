@@ -26,6 +26,11 @@ header class="fixed inset-x-0 top-0 z-50 h-[72px] bg-martigua-dark/95 backdrop-b
         = link_to 'Boutique', shop_path, class: 'rounded-full border border-martigua px-4 py-1.5 text-xs font-semibold tracking-widest uppercase text-martigua hover:bg-martigua hover:text-martigua-dark transition-colors'
 
     div class="flex items-center gap-3"
+      - cart_count = ShopCart.new(session).total_quantity
+      - if cart_count.positive?
+        = link_to cart_path, class: 'inline-flex items-center gap-1.5 rounded bg-martigua px-3 py-2 text-xs font-extrabold text-martigua-dark hover:bg-martigua-hover transition-colors', aria: { label: "Panier (#{cart_count})" } do
+          span 🛒
+          span = cart_count
       - if user_signed_in?
         = link_to 'Mon espace', member_home_path, class: 'rounded bg-martigua px-4 py-2 text-xs font-bold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors'
       - else

@@ -126,6 +126,18 @@ Rails.application.routes.draw do
   get 'confidentialite' => 'visitors#privacy', as: :privacy
   get 'boutique' => 'shop#index', as: :shop
   get 'boutique/:slug' => 'shop#show', as: :shop_product
+  resource :cart, path: 'panier', only: %i[show] do
+    post :add_item
+    patch :update_item
+    delete :remove_item
+  end
+  resources :shop_orders, path: 'boutique/commandes', param: :token, only: %i[create show] do
+    member do
+      get :helloasso_return
+      get :helloasso_error
+    end
+  end
+  post 'webhooks/helloasso' => 'webhooks/helloasso#create', as: :helloasso_webhook
   post 'contact' => 'contacts#create', as: :contact
 
   resources :news_articles, path: 'actualites', only: %i[index show]
@@ -145,6 +157,11 @@ Rails.application.routes.draw do
       member do
         patch :move
         delete 'photos/:attachment_id', action: :destroy_photo, as: :destroy_photo
+      end
+    end
+    resources :shop_orders, path: 'commandes', only: %i[index] do
+      member do
+        patch :mark_delivered
       end
     end
     resources :contact_messages, path: 'messages', only: %i[index destroy] do

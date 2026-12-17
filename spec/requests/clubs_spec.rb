@@ -25,9 +25,9 @@ RSpec.describe 'Clubs' do
 
     it 'does not sign in with an expired token' do
       token = user.generate_token_for(:email_authentication)
-      Timecop.travel 31.days.from_now
-      get club_path(club), params: { user_token: token }
-      Timecop.return
+      Timecop.travel(31.days.from_now) do
+        get club_path(club), params: { user_token: token }
+      end
 
       expect(response).to redirect_to(new_login_link_path)
     end

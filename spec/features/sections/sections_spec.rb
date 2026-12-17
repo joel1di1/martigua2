@@ -12,7 +12,7 @@ describe 'sections admin task', :devise, :js do
     it 'create a new section' do
       section_name = Faker::Company.name
       click_on admin.email
-      click_on club.name
+      click_on club.name, exact: true
 
       assert_text '1 section'
       click_on 'Ajouter une section'
@@ -26,7 +26,7 @@ describe 'sections admin task', :devise, :js do
 
     it 'destroy old section' do
       click_on admin.email
-      click_on club.name
+      click_on club.name, exact: true
       expect do
         accept_confirm do
           click_on "delete-section-#{previous_section.id}"

@@ -133,7 +133,8 @@ describe 'See group detail' do
       player = create(:user, with_section: section)
       visit section_group_path(section, group)
 
-      find_by_id('user_id-ts-control').fill_in with: player.first_name
+      # TomSelect is loaded from a CDN, hence the generous wait on the first boot.
+      using_wait_time(15) { find_by_id('user_id-ts-control').fill_in with: player.first_name }
       find('.ts-dropdown .option', text: player.full_name).click
       click_on 'Ajouter'
       expect(page).to have_text player.email

@@ -7,18 +7,20 @@ RSpec.describe 'channels', :js do
   let(:other_user) { create(:user, with_section: section) }
 
   def assert_message_in_viewport(message)
-    message_div = find("div#message_#{message.id}")
+    page.document.synchronize do
+      message_div = find("div#message_#{message.id}")
 
-    in_view = evaluate_script("(function(el) {
-      var rect = el.getBoundingClientRect();
-      return (
-        rect.top >= 0 && rect.left >= 0 &&
-        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-      )
-    })(arguments[0]);", message_div)
+      in_view = evaluate_script("(function(el) {
+        var rect = el.getBoundingClientRect();
+        return (
+          rect.top >= 0 && rect.left >= 0 &&
+          rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+          rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        )
+      })(arguments[0]);", message_div)
 
-    assert in_view, "Expected message #{message.id} to be in viewport, but it wasn't"
+      raise Capybara::ExpectationNotMet, "Expected message #{message.id} to be in viewport, but it wasn't" unless in_view
+    end
   end
 
   it 'last read message and first read message should be displayed' do

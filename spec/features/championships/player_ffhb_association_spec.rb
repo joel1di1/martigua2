@@ -15,7 +15,7 @@ describe 'create championship' do
       signin_user coach, close_notice: true
 
       click_on coach.email
-      click_on section.club.name
+      click_on section.club.name, exact: true
 
       within('#content') { assert_text section.club.name }
       within('#content') { assert_text section.name }

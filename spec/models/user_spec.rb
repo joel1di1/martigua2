@@ -96,9 +96,9 @@ describe User do
 
     it 'expires after 30 days' do
       token = user.generate_token_for(:email_authentication)
-      Timecop.travel 31.days.from_now
-      expect(User.find_by_token_for(:email_authentication, token)).to be_nil
-      Timecop.return
+      Timecop.travel(31.days.from_now) do
+        expect(User.find_by_token_for(:email_authentication, token)).to be_nil
+      end
     end
 
     it 'is invalidated when the authentication_token changes' do

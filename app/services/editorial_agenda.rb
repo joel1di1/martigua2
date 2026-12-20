@@ -1,24 +1,65 @@
 # frozen_string_literal: true
 
 class EditorialAgenda
-  Item = Struct.new(:kind, :date, :title, :subtitle, :badge, keyword_init: true)
+  Item = Struct.new(:kind, :starts_at, :title, :subtitle, :badge, keyword_init: true)
+  CALCULATED_DATE_SQL = 'COALESCE(start_datetime, days.period_start_date)'
 
-  def self.upcoming_items(limit: 8, club: main_club)
-    items = upcoming_matches(limit:, club:).map { |match| build_match_item(match) }
-    items += ClubEvent.upcoming.limit(limit).map { |event| build_event_item(event) }
-    items.sort_by { |item| item.date&.to_time || Time.zone.at(0) }.first(limit)
+  # Returns [saturday, items] for the weekend to display: the current/upcoming one,
+  # or the next weekend with matches when it has neither matches nor events.
+  def self.weekend_items(club: main_club)
+    saturday = saturday_for(Time.zone.today)
+    matches = weekend_matches(saturday, club:).to_a
+    events = weekend_events(saturday).to_a
+
+    if matches.empty? && events.empty?
+      next_saturday = next_weekend_with_matches(saturday, club:)
+      if next_saturday
+        saturday = next_saturday
+        matches = weekend_matches(saturday, club:).to_a
+        events = weekend_events(saturday).to_a
+      end
+    end
+
+    items = matches.map { |match| build_match_item(match) } + events.map { |event| build_event_item(event) }
+    [saturday, items.sort_by { |item| item.starts_at ? [0, item.starts_at] : [1, Time.zone.at(0)] }]
   end
 
-  def self.upcoming_matches(limit: 8, club: main_club)
+  def self.saturday_for(date)
+    date.sunday? ? date.yesterday : date.end_of_week(:sunday)
+  end
+
+  def self.weekend_range(saturday)
+    saturday.beginning_of_day..(saturday + 1).end_of_day
+  end
+
+  def self.club_matches(club)
     club_team_ids = club_team_ids_for(club)
     return Match.none if club_team_ids.blank?
 
     Match.join_day
-         .includes(:local_team, :visitor_team, :location, :championship, :day)
-         .where('COALESCE(start_datetime, days.period_start_date) >= ?', Time.zone.today)
+         .includes(:local_team, :visitor_team, :location, :day)
          .where('local_team_id IN (?) OR visitor_team_id IN (?)', club_team_ids, club_team_ids)
-         .date_ordered
-         .limit(limit)
+  end
+
+  def self.weekend_matches(saturday, club: main_club)
+    range = weekend_range(saturday)
+    club_matches(club).where("#{CALCULATED_DATE_SQL} BETWEEN ? AND ?", range.begin, range.end)
+  end
+
+  def self.weekend_events(saturday)
+    ClubEvent.where(starts_at: weekend_range(saturday))
+  end
+
+  def self.next_weekend_with_matches(saturday, club:)
+    loop do
+      next_match = club_matches(club).where("#{CALCULATED_DATE_SQL} > ?", weekend_range(saturday).end)
+                                     .order(Arel.sql(CALCULATED_DATE_SQL)).first
+      return nil if next_match.nil?
+
+      # A weekday match points to the following weekend, which may itself be empty.
+      saturday = saturday_for(next_match.calculated_start_datetime.to_date)
+      return saturday if weekend_matches(saturday, club:).exists?
+    end
   end
 
   def self.main_club
@@ -35,29 +76,20 @@ class EditorialAgenda
   end
 
   def self.build_match_item(match)
-    parts = []
-    parts << match.location.name if match.location.present?
-    parts << match.start_datetime.strftime('%Hh%M') if match.start_datetime.present?
-
     Item.new(
       kind: :match,
-      date: match.calculated_start_datetime,
+      starts_at: match.start_datetime,
       title: "#{match.local_team.name} vs #{match.visitor_team.name}",
-      subtitle: parts.join(' · ').presence || match.day&.name,
-      badge: match.championship.name
+      subtitle: match.location&.name
     )
   end
 
   def self.build_event_item(event)
-    parts = []
-    parts << event.location if event.location.present?
-    parts << event.starts_at.strftime('%Hh%M')
-
     Item.new(
       kind: :event,
-      date: event.starts_at,
+      starts_at: event.starts_at,
       title: event.title,
-      subtitle: parts.join(' · '),
+      subtitle: event.location.presence,
       badge: event.category.presence || 'Événement'
     )
   end

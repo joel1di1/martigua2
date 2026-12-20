@@ -3,7 +3,7 @@
 div class="flex flex-wrap items-center justify-between gap-4 mb-6"
   div
     h1 class="text-2xl font-bold text-gray-900" Événements du club
-    p class="text-sm text-gray-500 mt-1" Affichés dans l'agenda de la page d'accueil avec les prochains matchs.
+    p class="text-sm text-gray-500 mt-1" Affichés dans l'agenda de la page d'accueil avec les matchs du week-end concerné.
   = link_to '+ Nouvel événement', new_editorial_club_event_path, class: 'rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500'
 
 - if @events.present?

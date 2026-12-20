@@ -52,7 +52,7 @@ class UsersController < ApplicationController
       end
     end
 
-    if params[:return_to]
+    if params[:return_to].present?
       redirect_to params[:return_to]
     elsif current_section
       redirect_to section_user_path(@user, section_id: current_section.to_param)

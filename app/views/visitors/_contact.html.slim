@@ -4,7 +4,7 @@
 section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
     p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Contact
-    h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-12" Venez nous rejoindre
+    h2 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-neutral-900 mb-12" Venez nous rejoindre
 
     div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20"
       = form_with url: contact_path, scope: :contact, method: :post, class: 'space-y-4' do |f|
@@ -36,7 +36,7 @@ section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-
 
       div class="space-y-8"
         div
-          h3 class="font-display text-2xl text-neutral-900 mb-4" Coordonnées
+          h3 class="font-display text-xl text-neutral-900 mb-4" Coordonnées
           div class="space-y-4 text-sm text-neutral-700"
             - if contact_info['address'].present?
               div class="flex gap-3.5 items-start"
@@ -54,7 +54,7 @@ section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-
         - active_socials = socials.select { |_, url| url.present? }
         - if active_socials.present?
           div
-            h3 class="font-display text-2xl text-neutral-900 mb-4" Suivez-nous
+            h3 class="font-display text-xl text-neutral-900 mb-4" Suivez-nous
             div class="flex gap-3"
               - active_socials.each do |network, url|
                 = link_to network.capitalize, url, target: '_blank', rel: 'noopener', class: 'inline-flex items-center rounded-lg border border-[#DDDDD8] bg-[#F4F4F1] px-4 py-2.5 text-sm font-semibold text-neutral-900 hover:border-martigua hover:bg-[#FFFBE5] transition-colors'

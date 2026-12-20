@@ -3,7 +3,7 @@
 section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px-10"
   div class="mx-auto max-w-4xl"
     = link_to '← Continuer mes achats', shop_path, class: 'inline-block text-sm font-bold text-martigua-ink hover:underline mb-7'
-    h1 class="font-display text-5xl leading-none text-neutral-900 mb-8" Mon panier
+    h1 class="font-display text-4xl leading-tight text-neutral-900 mb-8" Mon panier
 
     - if @items.present?
       div class="space-y-4 mb-8"
@@ -26,13 +26,13 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
                 = f.hidden_field :index, value: item.index
                 = f.number_field :quantity, value: item.quantity, min: 1, max: 99, aria: { label: 'Quantité' }, class: 'w-16 rounded border border-[#DDDDD8] px-2 py-1 text-center text-sm font-semibold'
                 = f.submit 'OK', class: 'rounded border border-[#DDDDD8] bg-[#F4F4F1] px-2.5 py-1 text-xs font-bold text-neutral-700 hover:border-martigua cursor-pointer'
-              span class="min-w-16 text-right font-display text-2xl text-neutral-900" = ShopOrder.format_cents(item.line_total_cents)
+              span class="min-w-16 text-right font-display text-xl text-neutral-900" = ShopOrder.format_cents(item.line_total_cents)
               = button_to '✕', remove_item_cart_path(index: item.index), method: :delete, aria: { label: 'Retirer' }, class: 'rounded border border-red-200 px-2.5 py-1 text-xs font-bold text-red-600 hover:bg-red-50 cursor-pointer'
 
       div class="rounded-2xl border border-[#E0E0DA] bg-white p-6 sm:p-8"
         div class="flex items-baseline justify-between border-b border-[#ECECE8] pb-5 mb-6"
           span class="text-sm font-extrabold tracking-widest uppercase text-neutral-500" Total à payer
-          span class="font-display text-4xl text-neutral-900" = ShopOrder.format_cents(@cart.total_cents)
+          span class="font-display text-3xl text-neutral-900" = ShopOrder.format_cents(@cart.total_cents)
 
         = form_with url: shop_orders_path, scope: :shop_order, method: :post, data: { turbo: false }, class: 'space-y-4' do |f|
           h2 class="text-sm font-extrabold tracking-wider uppercase text-neutral-700" Vos coordonnées (pour le retrait au club)

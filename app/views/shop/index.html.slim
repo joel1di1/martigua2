@@ -4,7 +4,7 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
   div class="mx-auto max-w-7xl"
     = link_to '← Retour au site', root_path, class: 'inline-block text-sm font-bold text-martigua-ink hover:underline mb-7'
     p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Boutique du club
-    h1 class="font-display text-5xl sm:text-6xl leading-none text-neutral-900 mb-4" Portez les couleurs du Martigua
+    h1 class="font-display text-4xl sm:text-5xl leading-tight text-neutral-900 mb-4" Portez les couleurs du Martigua
     p class="text-base text-neutral-600 max-w-xl mb-12" Découvrez les articles du club. Les commandes et paiements s'effectuent directement sur notre page AssoConnect.
 
     - if @products.present?
@@ -20,7 +20,7 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
               div class="flex items-baseline justify-between gap-2"
                 h2 class="text-base font-extrabold text-neutral-900" = product.name
                 - if product.display_price.present?
-                  span class="shrink-0 rounded-md bg-martigua px-2.5 py-0.5 font-display text-2xl leading-tight text-martigua-dark" = product.display_price
+                  span class="shrink-0 rounded-md bg-martigua px-2.5 py-0.5 font-display text-xl leading-tight text-martigua-dark" = product.display_price
               - if product.description.present?
                 p class="text-sm text-neutral-600 leading-relaxed line-clamp-3" = product.description
               - if product.sizes_list.present?

@@ -3,7 +3,7 @@ section id="actualites" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:
     div class="flex flex-wrap items-end justify-between gap-6 mb-12"
       div
         p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Actualités
-        h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900" Les dernières nouvelles du club
+        h2 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-neutral-900" Les dernières nouvelles du club
       - if respond_to?(:news_articles_path)
         = link_to 'Toutes les actualités', news_articles_path, class: 'rounded border-2 border-neutral-900 px-6 py-3 text-xs font-bold tracking-wider uppercase text-neutral-900 hover:bg-martigua hover:border-martigua transition-colors'
 

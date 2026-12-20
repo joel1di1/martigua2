@@ -2,7 +2,7 @@ section id="adhesion" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 l
   div class="mx-auto max-w-7xl"
     div class="max-w-xl mb-14"
       p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Rejoindre le club
-      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" = @tarifs[:title]
+      h2 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-neutral-900 mb-4" = @tarifs[:title]
       div class="text-base text-neutral-600 leading-relaxed"
         == @tarifs.html
 
@@ -14,7 +14,7 @@ section id="adhesion" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 l
             span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-martigua px-4 py-1 text-[11px] font-extrabold tracking-wider uppercase text-martigua-dark whitespace-nowrap"
               = plan['badge']
           div class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" = plan['category']
-          div class="font-display text-6xl leading-none text-neutral-900 mb-1" = plan['price']
+          div class="font-display text-5xl leading-none text-neutral-900 mb-1" = plan['price']
           div class="text-xs text-neutral-500 mb-6" = plan['period']
           ul class="mb-8 space-y-2.5 text-left text-sm text-neutral-700 flex-1"
             - Array(plan['features']).each do |feat|

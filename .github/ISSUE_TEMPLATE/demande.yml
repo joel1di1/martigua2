@@ -1,0 +1,49 @@
+name: Demande sur le site
+description: Une modification ou une nouveauté sur le site, décrite comme un visiteur la voit.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Une demande par issue.** Décris ce que tu vois sur le site, pas besoin de connaître le code.
+        Exemple : https://github.com/joel1di1/martigua2/issues/1305
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Quoi
+      description: En une ou deux phrases, ce qui doit changer.
+      placeholder: Dans la partie Agenda de la page d'accueil, n'afficher que les matchs du prochain week-end.
+    validations:
+      required: true
+  - type: textarea
+    id: pourquoi
+    attributes:
+      label: Pourquoi
+      description: Le besoin derrière la demande. Ça aide à trancher les cas limites.
+      placeholder: C'est l'information que les gens cherchent, et ça nous sert pour le post Instagram du week-end.
+    validations:
+      required: true
+  - type: textarea
+    id: ou
+    attributes:
+      label: Où sur le site
+      description: L'endroit sur la page, avec l'URL (copier l'adresse dans le navigateur).
+      placeholder: "La partie Agenda de la page d'accueil : https://www.martigua.org/#agenda"
+    validations:
+      required: true
+  - type: textarea
+    id: resultat
+    attributes:
+      label: Résultat attendu
+      description: Une liste de points qu'on pourra vérifier un par un. Pense au téléphone, et à ce qui ne doit pas changer.
+      placeholder: |
+        - Tous les matchs du club du samedi et du dimanche sont affichés.
+        - Pour chaque match : le jour, l'heure, le gymnase et les deux équipes.
+        - Sur téléphone : la liste reste lisible.
+        - Ce qui ne change pas : les événements du club restent affichés.
+    validations:
+      required: true
+  - type: textarea
+    id: pieces_jointes
+    attributes:
+      label: Pièces jointes et références
+      description: "Glisse ici les fichiers : images, captures d'écran, exemples Instagram. Pour une vidéo : moins de 10 Mo, sinon un lien de téléchargement (Drive, WeTransfer…)."

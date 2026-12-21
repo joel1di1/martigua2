@@ -5,7 +5,7 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
     div class="rounded-2xl border border-[#E0E0DA] bg-white p-8 sm:p-10"
       - if @order.paid?
         span class="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-extrabold tracking-wider uppercase text-emerald-800 mb-4" ✓ Paiement confirmé
-        h1 class="font-display text-4xl sm:text-5xl leading-none text-neutral-900 mb-3" Merci #{@order.buyer_first_name} !
+        h1 class="font-display text-3xl sm:text-4xl leading-tight text-neutral-900 mb-3" Merci #{@order.buyer_first_name} !
         p class="text-sm text-neutral-600 mb-6"
           | Votre commande 
           strong = @order.reference
@@ -14,7 +14,7 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
           | .
       - else
         span class="inline-block rounded-full bg-amber-100 px-3.5 py-1 text-xs font-extrabold tracking-wider uppercase text-amber-800 mb-4" ⏳ Confirmation en cours
-        h1 class="font-display text-4xl sm:text-5xl leading-none text-neutral-900 mb-3" Commande #{@order.reference}
+        h1 class="font-display text-3xl sm:text-4xl leading-tight text-neutral-900 mb-3" Commande #{@order.reference}
         p class="text-sm text-neutral-600 mb-6" Nous attendons la confirmation finale de HelloAsso. Vous recevrez un email dès validation.
 
       - if @order.player_name.present?
@@ -35,6 +35,6 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
 
       div class="flex items-baseline justify-between mb-8"
         span class="text-xs font-extrabold tracking-widest uppercase text-neutral-500" Total
-        span class="font-display text-4xl text-neutral-900" = @order.formatted_total
+        span class="font-display text-3xl text-neutral-900" = @order.formatted_total
 
       = link_to 'Retour à la boutique', shop_path, class: 'inline-block rounded-md bg-martigua px-6 py-3 text-xs font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover'

@@ -1,7 +1,7 @@
 section id="partenaires" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl text-center"
     p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Ils nous soutiennent
-    h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-12" = @partners[:title]
+    h2 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-neutral-900 mb-12" = @partners[:title]
 
     div class="flex flex-wrap justify-center gap-5"
       - Array(@partners[:partners]).each do |partner|

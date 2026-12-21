@@ -2,7 +2,7 @@ section id="histoire" class="bg-martigua text-martigua-dark py-20 lg:py-24 px-6 
   div class="mx-auto max-w-7xl"
     div class="max-w-xl mb-14"
       p class="text-xs font-extrabold tracking-widest uppercase text-martigua-dark/55 mb-3" Notre histoire
-      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-martigua-dark mb-4" = @history[:title]
+      h2 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-martigua-dark mb-4" = @history[:title]
       div class="text-base text-martigua-dark/75 leading-relaxed"
         == @history.html
 
@@ -11,7 +11,7 @@ section id="histoire" class="bg-martigua text-martigua-dark py-20 lg:py-24 px-6 
         - events = Array(@history[:events])
         - events.each_with_index do |event, idx|
           li class="flex gap-6"
-            div class="font-display text-3xl leading-none text-martigua-dark min-w-16 text-right" = event['year']
+            div class="font-display text-2xl leading-none text-martigua-dark min-w-16 text-right" = event['year']
             div class="relative flex flex-col items-center"
               span class="mt-1.5 h-3.5 w-3.5 rounded-full bg-martigua-dark shrink-0"
               - if idx < events.length - 1

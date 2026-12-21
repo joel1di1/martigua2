@@ -2,7 +2,7 @@ section id="equipes" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg
   div class="mx-auto max-w-7xl"
     div class="max-w-xl mb-12"
       p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Nos équipes
-      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" = @teams_doc[:title]
+      h2 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight text-neutral-900 mb-4" = @teams_doc[:title]
       div class="text-base text-neutral-600 leading-relaxed"
         == @teams_doc.html
 
@@ -15,7 +15,7 @@ section id="equipes" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg
             div class="h-32 w-full bg-martigua-dark border-b-[3px] border-martigua flex items-center justify-center text-5xl"
               = team['emoji'].presence || '🤾'
           div class="flex flex-1 flex-col p-6 text-center"
-            h3 class="font-display text-2xl tracking-wide text-neutral-900 mb-1" = team['name']
+            h3 class="font-display text-xl text-neutral-900 mb-1" = team['name']
             p class="text-sm text-neutral-600 leading-relaxed" = team['description']
             div class="mt-4"
               span class="inline-block rounded-full bg-martigua px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase text-martigua-dark" = team['badge']

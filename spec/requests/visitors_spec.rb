@@ -12,6 +12,14 @@ RSpec.describe 'Visitors' do
       it { expect(response.body).to include('MARTIGUA') }
       it { expect(response.body).to include('Connexion') }
 
+      it 'displays the updated 2026-2027 membership fees' do
+        expect(response.body).to include('188,50 €', '257 €', '270 €', 'À partir de')
+        expect(response.body).to include('Baby hand, U9, U11, U13', 'U15, U18', '/ saison – Senior')
+        expect(response.body).to include('1 ou 2 entraînements / semaine', 'Championnat 75/92')
+        expect(response.body).to include('Hors frais de mutation éventuels')
+        expect(response.body).not_to include('Maillot offert', 'Maillot fourni', 'Équipement complet')
+      end
+
       it 'displays the club hero presentation with line breaks' do
         expect(response.body).to include(
           "Dans le 19ème. En Jaune et Noir.<br />\n" \
@@ -22,12 +30,16 @@ RSpec.describe 'Visitors' do
         )
       end
 
-      it 'displays the updated 2026-2027 membership fees' do
-        expect(response.body).to include('188,50 €', '257 €', '270 €', 'À partir de')
-        expect(response.body).to include('Baby hand, U9, U11, U13', 'U15, U18', '/ saison – Senior')
-        expect(response.body).to include('1 ou 2 entraînements / semaine', 'Championnat 75/92')
-        expect(response.body).to include('Hors frais de mutation éventuels')
-        expect(response.body).not_to include('Maillot offert', 'Maillot fourni', 'Équipement complet')
+      it 'renders the Instagram button with gradient styling and icon' do
+        expect(response.body).to include('href="https://www.instagram.com/martiguahandball/"')
+        expect(response.body).to include('bg-linear-to-tr')
+        expect(response.body).to include('text-white')
+        expect(response.body).to include('<svg')
+      end
+
+      it 'displays the club phone number as a clickable tel link' do
+        expect(response.body).to include('href="tel:0615222025"')
+        expect(response.body).to include('06 15 22 20 25')
       end
     end
 

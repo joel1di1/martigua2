@@ -1,0 +1,35 @@
+name: Notify issue author on merge
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: ${{ github.event.pull_request.merged == true }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Ping closed issue authors
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          issues=$(printf '%s\n' "$PR_BODY" | grep -oiE '(close[sd]?|fix(e[sd])?|resolve[sd]?)[[:space:]]+#[0-9]+' | grep -oE '[0-9]+' | sort -u || true)
+          [ -n "$issues" ] || exit 0
+
+          for issue in $issues; do
+            author=$(gh issue view "$issue" --repo "$REPO" --json author --jq '.author.login // ""' 2>/dev/null || true)
+            [ -n "$author" ] || continue
+            [ "$author" = "$PR_AUTHOR" ] && continue
+            case "$author" in *"[bot]"*) continue ;; esac
+
+            gh issue comment "$issue" --repo "$REPO" \
+              --body "Salut @${author}, c'est fait et mergé (#${PR_NUMBER}) — ce sera bientôt en ligne !"
+          done

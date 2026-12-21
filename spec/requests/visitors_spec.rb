@@ -20,6 +20,12 @@ RSpec.describe 'Visitors' do
         expect(response.body).not_to include('Maillot offert', 'Maillot fourni', 'Équipement complet')
       end
 
+      it 'displays the president initials VT on club yellow instead of a photo' do
+        expect(response.body).not_to include('vincent-travailleur')
+        expect(response.body).to include('background-color: var(--color-martigua)')
+        expect(response.body).to include('>VT<')
+      end
+
       it 'displays the club hero presentation with line breaks' do
         expect(response.body).to include(
           "Dans le 19ème. En Jaune et Noir.<br />\n" \

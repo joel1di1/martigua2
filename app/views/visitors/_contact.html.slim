@@ -48,7 +48,7 @@ section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-
             - if contact_info['phone'].present?
               div class="flex gap-3.5 items-center"
                 span class="text-lg" 📞
-                p = contact_info['phone']
+                a href="tel:#{contact_info['phone'].gsub(/\s+/, '')}" class="hover:text-martigua-ink underline-offset-2 hover:underline" = contact_info['phone']
 
         - active_socials = socials.select { |_, url| url.present? }
         - if active_socials.present?

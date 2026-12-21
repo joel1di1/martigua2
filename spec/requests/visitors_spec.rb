@@ -28,6 +28,11 @@ RSpec.describe 'Visitors' do
         expect(response.body).to include('text-white')
         expect(response.body).to include('<svg')
       end
+
+      it 'displays the club phone number as a clickable tel link' do
+        expect(response.body).to include('href="tel:0615222025"')
+        expect(response.body).to include('06 15 22 20 25')
+      end
     end
 
     context 'when signed in as a user with a section' do

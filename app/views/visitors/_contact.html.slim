@@ -10,6 +10,7 @@ section id="contact" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-
         / Honeypot anti-spam field (hidden from humans)
         div class="hidden" aria-hidden="true"
           = f.text_field :website, tabindex: -1, autocomplete: 'off'
+        = f.hidden_field :token, value: ContactMessage.form_token
 
         div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
           div

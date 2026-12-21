@@ -3,9 +3,13 @@
 class ContactMessage < ApplicationRecord
   belongs_to :handled_by, class_name: 'User', optional: true
 
-  validates :email, presence: true
-  validates :subject, presence: true
-  validates :body, presence: true
+  MIN_FILL_SECONDS = 3
+
+  validates :email, presence: true, length: { maximum: 254 }, format: { with: URI::MailTo::EMAIL_REGEXP }
+  validates :first_name, :last_name, length: { maximum: 100 }
+  validates :subject, presence: true, length: { maximum: 200 }
+  validates :body, presence: true, length: { maximum: 5000 }
+  validates :nonce, uniqueness: true, allow_nil: true
 
   scope :recent, -> { order(created_at: :desc) }
   scope :unhandled, -> { where(handled_at: nil) }
@@ -21,6 +25,22 @@ class ContactMessage < ApplicationRecord
 
   def mark_handled!(user)
     update!(handled_at: Time.current, handled_by: user)
+  end
+
+  # Signed one-time token embedded in the public form: proves the form was displayed
+  # (and not too quickly submitted) before accepting a message.
+  def self.form_token
+    form_token_verifier.generate([SecureRandom.uuid, Time.current.to_i], expires_in: 72.hours)
+  end
+
+  # Returns the token's nonce, or nil when the token is missing, forged, expired or submitted too fast.
+  def self.nonce_from_form_token(token)
+    nonce, shown_at = form_token_verifier.verified(token.to_s)
+    nonce if shown_at.is_a?(Integer) && Time.current.to_i - shown_at >= MIN_FILL_SECONDS
+  end
+
+  def self.form_token_verifier
+    Rails.application.message_verifier(:contact_form)
   end
 
   def self.to_csv(messages)

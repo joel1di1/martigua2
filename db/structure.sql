@@ -660,7 +660,8 @@ CREATE TABLE public.contact_messages (
     handled_at timestamp(6) without time zone,
     handled_by_id bigint,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    nonce character varying
 );
 
 
@@ -5047,6 +5048,13 @@ CREATE INDEX index_contact_messages_on_handled_by_id ON public.contact_messages 
 
 
 --
+-- Name: index_contact_messages_on_nonce; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_contact_messages_on_nonce ON public.contact_messages USING btree (nonce);
+
+
+--
 -- Name: index_days_on_calendar_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -6724,6 +6732,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261221232350'),
 ('20261221224037'),
 ('20261220120000'),
 ('20261217222745'),

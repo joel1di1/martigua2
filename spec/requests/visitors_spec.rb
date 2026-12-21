@@ -12,6 +12,16 @@ RSpec.describe 'Visitors' do
       it { expect(response.body).to include('MARTIGUA') }
       it { expect(response.body).to include('Connexion') }
 
+      it 'displays the club hero presentation with line breaks' do
+        expect(response.body).to include(
+          "Dans le 19ème. En Jaune et Noir.<br />\n" \
+          "Des femmes, des hommes, des valeurs.<br />\n" \
+          "De Jaurès à Hautpoul.<br />\n" \
+          "Populaire, inclusif et solidaire.<br />\n" \
+          'Depuis 1978.'
+        )
+      end
+
       it 'renders the Instagram button with gradient styling and icon' do
         expect(response.body).to include('href="https://www.instagram.com/martiguahandball/"')
         expect(response.body).to include('bg-linear-to-tr')

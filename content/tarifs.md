@@ -1,32 +1,33 @@
 ---
 title: Tarifs d'adhésion 2026–2027
+footnote: Hors frais de mutation éventuels
 plans:
   - category: École de handball
-    price: 160 €
-    period: / saison – 6 à 9 ans
+    price_prefix: À partir de
+    price: 188,50 €
+    period: / saison – Baby hand, U9, U11, U13
     features:
       - Licence FFHB incluse
-      - 2 séances / semaine
+      - 1 ou 2 entraînements / semaine
       - Initiation ludique
-      - Maillot offert
   - category: Jeunes
-    price: 220 €
-    period: / saison – 10 à 17 ans
+    price_prefix: À partir de
+    price: 257 €
+    period: / saison – U15, U18
     featured: true
     badge: Le plus populaire
     features:
       - Licence FFHB incluse
-      - 2 entraînements / semaine
-      - Championnat de Paris
-      - Maillot fourni
+      - 1 ou 2 entraînements / semaine
+      - Championnat 75/92
   - category: Seniors
+    price_prefix: À partir de
     price: 270 €
-    period: / saison – 18 ans et +
+    period: / saison – Senior
     features:
       - Licence FFHB incluse
-      - 3 entraînements / semaine
-      - Championnat Régional / Paris
-      - Équipement complet
+      - 1 ou 2 entraînements / semaine
+      - Championnat 75/92
 ---
 
 Des tarifs accessibles pour que le handball soit ouvert à tous.

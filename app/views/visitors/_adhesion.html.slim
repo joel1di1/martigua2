@@ -14,7 +14,9 @@ section id="adhesion" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 l
             span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-martigua px-4 py-1 text-[11px] font-extrabold tracking-wider uppercase text-martigua-dark whitespace-nowrap"
               = plan['badge']
           div class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" = plan['category']
-          div class="font-display text-5xl leading-none text-neutral-900 mb-1" = plan['price']
+          - if plan['price_prefix'].present?
+            div class="text-xs font-semibold tracking-wider uppercase text-neutral-500 mb-1" = plan['price_prefix']
+          div class="font-display text-5xl md:text-4xl lg:text-5xl leading-none text-neutral-900 whitespace-nowrap mb-1" = plan['price']
           div class="text-xs text-neutral-500 mb-6" = plan['period']
           ul class="mb-8 space-y-2.5 text-left text-sm text-neutral-700 flex-1"
             - Array(plan['features']).each do |feat|
@@ -25,3 +27,6 @@ section id="adhesion" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 l
             = link_to "S'inscrire", plan['signup_url'], target: '_blank', rel: 'noopener', class: 'block w-full rounded bg-martigua py-3.5 text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors'
           - else
             = link_to "S'inscrire", '#contact', class: 'block w-full rounded bg-martigua py-3.5 text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors'
+
+    - if @tarifs[:footnote].present?
+      p class="mt-6 text-center text-xs text-neutral-500" = @tarifs[:footnote]

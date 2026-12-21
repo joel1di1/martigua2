@@ -554,7 +554,8 @@ CREATE TABLE public.club_documents (
     uploaded_by_id bigint,
     title character varying NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    private boolean DEFAULT false NOT NULL
 );
 
 
@@ -6723,6 +6724,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261221224037'),
 ('20261220120000'),
 ('20261217222745'),
 ('20261217215204'),

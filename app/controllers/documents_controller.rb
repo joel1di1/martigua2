@@ -3,7 +3,7 @@
 class DocumentsController < ApplicationController
   offers_new_design
 
-  before_action :require_editorial_manager!, only: %i[create destroy]
+  before_action :require_editorial_manager!, only: %i[create update destroy]
 
   def index
     @folders = DocumentFolder.visible_to(current_user).ordered
@@ -31,6 +31,16 @@ class DocumentsController < ApplicationController
     end
   end
 
+  def update
+    document = ClubDocument.find(params.expect(:id))
+    if document.update(update_document_params)
+      redirect_to documents_path(folder_id: document.document_folder_id), notice: 'Document mis à jour.'
+    else
+      redirect_to documents_path(folder_id: document.document_folder_id),
+                  alert: document.errors.full_messages.to_sentence
+    end
+  end
+
   def destroy
     document = ClubDocument.find(params.expect(:id))
     folder_id = document.document_folder_id
@@ -47,7 +57,7 @@ class DocumentsController < ApplicationController
   end
 
   def load_documents
-    scope = ClubDocument.with_attached_file.ordered
+    scope = ClubDocument.includes(:document_folder).with_attached_file.visible_to(current_user).ordered
     if @query.present?
       visible_ids = @folders.pluck(:id)
       scope.where(document_folder_id: [nil, *visible_ids]).where('LOWER(title) LIKE ?', "%#{@query.downcase}%")
@@ -57,7 +67,11 @@ class DocumentsController < ApplicationController
   end
 
   def document_params
-    params.expect(club_document: %i[title document_folder_id file])
+    params.expect(club_document: %i[title document_folder_id file private])
+  end
+
+  def update_document_params
+    params.expect(club_document: %i[title private])
   end
 
   def require_editorial_manager!

@@ -14,12 +14,17 @@ class ClubDocument < ApplicationRecord
   validate :file_presence_and_size
 
   scope :ordered, -> { order(:title) }
+  scope :visible_to, ->(user) { user&.editorial_manager? ? all : where(private: false) }
+
+  def admins_only?
+    private? || document_folder&.private? || false
+  end
 
   def accessible_by?(user)
     return false if user.blank?
-    return true if document_folder.blank? || !document_folder.private?
+    return user.editorial_manager? if admins_only?
 
-    user.editorial_manager?
+    true
   end
 
   def extension

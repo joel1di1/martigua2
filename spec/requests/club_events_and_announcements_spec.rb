@@ -11,9 +11,12 @@ RSpec.describe 'ClubEvents & ClubAnnouncements' do
 
   describe 'ClubEvents' do
     it 'displays upcoming club events in the public homepage agenda' do
-      create(:club_event, title: 'Forum des assos 19e', category: 'Forum des assos', starts_at: 3.days.from_now)
+      Timecop.freeze(Time.zone.local(2027, 1, 13, 10)) do
+        create(:club_event, title: 'Forum des assos 19e', category: 'Forum des assos',
+                            starts_at: Time.zone.local(2027, 2, 20, 14))
 
-      get '/'
+        get '/'
+      end
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('Forum des assos 19e')

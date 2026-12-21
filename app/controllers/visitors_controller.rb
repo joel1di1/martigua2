@@ -16,7 +16,7 @@ class VisitorsController < ApplicationController
     @bureau = EditorialContent.load('bureau')
     @tarifs = EditorialContent.load('tarifs')
     @partners = EditorialContent.load('partenaires')
-    @agenda_items = EditorialAgenda.upcoming_items(limit: 8)
+    @agenda_saturday, @agenda_items = EditorialAgenda.weekend_items
     @latest_articles = NewsArticle.published.with_attached_photo.limit(4)
   end
 

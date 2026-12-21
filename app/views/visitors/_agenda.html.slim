@@ -1,9 +1,10 @@
 section id="agenda" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-10"
   div class="mx-auto max-w-7xl"
-    div class="max-w-xl mb-10"
+    div class="mb-10"
       p class="text-xs font-extrabold tracking-widest uppercase text-martigua-ink mb-3" Calendrier
-      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" Prochains matchs & événements
-      p class="text-base text-neutral-600 leading-relaxed" Venez encourager nos équipes et participer à la vie du club !
+      h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-none text-neutral-900 mb-4" Matchs & événements
+      p class="max-w-xl text-base text-neutral-600 leading-relaxed"
+        = "Les matchs du week-end du #{weekend_label(@agenda_saturday)} et les prochains événements du club. Venez encourager nos équipes !"
 
     - if @agenda_items.present?
       div class="grid grid-cols-1 md:grid-cols-2 gap-4"
@@ -11,15 +12,19 @@ section id="agenda" class="bg-white text-neutral-900 py-20 lg:py-24 px-6 lg:px-1
           - is_event = item.kind == :event
           div class="flex items-center gap-5 rounded-lg p-5 border-l-4 #{is_event ? 'bg-[#FFFBE5] border-martigua-dark' : 'bg-[#F4F4F1] border-martigua'}"
             div class="min-w-14 rounded-md px-3 py-2 text-center shrink-0 #{is_event ? 'bg-martigua-dark text-martigua' : 'bg-martigua text-martigua-dark'}"
-              - if item.date.present?
-                div class="font-display text-3xl leading-none" = item.date.strftime('%d')
-                div class="text-[10px] font-extrabold tracking-wider uppercase" = l(item.date.to_date, format: '%b')
+              - if item.starts_at.present?
+                div class="font-display text-3xl leading-none" = item.starts_at.strftime('%d')
+                div class="text-[10px] font-extrabold tracking-wider uppercase" = l(item.starts_at.to_date, format: '%b')
               - else
-                div class="font-display text-xl leading-none" —
+                div class="font-display text-xl leading-none" WE
             div class="min-w-0 flex-1"
               h3 class="text-sm sm:text-base font-bold text-neutral-900 truncate" = item.title
-              p class="text-xs sm:text-sm text-neutral-600 mt-0.5" = item.subtitle
-            span class="shrink-0 rounded px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase #{is_event ? 'bg-martigua-dark text-martigua' : 'border border-neutral-900 text-neutral-900'}"
-              = truncate(item.badge.to_s, length: 18)
+              p class="text-xs sm:text-sm font-semibold text-neutral-800 mt-0.5"
+                = item.starts_at.present? ? l(item.starts_at, format: '%A %Hh%M').capitalize : 'Week-end · Horaire à venir'
+              - if item.subtitle.present?
+                p class="text-xs sm:text-sm text-neutral-600 mt-0.5" = item.subtitle
+            - if item.badge.present?
+              span class="shrink-0 rounded px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase bg-martigua-dark text-martigua"
+                = truncate(item.badge, length: 18)
     - else
-      p class="text-neutral-500 text-sm" Le calendrier des prochains matchs et événements sera bientôt publié.
+      p class="text-neutral-500 text-sm" Aucun match ni événement à venir.

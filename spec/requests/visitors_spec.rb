@@ -31,17 +31,23 @@ RSpec.describe 'Visitors' do
       let(:club_team) { create(:team, name: 'Martigua Seniors A', club: section.club) }
       let(:opponent_team) { create(:team, name: 'Pantin HC') }
       let(:championship) { create(:championship, name: 'Régional') }
-      let(:day) { create(:day, period_start_date: 2.days.from_now.to_date, period_end_date: 3.days.from_now.to_date) }
+      let(:day) { create(:day, period_start_date: Date.new(2027, 1, 16), period_end_date: Date.new(2027, 1, 17)) }
+
+      around { |example| Timecop.freeze(Time.zone.local(2027, 1, 13, 10)) { example.run } }
 
       before do
         section.teams << club_team
         create(:match, championship:, day:, local_team: club_team, visitor_team: opponent_team,
-                       start_datetime: 2.days.from_now)
+                       start_datetime: Time.zone.local(2027, 1, 16, 14))
+        create(:match, championship:, day:, local_team: club_team, visitor_team: opponent_team, start_datetime: nil)
         get '/'
       end
 
-      it 'displays the upcoming club match in the agenda' do
+      it 'displays the weekend club matches in the agenda' do
+        expect(response.body).to include('Les matchs du week-end du 16-17 janvier')
         expect(response.body).to include('Martigua Seniors A vs Pantin HC')
+        expect(response.body).to include('Samedi 14h00')
+        expect(response.body).to include('Week-end · Horaire à venir')
       end
     end
   end

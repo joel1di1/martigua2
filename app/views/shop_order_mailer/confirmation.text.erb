@@ -1,6 +1,9 @@
 Merci pour votre commande <%= @order.buyer_first_name %> !
 
 Votre paiement HelloAsso a bien été confirmé pour la commande <%= @order.reference %>.
+<% if @order.player_name.present? -%>
+Pour : <%= @order.player_name %><%= " (#{@order.player_category})" if @order.player_category.present? %>
+<% end -%>
 
 <% @order.items.each do |item| -%>
 - <%= item.quantity %>x <%= item.product_name %><%= " (#{[item.color, item.size].compact_blank.join(' / ')})" if [item.color, item.size].compact_blank.any? %> — <%= ShopOrder.format_cents(item.line_total_cents) %>

@@ -44,7 +44,7 @@ describe 'User edit', :devise do
     uncheck 'Joueur'
     click_on 'Enregistrer'
 
-    expect(page).to have_text 'Prochains matchs'
+    expect(page).to have_current_path(section_user_path(section, user))
     user.reload
     expect(user).to be_coach_of(section, season: nil)
     expect(user).not_to be_player_of(section, season: nil)

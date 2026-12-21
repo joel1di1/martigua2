@@ -58,13 +58,17 @@ RSpec.describe 'Cart & HelloAsso Checkout' do
 
     expect do
       post shop_orders_path, params: {
-        shop_order: { buyer_first_name: 'Jean', buyer_last_name: 'Dupont', buyer_email: 'jean@example.com' }
+        shop_order: {
+          buyer_first_name: 'Jean', buyer_last_name: 'Dupont', buyer_email: 'jean@example.com',
+          player_name: 'Léo Dupont', player_category: 'U11'
+        }
       }
     end.to change(ShopOrder, :count).by(1)
 
     order = ShopOrder.last
     expect(response).to redirect_to('https://checkout.helloasso-sandbox.com/redirect/9876')
     expect(order.total_cents).to eq(7500)
+    expect(order).to have_attributes(player_name: 'Léo Dupont', player_category: 'U11')
 
     allow(fake_client).to receive(:fetch_checkout_intent).with('9876').and_return(
       'id' => 9876,
@@ -79,10 +83,41 @@ RSpec.describe 'Cart & HelloAsso Checkout' do
     expect(order.helloasso_order_id).to eq('555111')
   end
 
+  it 'shows player name and category on the confirmation page and email' do
+    order = ShopOrder.create!(
+      buyer_first_name: 'Jean', buyer_last_name: 'Dupont', buyer_email: 'jean@example.com',
+      player_name: 'Léo Dupont', player_category: 'U11', total_cents: 2500
+    )
+
+    get shop_order_path(order.public_token)
+    expect(response.body).to include('Léo Dupont', 'U11')
+
+    mail = ShopOrderMailer.confirmation(order)
+    expect(mail.text_part.decoded).to include('Pour : Léo Dupont (U11)')
+    expect(mail.html_part.decoded).to include('Léo Dupont', 'U11')
+  end
+
+  it 'rejects checkout when player name or category is blank' do
+    post add_item_cart_path, params: { product_id: tshirt.id, color: 'Noir', size: 'L', quantity: 1 }
+    expect(Helloasso::Client).not_to receive(:new)
+
+    expect do
+      post shop_orders_path, params: {
+        shop_order: {
+          buyer_first_name: 'Jean', buyer_last_name: 'Dupont', buyer_email: 'jean@example.com',
+          player_name: '', player_category: ''
+        }
+      }
+    end.not_to change(ShopOrder, :count)
+
+    expect(response).to redirect_to(cart_path)
+    expect(flash[:alert]).to include('Nom du joueur / de la joueuse', 'Catégorie')
+  end
+
   it 'verifies payment via HelloAsso API on webhook and ignores forged unpaid webhooks' do
     order = ShopOrder.create!(
       buyer_first_name: 'Alice', buyer_last_name: 'Martin', buyer_email: 'alice@example.com',
-      total_cents: 2500, helloasso_checkout_intent_id: '4242'
+      player_name: 'Zoé Martin', player_category: 'SF1', total_cents: 2500, helloasso_checkout_intent_id: '4242'
     )
     fake_client = instance_double(Helloasso::Client)
     allow(Helloasso::Client).to receive(:new).and_return(fake_client)

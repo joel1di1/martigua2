@@ -17,6 +17,12 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
         h1 class="font-display text-3xl sm:text-4xl leading-tight text-neutral-900 mb-3" Commande #{@order.reference}
         p class="text-sm text-neutral-600 mb-6" Nous attendons la confirmation finale de HelloAsso. Vous recevrez un email dès validation.
 
+      - if @order.player_name.present?
+        p class="text-sm text-neutral-600 mb-6"
+          | Pour : 
+          strong = @order.player_name
+          = " (#{@order.player_category})" if @order.player_category.present?
+
       div class="border-t border-b border-[#ECECE8] py-5 space-y-3 mb-6"
         - @order.items.each do |item|
           div class="flex items-baseline justify-between gap-4 text-sm"

@@ -10,6 +10,9 @@ fr:
         color: Couleur
         description: Description
         name: Nom
+      shop_order:
+        player_category: Catégorie
+        player_name: Nom du joueur / de la joueuse
     models:
       burn:
         one: brûlé

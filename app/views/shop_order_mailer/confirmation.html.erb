@@ -2,6 +2,10 @@
 
 <p>Votre paiement HelloAsso a bien été confirmé pour la commande <strong><%= @order.reference %></strong>.</p>
 
+<% if @order.player_name.present? %>
+  <p>Pour : <strong><%= @order.player_name %></strong><% if @order.player_category.present? %> (<%= @order.player_category %>)<% end %></p>
+<% end %>
+
 <ul>
   <% @order.items.each do |item| %>
     <li>

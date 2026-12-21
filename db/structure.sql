@@ -2349,7 +2349,9 @@ CREATE TABLE public.shop_orders (
     paid_at timestamp(6) without time zone,
     delivered_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    player_name character varying,
+    player_category character varying
 );
 
 
@@ -6721,6 +6723,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261220120000'),
 ('20261217222745'),
 ('20261217215204'),
 ('20261217205438'),

@@ -47,6 +47,16 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
             = f.label :buyer_email, 'Email (reçu de confirmation)', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1'
             = f.email_field :buyer_email, value: @buyer[:email], required: true, class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-3.5 py-2.5 text-sm'
 
+          h2 class="pt-2 text-sm font-extrabold tracking-wider uppercase text-neutral-700" Pour qui est la commande ?
+          div class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            div
+              = f.label :player_name, 'Nom du joueur / de la joueuse', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1'
+              = f.text_field :player_name, required: true, class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-3.5 py-2.5 text-sm'
+            div
+              = f.label :player_category, 'Catégorie', class: 'block text-xs font-bold tracking-wider uppercase text-neutral-600 mb-1'
+              = f.text_field :player_category, required: true, placeholder: 'ex. U11, U13, SF1, Loisirs', class: 'w-full rounded-md border border-[#DDDDD8] bg-[#F4F4F1] px-3.5 py-2.5 text-sm'
+          p class="text-xs text-neutral-500" Plusieurs enfants ? Indiquez tous les noms dans la même case.
+
           = f.submit 'Payer avec HelloAsso →', class: 'mt-2 w-full rounded-md bg-martigua py-4 text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors cursor-pointer'
           p class="text-xs text-neutral-500 text-center" Paiement 100 % sécurisé par carte bancaire via HelloAsso (retrait au gymnase).
     - else

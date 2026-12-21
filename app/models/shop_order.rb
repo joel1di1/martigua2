@@ -13,6 +13,8 @@ class ShopOrder < ApplicationRecord
   validates :buyer_first_name, presence: true
   validates :buyer_last_name, presence: true
   validates :buyer_email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
+  # on: :create so orders placed before these fields existed can still be marked paid/delivered
+  validates :player_name, :player_category, presence: true, on: :create
   validates :total_cents, numericality: { only_integer: true, greater_than: 0 }
   validates :status, inclusion: { in: STATUSES }
 
@@ -71,13 +73,13 @@ class ShopOrder < ApplicationRecord
   end
 
   def self.to_csv(orders)
-    header = %w[Référence Date Statut Remis Prénom Nom Email Article Couleur Taille Quantité PrixUnitaire TotalCommande]
+    header = %w[Référence Date Statut Remis Prénom Nom Email Joueur Catégorie Article Couleur Taille Quantité PrixUnitaire TotalCommande]
     rows = [header]
     orders.each do |order|
       order.items.each do |item|
         rows << [
           order.reference, order.created_at.iso8601, order.status, order.delivered? ? 'Oui' : 'Non',
-          order.buyer_first_name, order.buyer_last_name, order.buyer_email,
+          order.buyer_first_name, order.buyer_last_name, order.buyer_email, order.player_name, order.player_category,
           item.product_name, item.color, item.size, item.quantity,
           format_cents(item.unit_price_cents), order.formatted_total
         ]

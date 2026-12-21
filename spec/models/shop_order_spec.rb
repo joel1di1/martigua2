@@ -21,6 +21,8 @@ RSpec.describe ShopOrder do
         buyer_first_name: 'Jean',
         buyer_last_name: 'Dupont',
         buyer_email: 'jean@example.com',
+        player_name: 'Léo Dupont',
+        player_category: 'U11',
         total_cents: 2500
       )
     end

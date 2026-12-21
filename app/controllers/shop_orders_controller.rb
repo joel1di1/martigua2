@@ -83,6 +83,6 @@ class ShopOrdersController < ApplicationController
   end
 
   def buyer_params
-    params.expect(shop_order: %i[buyer_first_name buyer_last_name buyer_email])
+    params.expect(shop_order: %i[buyer_first_name buyer_last_name buyer_email player_name player_category])
   end
 end

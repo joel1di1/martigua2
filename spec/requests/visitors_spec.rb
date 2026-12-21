@@ -44,7 +44,7 @@ RSpec.describe 'Visitors' do
       end
 
       it 'displays the weekend club matches in the agenda' do
-        expect(response.body).to include('Matchs du week-end · 16-17 janvier')
+        expect(response.body).to include('Les matchs du week-end du 16-17 janvier')
         expect(response.body).to include('Martigua Seniors A vs Pantin HC')
         expect(response.body).to include('Samedi 14h00')
         expect(response.body).to include('Week-end · Horaire à venir')

@@ -9,7 +9,6 @@ teams:
     description: Division 2 Territoriale 92-75
     badge: Hommes
     emoji: "🏅"
-    image: editorial/equipes/seniors-m.jpg
   - name: Seniors F1
     description: Division 1 Territoriale 92-75
     badge: Femmes

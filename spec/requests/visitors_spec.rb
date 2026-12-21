@@ -21,6 +21,10 @@ RSpec.describe 'Visitors' do
           'Depuis 1978.'
         )
       end
+
+      it 'displays the four senior teams in order' do
+        expect(response.body).to match(/Seniors M1.*Seniors M2.*Seniors F1.*Seniors F2/m)
+      end
     end
 
     context 'when signed in as a user with a section' do

@@ -1,13 +1,21 @@
 ---
 title: Une équipe pour chaque âge
 teams:
-  - name: Seniors M
+  - name: Seniors M1
+    description: Division 1 Territoriale 92-75
+    badge: Hommes
+    emoji: "🏅"
+  - name: Seniors M2
     description: Division 2 Territoriale 92-75
     badge: Hommes
     emoji: "🏅"
     image: editorial/equipes/seniors-m.jpg
-  - name: Seniors F
+  - name: Seniors F1
     description: Division 1 Territoriale 92-75
+    badge: Femmes
+    emoji: "⭐"
+  - name: Seniors F2
+    description: Division 2 Territoriale 92-75
     badge: Femmes
     emoji: "⭐"
   - name: Catégories U18

@@ -48,14 +48,6 @@ CREATE TABLE public.absences (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.absences ALTER COLUMN id SET (pg_attver=24562536);
-ALTER TABLE ONLY public.absences ALTER COLUMN user_id SET (pg_attver=24562536);
-ALTER TABLE ONLY public.absences ALTER COLUMN start_at SET (pg_attver=24562536);
-ALTER TABLE ONLY public.absences ALTER COLUMN end_at SET (pg_attver=24562536);
-ALTER TABLE ONLY public.absences ALTER COLUMN name SET (pg_attver=24562536);
-ALTER TABLE ONLY public.absences ALTER COLUMN comment SET (pg_attver=24562536);
-ALTER TABLE ONLY public.absences ALTER COLUMN created_at SET (pg_attver=24562536);
-ALTER TABLE ONLY public.absences ALTER COLUMN updated_at SET (pg_attver=24562536);
 
 
 --
@@ -90,13 +82,6 @@ CREATE TABLE public.action_text_rich_texts (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.action_text_rich_texts ALTER COLUMN id SET (pg_attver=24594416);
-ALTER TABLE ONLY public.action_text_rich_texts ALTER COLUMN name SET (pg_attver=24594416);
-ALTER TABLE ONLY public.action_text_rich_texts ALTER COLUMN body SET (pg_attver=24594416);
-ALTER TABLE ONLY public.action_text_rich_texts ALTER COLUMN record_type SET (pg_attver=24594416);
-ALTER TABLE ONLY public.action_text_rich_texts ALTER COLUMN record_id SET (pg_attver=24594416);
-ALTER TABLE ONLY public.action_text_rich_texts ALTER COLUMN created_at SET (pg_attver=24594416);
-ALTER TABLE ONLY public.action_text_rich_texts ALTER COLUMN updated_at SET (pg_attver=24594416);
 
 
 --
@@ -133,15 +118,6 @@ CREATE TABLE public.active_admin_comments (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN id SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN namespace SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN body SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN resource_id SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN resource_type SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN author_id SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN author_type SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN created_at SET (pg_attver=24612768);
-ALTER TABLE ONLY public.active_admin_comments ALTER COLUMN updated_at SET (pg_attver=24612768);
 
 
 --
@@ -175,12 +151,6 @@ CREATE TABLE public.active_storage_attachments (
     blob_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN id SET (pg_attver=24638520);
-ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN name SET (pg_attver=24638520);
-ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN record_type SET (pg_attver=24638520);
-ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN record_id SET (pg_attver=24638520);
-ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN blob_id SET (pg_attver=24638520);
-ALTER TABLE ONLY public.active_storage_attachments ALTER COLUMN created_at SET (pg_attver=24638520);
 
 
 --
@@ -217,15 +187,6 @@ CREATE TABLE public.active_storage_blobs (
     checksum character varying,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN id SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN key SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN filename SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN content_type SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN metadata SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN service_name SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN byte_size SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN checksum SET (pg_attver=24655408);
-ALTER TABLE ONLY public.active_storage_blobs ALTER COLUMN created_at SET (pg_attver=24655408);
 
 
 --
@@ -256,9 +217,6 @@ CREATE TABLE public.active_storage_variant_records (
     blob_id bigint NOT NULL,
     variation_digest character varying NOT NULL
 );
-ALTER TABLE ONLY public.active_storage_variant_records ALTER COLUMN id SET (pg_attver=24681288);
-ALTER TABLE ONLY public.active_storage_variant_records ALTER COLUMN blob_id SET (pg_attver=24681288);
-ALTER TABLE ONLY public.active_storage_variant_records ALTER COLUMN variation_digest SET (pg_attver=24681288);
 
 
 --
@@ -290,10 +248,6 @@ CREATE TABLE public.ar_internal_metadata (
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN key SET (pg_attver=24697216);
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN value SET (pg_attver=24697216);
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN created_at SET (pg_attver=24697216);
-ALTER TABLE ONLY public.ar_internal_metadata ALTER COLUMN updated_at SET (pg_attver=24697216);
 
 
 --
@@ -306,10 +260,6 @@ CREATE TABLE public.blocked_addresses (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.blocked_addresses ALTER COLUMN id SET (pg_attver=24713736);
-ALTER TABLE ONLY public.blocked_addresses ALTER COLUMN email SET (pg_attver=24713736);
-ALTER TABLE ONLY public.blocked_addresses ALTER COLUMN created_at SET (pg_attver=24713736);
-ALTER TABLE ONLY public.blocked_addresses ALTER COLUMN updated_at SET (pg_attver=24713736);
 
 
 --
@@ -342,11 +292,6 @@ CREATE TABLE public.burns (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.burns ALTER COLUMN id SET (pg_attver=24729832);
-ALTER TABLE ONLY public.burns ALTER COLUMN user_id SET (pg_attver=24729832);
-ALTER TABLE ONLY public.burns ALTER COLUMN championship_id SET (pg_attver=24729832);
-ALTER TABLE ONLY public.burns ALTER COLUMN created_at SET (pg_attver=24729832);
-ALTER TABLE ONLY public.burns ALTER COLUMN updated_at SET (pg_attver=24729832);
 
 
 --
@@ -379,11 +324,6 @@ CREATE TABLE public.calendars (
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
-ALTER TABLE ONLY public.calendars ALTER COLUMN id SET (pg_attver=24740040);
-ALTER TABLE ONLY public.calendars ALTER COLUMN season_id SET (pg_attver=24740040);
-ALTER TABLE ONLY public.calendars ALTER COLUMN name SET (pg_attver=24740040);
-ALTER TABLE ONLY public.calendars ALTER COLUMN created_at SET (pg_attver=24740040);
-ALTER TABLE ONLY public.calendars ALTER COLUMN updated_at SET (pg_attver=24740040);
 
 
 --
@@ -417,12 +357,6 @@ CREATE TABLE public.championship_group_championships (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.championship_group_championships ALTER COLUMN id SET (pg_attver=24756608);
-ALTER TABLE ONLY public.championship_group_championships ALTER COLUMN championship_id SET (pg_attver=24756608);
-ALTER TABLE ONLY public.championship_group_championships ALTER COLUMN championship_group_id SET (pg_attver=24756608);
-ALTER TABLE ONLY public.championship_group_championships ALTER COLUMN index SET (pg_attver=24756608);
-ALTER TABLE ONLY public.championship_group_championships ALTER COLUMN created_at SET (pg_attver=24756608);
-ALTER TABLE ONLY public.championship_group_championships ALTER COLUMN updated_at SET (pg_attver=24756608);
 
 
 --
@@ -454,10 +388,6 @@ CREATE TABLE public.championship_groups (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.championship_groups ALTER COLUMN id SET (pg_attver=24768600);
-ALTER TABLE ONLY public.championship_groups ALTER COLUMN name SET (pg_attver=24768600);
-ALTER TABLE ONLY public.championship_groups ALTER COLUMN created_at SET (pg_attver=24768600);
-ALTER TABLE ONLY public.championship_groups ALTER COLUMN updated_at SET (pg_attver=24768600);
 
 
 --
@@ -493,14 +423,6 @@ CREATE TABLE public.championships (
     ffhb_key character varying,
     competition_key character varying
 );
-ALTER TABLE ONLY public.championships ALTER COLUMN id SET (pg_attver=24790592);
-ALTER TABLE ONLY public.championships ALTER COLUMN season_id SET (pg_attver=24790592);
-ALTER TABLE ONLY public.championships ALTER COLUMN name SET (pg_attver=24790592);
-ALTER TABLE ONLY public.championships ALTER COLUMN created_at SET (pg_attver=24790592);
-ALTER TABLE ONLY public.championships ALTER COLUMN updated_at SET (pg_attver=24790592);
-ALTER TABLE ONLY public.championships ALTER COLUMN calendar_id SET (pg_attver=24790592);
-ALTER TABLE ONLY public.championships ALTER COLUMN ffhb_key SET (pg_attver=24790592);
-ALTER TABLE ONLY public.championships ALTER COLUMN competition_key SET (pg_attver=24790592);
 
 
 --
@@ -535,13 +457,6 @@ CREATE TABLE public.channels (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.channels ALTER COLUMN id SET (pg_attver=24808128);
-ALTER TABLE ONLY public.channels ALTER COLUMN section_id SET (pg_attver=24808128);
-ALTER TABLE ONLY public.channels ALTER COLUMN name SET (pg_attver=24808128);
-ALTER TABLE ONLY public.channels ALTER COLUMN private SET (pg_attver=24808128);
-ALTER TABLE ONLY public.channels ALTER COLUMN system SET (pg_attver=24808128);
-ALTER TABLE ONLY public.channels ALTER COLUMN created_at SET (pg_attver=24808128);
-ALTER TABLE ONLY public.channels ALTER COLUMN updated_at SET (pg_attver=24808128);
 
 
 --
@@ -575,12 +490,6 @@ CREATE TABLE public.club_admin_roles (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.club_admin_roles ALTER COLUMN id SET (pg_attver=24825448);
-ALTER TABLE ONLY public.club_admin_roles ALTER COLUMN club_id SET (pg_attver=24825448);
-ALTER TABLE ONLY public.club_admin_roles ALTER COLUMN user_id SET (pg_attver=24825448);
-ALTER TABLE ONLY public.club_admin_roles ALTER COLUMN name SET (pg_attver=24825448);
-ALTER TABLE ONLY public.club_admin_roles ALTER COLUMN created_at SET (pg_attver=24825448);
-ALTER TABLE ONLY public.club_admin_roles ALTER COLUMN updated_at SET (pg_attver=24825448);
 
 
 --
@@ -614,12 +523,6 @@ CREATE TABLE public.club_announcements (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.club_announcements ALTER COLUMN id SET (pg_attver=24835872);
-ALTER TABLE ONLY public.club_announcements ALTER COLUMN author_id SET (pg_attver=24835872);
-ALTER TABLE ONLY public.club_announcements ALTER COLUMN title SET (pg_attver=24835872);
-ALTER TABLE ONLY public.club_announcements ALTER COLUMN body SET (pg_attver=24835872);
-ALTER TABLE ONLY public.club_announcements ALTER COLUMN created_at SET (pg_attver=24835872);
-ALTER TABLE ONLY public.club_announcements ALTER COLUMN updated_at SET (pg_attver=24835872);
 
 
 --
@@ -653,12 +556,6 @@ CREATE TABLE public.club_documents (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.club_documents ALTER COLUMN id SET (pg_attver=24864408);
-ALTER TABLE ONLY public.club_documents ALTER COLUMN document_folder_id SET (pg_attver=24864408);
-ALTER TABLE ONLY public.club_documents ALTER COLUMN uploaded_by_id SET (pg_attver=24864408);
-ALTER TABLE ONLY public.club_documents ALTER COLUMN title SET (pg_attver=24864408);
-ALTER TABLE ONLY public.club_documents ALTER COLUMN created_at SET (pg_attver=24864408);
-ALTER TABLE ONLY public.club_documents ALTER COLUMN updated_at SET (pg_attver=24864408);
 
 
 --
@@ -696,16 +593,6 @@ CREATE TABLE public.club_events (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.club_events ALTER COLUMN id SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN author_id SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN title SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN description SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN category SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN location SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN starts_at SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN ends_at SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN created_at SET (pg_attver=24881216);
-ALTER TABLE ONLY public.club_events ALTER COLUMN updated_at SET (pg_attver=24881216);
 
 
 --
@@ -737,10 +624,6 @@ CREATE TABLE public.clubs (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.clubs ALTER COLUMN id SET (pg_attver=24899416);
-ALTER TABLE ONLY public.clubs ALTER COLUMN name SET (pg_attver=24899416);
-ALTER TABLE ONLY public.clubs ALTER COLUMN created_at SET (pg_attver=24899416);
-ALTER TABLE ONLY public.clubs ALTER COLUMN updated_at SET (pg_attver=24899416);
 
 
 --
@@ -778,16 +661,6 @@ CREATE TABLE public.contact_messages (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN id SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN first_name SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN last_name SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN email SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN subject SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN body SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN handled_at SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN handled_by_id SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN created_at SET (pg_attver=24909208);
-ALTER TABLE ONLY public.contact_messages ALTER COLUMN updated_at SET (pg_attver=24909208);
 
 
 --
@@ -823,14 +696,6 @@ CREATE TABLE public.days (
     calendar_id bigint,
     selection_hidden boolean DEFAULT false NOT NULL
 );
-ALTER TABLE ONLY public.days ALTER COLUMN id SET (pg_attver=24928400);
-ALTER TABLE ONLY public.days ALTER COLUMN name SET (pg_attver=24928400);
-ALTER TABLE ONLY public.days ALTER COLUMN period_start_date SET (pg_attver=24928400);
-ALTER TABLE ONLY public.days ALTER COLUMN period_end_date SET (pg_attver=24928400);
-ALTER TABLE ONLY public.days ALTER COLUMN created_at SET (pg_attver=24928400);
-ALTER TABLE ONLY public.days ALTER COLUMN updated_at SET (pg_attver=24928400);
-ALTER TABLE ONLY public.days ALTER COLUMN calendar_id SET (pg_attver=24928400);
-ALTER TABLE ONLY public.days ALTER COLUMN selection_hidden SET (pg_attver=24928400);
 
 
 --
@@ -863,11 +728,6 @@ CREATE TABLE public.document_folders (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.document_folders ALTER COLUMN id SET (pg_attver=24942440);
-ALTER TABLE ONLY public.document_folders ALTER COLUMN name SET (pg_attver=24942440);
-ALTER TABLE ONLY public.document_folders ALTER COLUMN private SET (pg_attver=24942440);
-ALTER TABLE ONLY public.document_folders ALTER COLUMN created_at SET (pg_attver=24942440);
-ALTER TABLE ONLY public.document_folders ALTER COLUMN updated_at SET (pg_attver=24942440);
 
 
 --
@@ -904,15 +764,6 @@ CREATE TABLE public.duty_tasks (
     key character varying,
     club_id bigint NOT NULL
 );
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN id SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN name SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN user_id SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN realised_at SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN created_at SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN updated_at SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN weight SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN key SET (pg_attver=24968032);
-ALTER TABLE ONLY public.duty_tasks ALTER COLUMN club_id SET (pg_attver=24968032);
 
 
 --
@@ -947,13 +798,6 @@ CREATE TABLE public.enrolled_team_championships (
     enrolled_name character varying,
     ffhb_team_id character varying
 );
-ALTER TABLE ONLY public.enrolled_team_championships ALTER COLUMN id SET (pg_attver=24987488);
-ALTER TABLE ONLY public.enrolled_team_championships ALTER COLUMN team_id SET (pg_attver=24987488);
-ALTER TABLE ONLY public.enrolled_team_championships ALTER COLUMN championship_id SET (pg_attver=24987488);
-ALTER TABLE ONLY public.enrolled_team_championships ALTER COLUMN created_at SET (pg_attver=24987488);
-ALTER TABLE ONLY public.enrolled_team_championships ALTER COLUMN updated_at SET (pg_attver=24987488);
-ALTER TABLE ONLY public.enrolled_team_championships ALTER COLUMN enrolled_name SET (pg_attver=24987488);
-ALTER TABLE ONLY public.enrolled_team_championships ALTER COLUMN ffhb_team_id SET (pg_attver=24987488);
 
 
 --
@@ -986,11 +830,6 @@ CREATE TABLE public.group_memberships (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.group_memberships ALTER COLUMN id SET (pg_attver=25004672);
-ALTER TABLE ONLY public.group_memberships ALTER COLUMN user_id SET (pg_attver=25004672);
-ALTER TABLE ONLY public.group_memberships ALTER COLUMN group_id SET (pg_attver=25004672);
-ALTER TABLE ONLY public.group_memberships ALTER COLUMN created_at SET (pg_attver=25004672);
-ALTER TABLE ONLY public.group_memberships ALTER COLUMN updated_at SET (pg_attver=25004672);
 
 
 --
@@ -1023,11 +862,6 @@ CREATE TABLE public.group_trainings (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.group_trainings ALTER COLUMN id SET (pg_attver=25014800);
-ALTER TABLE ONLY public.group_trainings ALTER COLUMN group_id SET (pg_attver=25014800);
-ALTER TABLE ONLY public.group_trainings ALTER COLUMN training_id SET (pg_attver=25014800);
-ALTER TABLE ONLY public.group_trainings ALTER COLUMN created_at SET (pg_attver=25014800);
-ALTER TABLE ONLY public.group_trainings ALTER COLUMN updated_at SET (pg_attver=25014800);
 
 
 --
@@ -1065,16 +899,6 @@ CREATE TABLE public.groups (
     role character varying(255),
     season_id integer
 );
-ALTER TABLE ONLY public.groups ALTER COLUMN id SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN name SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN section_id SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN description SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN color SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN created_at SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN updated_at SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN system SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN role SET (pg_attver=25024856);
-ALTER TABLE ONLY public.groups ALTER COLUMN season_id SET (pg_attver=25024856);
 
 
 --
@@ -1104,8 +928,6 @@ CREATE TABLE public.groups_trainings (
     training_id integer NOT NULL,
     group_id integer NOT NULL
 );
-ALTER TABLE ONLY public.groups_trainings ALTER COLUMN training_id SET (pg_attver=25044240);
-ALTER TABLE ONLY public.groups_trainings ALTER COLUMN group_id SET (pg_attver=25044240);
 
 
 --
@@ -1116,8 +938,6 @@ CREATE TABLE public.groups_users (
     user_id integer NOT NULL,
     group_id integer NOT NULL
 );
-ALTER TABLE ONLY public.groups_users ALTER COLUMN user_id SET (pg_attver=25048936);
-ALTER TABLE ONLY public.groups_users ALTER COLUMN group_id SET (pg_attver=25048936);
 
 
 --
@@ -1132,12 +952,6 @@ CREATE TABLE public.locations (
     updated_at timestamp without time zone,
     ffhb_id character varying
 );
-ALTER TABLE ONLY public.locations ALTER COLUMN id SET (pg_attver=25053632);
-ALTER TABLE ONLY public.locations ALTER COLUMN name SET (pg_attver=25053632);
-ALTER TABLE ONLY public.locations ALTER COLUMN address SET (pg_attver=25053632);
-ALTER TABLE ONLY public.locations ALTER COLUMN created_at SET (pg_attver=25053632);
-ALTER TABLE ONLY public.locations ALTER COLUMN updated_at SET (pg_attver=25053632);
-ALTER TABLE ONLY public.locations ALTER COLUMN ffhb_id SET (pg_attver=25053632);
 
 
 --
@@ -1171,12 +985,6 @@ CREATE TABLE public.match_availabilities (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.match_availabilities ALTER COLUMN id SET (pg_attver=25071400);
-ALTER TABLE ONLY public.match_availabilities ALTER COLUMN match_id SET (pg_attver=25071400);
-ALTER TABLE ONLY public.match_availabilities ALTER COLUMN user_id SET (pg_attver=25071400);
-ALTER TABLE ONLY public.match_availabilities ALTER COLUMN available SET (pg_attver=25071400);
-ALTER TABLE ONLY public.match_availabilities ALTER COLUMN created_at SET (pg_attver=25071400);
-ALTER TABLE ONLY public.match_availabilities ALTER COLUMN updated_at SET (pg_attver=25071400);
 
 
 --
@@ -1209,11 +1017,6 @@ CREATE TABLE public.match_invitations (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.match_invitations ALTER COLUMN id SET (pg_attver=25082552);
-ALTER TABLE ONLY public.match_invitations ALTER COLUMN match_id SET (pg_attver=25082552);
-ALTER TABLE ONLY public.match_invitations ALTER COLUMN user_id SET (pg_attver=25082552);
-ALTER TABLE ONLY public.match_invitations ALTER COLUMN created_at SET (pg_attver=25082552);
-ALTER TABLE ONLY public.match_invitations ALTER COLUMN updated_at SET (pg_attver=25082552);
 
 
 --
@@ -1247,12 +1050,6 @@ CREATE TABLE public.match_selections (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.match_selections ALTER COLUMN id SET (pg_attver=25092768);
-ALTER TABLE ONLY public.match_selections ALTER COLUMN match_id SET (pg_attver=25092768);
-ALTER TABLE ONLY public.match_selections ALTER COLUMN team_id SET (pg_attver=25092768);
-ALTER TABLE ONLY public.match_selections ALTER COLUMN user_id SET (pg_attver=25092768);
-ALTER TABLE ONLY public.match_selections ALTER COLUMN created_at SET (pg_attver=25092768);
-ALTER TABLE ONLY public.match_selections ALTER COLUMN updated_at SET (pg_attver=25092768);
 
 
 --
@@ -1300,26 +1097,6 @@ CREATE TABLE public.matches (
     ffhb_key character varying,
     fdm_code character varying
 );
-ALTER TABLE ONLY public.matches ALTER COLUMN id SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN championship_id SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN local_team_id SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN visitor_team_id SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN start_datetime SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN end_datetime SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN prevision_period_start SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN prevision_period_end SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN local_score SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN visitor_score SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN location_id SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN meeting_datetime SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN meeting_location SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN created_at SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN updated_at SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN day_id SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN shared_calendar_id SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN shared_calendar_url SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN ffhb_key SET (pg_attver=25103232);
-ALTER TABLE ONLY public.matches ALTER COLUMN fdm_code SET (pg_attver=25103232);
 
 
 --
@@ -1348,15 +1125,10 @@ ALTER SEQUENCE public.matches_id_seq OWNED BY public.matches.id;
 CREATE TABLE public.math_trainer_answer_fights (
     id bigint NOT NULL,
     answer_id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
     fight_id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_answer_fights ALTER COLUMN id SET (pg_attver=25138984);
-ALTER TABLE ONLY public.math_trainer_answer_fights ALTER COLUMN answer_id SET (pg_attver=25138984);
-ALTER TABLE ONLY public.math_trainer_answer_fights ALTER COLUMN created_at SET (pg_attver=25138984);
-ALTER TABLE ONLY public.math_trainer_answer_fights ALTER COLUMN fight_id SET (pg_attver=25138984);
-ALTER TABLE ONLY public.math_trainer_answer_fights ALTER COLUMN updated_at SET (pg_attver=25138984);
 
 
 --
@@ -1384,22 +1156,14 @@ ALTER SEQUENCE public.math_trainer_answer_fights_id_seq OWNED BY public.math_tra
 
 CREATE TABLE public.math_trainer_answers (
     id bigint NOT NULL,
-    card_session_id bigint,
-    correct boolean,
-    created_at timestamp(6) without time zone NOT NULL,
+    user_id bigint NOT NULL,
     problem_id bigint NOT NULL,
     text character varying,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
-    user_id bigint NOT NULL
+    correct boolean,
+    card_session_id bigint
 );
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN id SET (pg_attver=25149152);
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN card_session_id SET (pg_attver=25149152);
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN correct SET (pg_attver=25149152);
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN created_at SET (pg_attver=25149152);
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN problem_id SET (pg_attver=25149152);
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN text SET (pg_attver=25149152);
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN updated_at SET (pg_attver=25149152);
-ALTER TABLE ONLY public.math_trainer_answers ALTER COLUMN user_id SET (pg_attver=25149152);
 
 
 --
@@ -1428,15 +1192,10 @@ ALTER SEQUENCE public.math_trainer_answers_id_seq OWNED BY public.math_trainer_a
 CREATE TABLE public.math_trainer_answers_sessions (
     id bigint NOT NULL,
     answer_id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
     time_session_id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_answers_sessions ALTER COLUMN id SET (pg_attver=25170520);
-ALTER TABLE ONLY public.math_trainer_answers_sessions ALTER COLUMN answer_id SET (pg_attver=25170520);
-ALTER TABLE ONLY public.math_trainer_answers_sessions ALTER COLUMN created_at SET (pg_attver=25170520);
-ALTER TABLE ONLY public.math_trainer_answers_sessions ALTER COLUMN time_session_id SET (pg_attver=25170520);
-ALTER TABLE ONLY public.math_trainer_answers_sessions ALTER COLUMN updated_at SET (pg_attver=25170520);
 
 
 --
@@ -1468,10 +1227,6 @@ CREATE TABLE public.math_trainer_ar_internal_metadata (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_ar_internal_metadata ALTER COLUMN key SET (pg_attver=25180664);
-ALTER TABLE ONLY public.math_trainer_ar_internal_metadata ALTER COLUMN value SET (pg_attver=25180664);
-ALTER TABLE ONLY public.math_trainer_ar_internal_metadata ALTER COLUMN created_at SET (pg_attver=25180664);
-ALTER TABLE ONLY public.math_trainer_ar_internal_metadata ALTER COLUMN updated_at SET (pg_attver=25180664);
 
 
 --
@@ -1480,16 +1235,11 @@ ALTER TABLE ONLY public.math_trainer_ar_internal_metadata ALTER COLUMN updated_a
 
 CREATE TABLE public.math_trainer_card_session_problems (
     id bigint NOT NULL,
+    problem_id bigint NOT NULL,
     card_session_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    problem_id bigint NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_card_session_problems ALTER COLUMN id SET (pg_attver=25209440);
-ALTER TABLE ONLY public.math_trainer_card_session_problems ALTER COLUMN card_session_id SET (pg_attver=25209440);
-ALTER TABLE ONLY public.math_trainer_card_session_problems ALTER COLUMN created_at SET (pg_attver=25209440);
-ALTER TABLE ONLY public.math_trainer_card_session_problems ALTER COLUMN problem_id SET (pg_attver=25209440);
-ALTER TABLE ONLY public.math_trainer_card_session_problems ALTER COLUMN updated_at SET (pg_attver=25209440);
 
 
 --
@@ -1517,16 +1267,11 @@ ALTER SEQUENCE public.math_trainer_card_session_problems_id_seq OWNED BY public.
 
 CREATE TABLE public.math_trainer_card_sessions (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
     title character varying,
-    updated_at timestamp(6) without time zone NOT NULL,
-    user_id bigint
+    user_id bigint,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_card_sessions ALTER COLUMN id SET (pg_attver=25241664);
-ALTER TABLE ONLY public.math_trainer_card_sessions ALTER COLUMN created_at SET (pg_attver=25241664);
-ALTER TABLE ONLY public.math_trainer_card_sessions ALTER COLUMN title SET (pg_attver=25241664);
-ALTER TABLE ONLY public.math_trainer_card_sessions ALTER COLUMN updated_at SET (pg_attver=25241664);
-ALTER TABLE ONLY public.math_trainer_card_sessions ALTER COLUMN user_id SET (pg_attver=25241664);
 
 
 --
@@ -1554,22 +1299,14 @@ ALTER SEQUENCE public.math_trainer_card_sessions_id_seq OWNED BY public.math_tra
 
 CREATE TABLE public.math_trainer_fight_opponents (
     id bigint NOT NULL,
-    color_rot integer,
-    created_at timestamp(6) without time zone NOT NULL,
-    health integer,
     name character varying,
-    operation_types jsonb DEFAULT '{}'::jsonb,
+    health integer,
     speed integer,
+    color_rot integer,
+    operation_types jsonb DEFAULT '{}'::jsonb,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN id SET (pg_attver=25259016);
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN color_rot SET (pg_attver=25259016);
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN created_at SET (pg_attver=25259016);
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN health SET (pg_attver=25259016);
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN name SET (pg_attver=25259016);
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN operation_types SET (pg_attver=25259016);
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN speed SET (pg_attver=25259016);
-ALTER TABLE ONLY public.math_trainer_fight_opponents ALTER COLUMN updated_at SET (pg_attver=25259016);
 
 
 --
@@ -1597,24 +1334,15 @@ ALTER SEQUENCE public.math_trainer_fight_opponents_id_seq OWNED BY public.math_t
 
 CREATE TABLE public.math_trainer_fights (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
     fight_opponent_id bigint NOT NULL,
-    name character varying,
-    remaining_opponent_health integer,
+    user_id bigint NOT NULL,
     remaining_player_health integer,
+    remaining_opponent_health integer,
     round_duration integer,
-    updated_at timestamp(6) without time zone NOT NULL,
-    user_id bigint NOT NULL
+    name character varying,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN id SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN created_at SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN fight_opponent_id SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN name SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN remaining_opponent_health SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN remaining_player_health SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN round_duration SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN updated_at SET (pg_attver=25277872);
-ALTER TABLE ONLY public.math_trainer_fights ALTER COLUMN user_id SET (pg_attver=25277872);
 
 
 --
@@ -1642,22 +1370,14 @@ ALTER SEQUENCE public.math_trainer_fights_id_seq OWNED BY public.math_trainer_fi
 
 CREATE TABLE public.math_trainer_problems (
     id bigint NOT NULL,
-    config jsonb,
-    created_at timestamp(6) without time zone NOT NULL,
-    hole_position integer,
+    type character varying,
     number_1 integer,
     number_2 integer,
-    type character varying,
-    updated_at timestamp(6) without time zone NOT NULL
+    hole_position integer,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    config jsonb
 );
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN id SET (pg_attver=25295784);
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN config SET (pg_attver=25295784);
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN created_at SET (pg_attver=25295784);
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN hole_position SET (pg_attver=25295784);
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN number_1 SET (pg_attver=25295784);
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN number_2 SET (pg_attver=25295784);
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN type SET (pg_attver=25295784);
-ALTER TABLE ONLY public.math_trainer_problems ALTER COLUMN updated_at SET (pg_attver=25295784);
 
 
 --
@@ -1686,7 +1406,6 @@ ALTER SEQUENCE public.math_trainer_problems_id_seq OWNED BY public.math_trainer_
 CREATE TABLE public.math_trainer_schema_migrations (
     version character varying NOT NULL
 );
-ALTER TABLE ONLY public.math_trainer_schema_migrations ALTER COLUMN version SET (pg_attver=25313416);
 
 
 --
@@ -1695,20 +1414,13 @@ ALTER TABLE ONLY public.math_trainer_schema_migrations ALTER COLUMN version SET 
 
 CREATE TABLE public.math_trainer_time_sessions (
     id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
+    user_id bigint NOT NULL,
     minutes integer,
-    operation_types jsonb DEFAULT '{}'::jsonb,
-    shuffle_hole_position boolean DEFAULT false,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
-    user_id bigint NOT NULL
+    operation_types jsonb DEFAULT '{}'::jsonb,
+    shuffle_hole_position boolean DEFAULT false
 );
-ALTER TABLE ONLY public.math_trainer_time_sessions ALTER COLUMN id SET (pg_attver=25324176);
-ALTER TABLE ONLY public.math_trainer_time_sessions ALTER COLUMN created_at SET (pg_attver=25324176);
-ALTER TABLE ONLY public.math_trainer_time_sessions ALTER COLUMN minutes SET (pg_attver=25324176);
-ALTER TABLE ONLY public.math_trainer_time_sessions ALTER COLUMN operation_types SET (pg_attver=25324176);
-ALTER TABLE ONLY public.math_trainer_time_sessions ALTER COLUMN shuffle_hole_position SET (pg_attver=25324176);
-ALTER TABLE ONLY public.math_trainer_time_sessions ALTER COLUMN updated_at SET (pg_attver=25324176);
-ALTER TABLE ONLY public.math_trainer_time_sessions ALTER COLUMN user_id SET (pg_attver=25324176);
 
 
 --
@@ -1737,41 +1449,23 @@ ALTER SEQUENCE public.math_trainer_time_sessions_id_seq OWNED BY public.math_tra
 CREATE TABLE public.math_trainer_users (
     id bigint NOT NULL,
     "DeviseCreateUsers" character varying,
-    confirmation_sent_at timestamp without time zone,
-    confirmation_token character varying,
-    confirmed_at timestamp without time zone,
-    created_at timestamp(6) without time zone NOT NULL,
-    current_sign_in_at timestamp without time zone,
-    current_sign_in_ip inet,
     email character varying DEFAULT ''::character varying,
     encrypted_password character varying DEFAULT ''::character varying NOT NULL,
-    last_sign_in_at timestamp without time zone,
-    last_sign_in_ip inet,
-    remember_created_at timestamp without time zone,
-    reset_password_sent_at timestamp without time zone,
     reset_password_token character varying,
+    reset_password_sent_at timestamp without time zone,
+    remember_created_at timestamp without time zone,
     sign_in_count integer DEFAULT 0 NOT NULL,
+    current_sign_in_at timestamp without time zone,
+    last_sign_in_at timestamp without time zone,
+    current_sign_in_ip inet,
+    last_sign_in_ip inet,
+    confirmation_token character varying,
+    confirmed_at timestamp without time zone,
+    confirmation_sent_at timestamp without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     uuid character varying
 );
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN id SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN "DeviseCreateUsers" SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN confirmation_sent_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN confirmation_token SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN confirmed_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN created_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN current_sign_in_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN current_sign_in_ip SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN email SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN encrypted_password SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN last_sign_in_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN last_sign_in_ip SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN remember_created_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN reset_password_sent_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN reset_password_token SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN sign_in_count SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN updated_at SET (pg_attver=25343256);
-ALTER TABLE ONLY public.math_trainer_users ALTER COLUMN uuid SET (pg_attver=25343256);
 
 
 --
@@ -1805,12 +1499,6 @@ CREATE TABLE public.messages (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.messages ALTER COLUMN id SET (pg_attver=25367336);
-ALTER TABLE ONLY public.messages ALTER COLUMN user_id SET (pg_attver=25367336);
-ALTER TABLE ONLY public.messages ALTER COLUMN channel_id SET (pg_attver=25367336);
-ALTER TABLE ONLY public.messages ALTER COLUMN parent_message_id SET (pg_attver=25367336);
-ALTER TABLE ONLY public.messages ALTER COLUMN created_at SET (pg_attver=25367336);
-ALTER TABLE ONLY public.messages ALTER COLUMN updated_at SET (pg_attver=25367336);
 
 
 --
@@ -1847,15 +1535,6 @@ CREATE TABLE public.news_articles (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.news_articles ALTER COLUMN id SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN author_id SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN title SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN body SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN category SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN emoji SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN published_at SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN created_at SET (pg_attver=25377760);
-ALTER TABLE ONLY public.news_articles ALTER COLUMN updated_at SET (pg_attver=25377760);
 
 
 --
@@ -1891,14 +1570,6 @@ CREATE TABLE public.participations (
     updated_at timestamp without time zone,
     main_position character varying
 );
-ALTER TABLE ONLY public.participations ALTER COLUMN id SET (pg_attver=25396520);
-ALTER TABLE ONLY public.participations ALTER COLUMN user_id SET (pg_attver=25396520);
-ALTER TABLE ONLY public.participations ALTER COLUMN section_id SET (pg_attver=25396520);
-ALTER TABLE ONLY public.participations ALTER COLUMN season_id SET (pg_attver=25396520);
-ALTER TABLE ONLY public.participations ALTER COLUMN role SET (pg_attver=25396520);
-ALTER TABLE ONLY public.participations ALTER COLUMN created_at SET (pg_attver=25396520);
-ALTER TABLE ONLY public.participations ALTER COLUMN updated_at SET (pg_attver=25396520);
-ALTER TABLE ONLY public.participations ALTER COLUMN main_position SET (pg_attver=25396520);
 
 
 --
@@ -1938,18 +1609,6 @@ CREATE TABLE public.passeport_availability_checks (
     response_code character varying,
     response_body character varying
 );
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN id SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN ended_at SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN created_at SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN updated_at SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN key SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN "idQdt" SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN "idSit" SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN "dateDeb" SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN "dateFin" SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN params SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN response_code SET (pg_attver=25414128);
-ALTER TABLE ONLY public.passeport_availability_checks ALTER COLUMN response_body SET (pg_attver=25414128);
 
 
 --
@@ -1995,24 +1654,6 @@ CREATE TABLE public.player_match_stats (
     updated_at timestamp(6) without time zone NOT NULL,
     team_id bigint
 );
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN id SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN match_id SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN user_id SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN player_id SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN first_name SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN last_name SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN jersey_number SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN captain SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN goals SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN seven_meters SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN shots SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN saves SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN warnings SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN two_minutes SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN disqualifications SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN created_at SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN updated_at SET (pg_attver=25438184);
-ALTER TABLE ONLY public.player_match_stats ALTER COLUMN team_id SET (pg_attver=25438184);
 
 
 --
@@ -2047,13 +1688,6 @@ CREATE TABLE public.resajaaf_action_text_rich_texts (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_action_text_rich_texts ALTER COLUMN id SET (pg_attver=25465024);
-ALTER TABLE ONLY public.resajaaf_action_text_rich_texts ALTER COLUMN name SET (pg_attver=25465024);
-ALTER TABLE ONLY public.resajaaf_action_text_rich_texts ALTER COLUMN body SET (pg_attver=25465024);
-ALTER TABLE ONLY public.resajaaf_action_text_rich_texts ALTER COLUMN record_type SET (pg_attver=25465024);
-ALTER TABLE ONLY public.resajaaf_action_text_rich_texts ALTER COLUMN record_id SET (pg_attver=25465024);
-ALTER TABLE ONLY public.resajaaf_action_text_rich_texts ALTER COLUMN created_at SET (pg_attver=25465024);
-ALTER TABLE ONLY public.resajaaf_action_text_rich_texts ALTER COLUMN updated_at SET (pg_attver=25465024);
 
 
 --
@@ -2087,12 +1721,6 @@ CREATE TABLE public.resajaaf_active_storage_attachments (
     blob_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_active_storage_attachments ALTER COLUMN id SET (pg_attver=25482312);
-ALTER TABLE ONLY public.resajaaf_active_storage_attachments ALTER COLUMN name SET (pg_attver=25482312);
-ALTER TABLE ONLY public.resajaaf_active_storage_attachments ALTER COLUMN record_type SET (pg_attver=25482312);
-ALTER TABLE ONLY public.resajaaf_active_storage_attachments ALTER COLUMN record_id SET (pg_attver=25482312);
-ALTER TABLE ONLY public.resajaaf_active_storage_attachments ALTER COLUMN blob_id SET (pg_attver=25482312);
-ALTER TABLE ONLY public.resajaaf_active_storage_attachments ALTER COLUMN created_at SET (pg_attver=25482312);
 
 
 --
@@ -2129,15 +1757,6 @@ CREATE TABLE public.resajaaf_active_storage_blobs (
     checksum character varying,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN id SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN key SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN filename SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN content_type SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN metadata SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN service_name SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN byte_size SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN checksum SET (pg_attver=25499656);
-ALTER TABLE ONLY public.resajaaf_active_storage_blobs ALTER COLUMN created_at SET (pg_attver=25499656);
 
 
 --
@@ -2168,9 +1787,6 @@ CREATE TABLE public.resajaaf_active_storage_variant_records (
     blob_id bigint NOT NULL,
     variation_digest character varying NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_active_storage_variant_records ALTER COLUMN id SET (pg_attver=25528792);
-ALTER TABLE ONLY public.resajaaf_active_storage_variant_records ALTER COLUMN blob_id SET (pg_attver=25528792);
-ALTER TABLE ONLY public.resajaaf_active_storage_variant_records ALTER COLUMN variation_digest SET (pg_attver=25528792);
 
 
 --
@@ -2202,10 +1818,6 @@ CREATE TABLE public.resajaaf_ar_internal_metadata (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_ar_internal_metadata ALTER COLUMN key SET (pg_attver=25544648);
-ALTER TABLE ONLY public.resajaaf_ar_internal_metadata ALTER COLUMN value SET (pg_attver=25544648);
-ALTER TABLE ONLY public.resajaaf_ar_internal_metadata ALTER COLUMN created_at SET (pg_attver=25544648);
-ALTER TABLE ONLY public.resajaaf_ar_internal_metadata ALTER COLUMN updated_at SET (pg_attver=25544648);
 
 
 --
@@ -2227,19 +1839,6 @@ CREATE TABLE public.resajaaf_events (
     repeat boolean DEFAULT false NOT NULL,
     main_event_id bigint
 );
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN id SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN name SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN start_at SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN end_at SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN address SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN location_details SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN max_participants SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN user_id SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN created_at SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN updated_at SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN repeat_until SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN repeat SET (pg_attver=25557296);
-ALTER TABLE ONLY public.resajaaf_events ALTER COLUMN main_event_id SET (pg_attver=25557296);
 
 
 --
@@ -2273,12 +1872,6 @@ CREATE TABLE public.resajaaf_identities (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_identities ALTER COLUMN id SET (pg_attver=25577368);
-ALTER TABLE ONLY public.resajaaf_identities ALTER COLUMN user_id SET (pg_attver=25577368);
-ALTER TABLE ONLY public.resajaaf_identities ALTER COLUMN provider SET (pg_attver=25577368);
-ALTER TABLE ONLY public.resajaaf_identities ALTER COLUMN uid SET (pg_attver=25577368);
-ALTER TABLE ONLY public.resajaaf_identities ALTER COLUMN created_at SET (pg_attver=25577368);
-ALTER TABLE ONLY public.resajaaf_identities ALTER COLUMN updated_at SET (pg_attver=25577368);
 
 
 --
@@ -2311,11 +1904,6 @@ CREATE TABLE public.resajaaf_pack_participations (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_pack_participations ALTER COLUMN id SET (pg_attver=25594264);
-ALTER TABLE ONLY public.resajaaf_pack_participations ALTER COLUMN pack_id SET (pg_attver=25594264);
-ALTER TABLE ONLY public.resajaaf_pack_participations ALTER COLUMN participation_id SET (pg_attver=25594264);
-ALTER TABLE ONLY public.resajaaf_pack_participations ALTER COLUMN created_at SET (pg_attver=25594264);
-ALTER TABLE ONLY public.resajaaf_pack_participations ALTER COLUMN updated_at SET (pg_attver=25594264);
 
 
 --
@@ -2350,13 +1938,6 @@ CREATE TABLE public.resajaaf_packs (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_packs ALTER COLUMN id SET (pg_attver=25604360);
-ALTER TABLE ONLY public.resajaaf_packs ALTER COLUMN user_id SET (pg_attver=25604360);
-ALTER TABLE ONLY public.resajaaf_packs ALTER COLUMN value SET (pg_attver=25604360);
-ALTER TABLE ONLY public.resajaaf_packs ALTER COLUMN price SET (pg_attver=25604360);
-ALTER TABLE ONLY public.resajaaf_packs ALTER COLUMN start_at SET (pg_attver=25604360);
-ALTER TABLE ONLY public.resajaaf_packs ALTER COLUMN created_at SET (pg_attver=25604360);
-ALTER TABLE ONLY public.resajaaf_packs ALTER COLUMN updated_at SET (pg_attver=25604360);
 
 
 --
@@ -2392,14 +1973,6 @@ CREATE TABLE public.resajaaf_participations (
     additionnal_participant_paid_with_cash integer DEFAULT 0,
     additionnal_participant_paid_with_pack integer DEFAULT 0
 );
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN id SET (pg_attver=25615192);
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN user_id SET (pg_attver=25615192);
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN event_id SET (pg_attver=25615192);
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN created_at SET (pg_attver=25615192);
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN updated_at SET (pg_attver=25615192);
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN num SET (pg_attver=25615192);
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN additionnal_participant_paid_with_cash SET (pg_attver=25615192);
-ALTER TABLE ONLY public.resajaaf_participations ALTER COLUMN additionnal_participant_paid_with_pack SET (pg_attver=25615192);
 
 
 --
@@ -2428,7 +2001,6 @@ ALTER SEQUENCE public.resajaaf_participations_id_seq OWNED BY public.resajaaf_pa
 CREATE TABLE public.resajaaf_schema_migrations (
     version character varying NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_schema_migrations ALTER COLUMN version SET (pg_attver=25628608);
 
 
 --
@@ -2447,16 +2019,6 @@ CREATE TABLE public.resajaaf_users (
     name character varying,
     phone character varying
 );
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN id SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN email SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN encrypted_password SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN reset_password_token SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN reset_password_sent_at SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN remember_created_at SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN created_at SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN updated_at SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN name SET (pg_attver=25639344);
-ALTER TABLE ONLY public.resajaaf_users ALTER COLUMN phone SET (pg_attver=25639344);
 
 
 --
@@ -2491,13 +2053,6 @@ CREATE TABLE public.resajaaf_webpush_subscriptions (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.resajaaf_webpush_subscriptions ALTER COLUMN id SET (pg_attver=25659992);
-ALTER TABLE ONLY public.resajaaf_webpush_subscriptions ALTER COLUMN endpoint SET (pg_attver=25659992);
-ALTER TABLE ONLY public.resajaaf_webpush_subscriptions ALTER COLUMN p256dh_key SET (pg_attver=25659992);
-ALTER TABLE ONLY public.resajaaf_webpush_subscriptions ALTER COLUMN auth_key SET (pg_attver=25659992);
-ALTER TABLE ONLY public.resajaaf_webpush_subscriptions ALTER COLUMN user_id SET (pg_attver=25659992);
-ALTER TABLE ONLY public.resajaaf_webpush_subscriptions ALTER COLUMN created_at SET (pg_attver=25659992);
-ALTER TABLE ONLY public.resajaaf_webpush_subscriptions ALTER COLUMN updated_at SET (pg_attver=25659992);
 
 
 --
@@ -2526,7 +2081,6 @@ ALTER SEQUENCE public.resajaaf_webpush_subscriptions_id_seq OWNED BY public.resa
 CREATE TABLE public.schema_migrations (
     version character varying(255) NOT NULL
 );
-ALTER TABLE ONLY public.schema_migrations ALTER COLUMN version SET (pg_attver=25677272);
 
 
 --
@@ -2541,12 +2095,6 @@ CREATE TABLE public.scrapped_rankings (
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
-ALTER TABLE ONLY public.scrapped_rankings ALTER COLUMN id SET (pg_attver=25681624);
-ALTER TABLE ONLY public.scrapped_rankings ALTER COLUMN scrapped_content SET (pg_attver=25681624);
-ALTER TABLE ONLY public.scrapped_rankings ALTER COLUMN championship_number SET (pg_attver=25681624);
-ALTER TABLE ONLY public.scrapped_rankings ALTER COLUMN deleted_at SET (pg_attver=25681624);
-ALTER TABLE ONLY public.scrapped_rankings ALTER COLUMN created_at SET (pg_attver=25681624);
-ALTER TABLE ONLY public.scrapped_rankings ALTER COLUMN updated_at SET (pg_attver=25681624);
 
 
 --
@@ -2580,12 +2128,6 @@ CREATE TABLE public.seasons (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.seasons ALTER COLUMN id SET (pg_attver=25700400);
-ALTER TABLE ONLY public.seasons ALTER COLUMN name SET (pg_attver=25700400);
-ALTER TABLE ONLY public.seasons ALTER COLUMN start_date SET (pg_attver=25700400);
-ALTER TABLE ONLY public.seasons ALTER COLUMN end_date SET (pg_attver=25700400);
-ALTER TABLE ONLY public.seasons ALTER COLUMN created_at SET (pg_attver=25700400);
-ALTER TABLE ONLY public.seasons ALTER COLUMN updated_at SET (pg_attver=25700400);
 
 
 --
@@ -2618,11 +2160,6 @@ CREATE TABLE public.section_trainings (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.section_trainings ALTER COLUMN id SET (pg_attver=25710816);
-ALTER TABLE ONLY public.section_trainings ALTER COLUMN section_id SET (pg_attver=25710816);
-ALTER TABLE ONLY public.section_trainings ALTER COLUMN training_id SET (pg_attver=25710816);
-ALTER TABLE ONLY public.section_trainings ALTER COLUMN created_at SET (pg_attver=25710816);
-ALTER TABLE ONLY public.section_trainings ALTER COLUMN updated_at SET (pg_attver=25710816);
 
 
 --
@@ -2660,16 +2197,6 @@ CREATE TABLE public.section_user_invitations (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN id SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN section_id SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN email SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN first_name SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN last_name SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN nickname SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN phone_number SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN roles SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN created_at SET (pg_attver=25720976);
-ALTER TABLE ONLY public.section_user_invitations ALTER COLUMN updated_at SET (pg_attver=25720976);
 
 
 --
@@ -2702,11 +2229,6 @@ CREATE TABLE public.sections (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.sections ALTER COLUMN id SET (pg_attver=25740960);
-ALTER TABLE ONLY public.sections ALTER COLUMN club_id SET (pg_attver=25740960);
-ALTER TABLE ONLY public.sections ALTER COLUMN name SET (pg_attver=25740960);
-ALTER TABLE ONLY public.sections ALTER COLUMN created_at SET (pg_attver=25740960);
-ALTER TABLE ONLY public.sections ALTER COLUMN updated_at SET (pg_attver=25740960);
 
 
 --
@@ -2736,8 +2258,6 @@ CREATE TABLE public.sections_trainings (
     training_id integer NOT NULL,
     section_id integer NOT NULL
 );
-ALTER TABLE ONLY public.sections_trainings ALTER COLUMN training_id SET (pg_attver=25751080);
-ALTER TABLE ONLY public.sections_trainings ALTER COLUMN section_id SET (pg_attver=25751080);
 
 
 --
@@ -2752,12 +2272,6 @@ CREATE TABLE public.selections (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.selections ALTER COLUMN id SET (pg_attver=25755776);
-ALTER TABLE ONLY public.selections ALTER COLUMN user_id SET (pg_attver=25755776);
-ALTER TABLE ONLY public.selections ALTER COLUMN match_id SET (pg_attver=25755776);
-ALTER TABLE ONLY public.selections ALTER COLUMN team_id SET (pg_attver=25755776);
-ALTER TABLE ONLY public.selections ALTER COLUMN created_at SET (pg_attver=25755776);
-ALTER TABLE ONLY public.selections ALTER COLUMN updated_at SET (pg_attver=25755776);
 
 
 --
@@ -2795,16 +2309,6 @@ CREATE TABLE public.shop_order_items (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN id SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN shop_order_id SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN shop_product_id SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN product_name SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN color SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN size SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN quantity SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN unit_price_cents SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN created_at SET (pg_attver=75858144);
-ALTER TABLE ONLY public.shop_order_items ALTER COLUMN updated_at SET (pg_attver=75858144);
 
 
 --
@@ -2849,23 +2353,6 @@ CREATE TABLE public.shop_orders (
     player_name character varying,
     player_category character varying
 );
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN id SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN user_id SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN reference SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN public_token SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN buyer_first_name SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN buyer_last_name SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN buyer_email SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN total_cents SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN status SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN helloasso_checkout_intent_id SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN helloasso_order_id SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN paid_at SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN delivered_at SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN created_at SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN updated_at SET (pg_attver=75452192);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN player_name SET (pg_attver=353849848);
-ALTER TABLE ONLY public.shop_orders ALTER COLUMN player_category SET (pg_attver=353870080);
 
 
 --
@@ -2905,18 +2392,6 @@ CREATE TABLE public.shop_products (
     updated_at timestamp(6) without time zone NOT NULL,
     price_cents integer
 );
-ALTER TABLE ONLY public.shop_products ALTER COLUMN id SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN name SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN slug SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN description SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN colors SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN sizes SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN buy_url SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN "position" SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN available SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN created_at SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN updated_at SET (pg_attver=70565160);
-ALTER TABLE ONLY public.shop_products ALTER COLUMN price_cents SET (pg_attver=75298624);
 
 
 --
@@ -2950,12 +2425,6 @@ CREATE TABLE public.sms_notifications (
     updated_at timestamp without time zone NOT NULL,
     section_id integer
 );
-ALTER TABLE ONLY public.sms_notifications ALTER COLUMN id SET (pg_attver=25766192);
-ALTER TABLE ONLY public.sms_notifications ALTER COLUMN title SET (pg_attver=25766192);
-ALTER TABLE ONLY public.sms_notifications ALTER COLUMN description SET (pg_attver=25766192);
-ALTER TABLE ONLY public.sms_notifications ALTER COLUMN created_at SET (pg_attver=25766192);
-ALTER TABLE ONLY public.sms_notifications ALTER COLUMN updated_at SET (pg_attver=25766192);
-ALTER TABLE ONLY public.sms_notifications ALTER COLUMN section_id SET (pg_attver=25766192);
 
 
 --
@@ -2988,11 +2457,6 @@ CREATE TABLE public.solid_cable_messages (
     created_at timestamp(6) without time zone NOT NULL,
     channel_hash bigint NOT NULL
 );
-ALTER TABLE ONLY public.solid_cable_messages ALTER COLUMN id SET (pg_attver=25783072);
-ALTER TABLE ONLY public.solid_cable_messages ALTER COLUMN channel SET (pg_attver=25783072);
-ALTER TABLE ONLY public.solid_cable_messages ALTER COLUMN payload SET (pg_attver=25783072);
-ALTER TABLE ONLY public.solid_cable_messages ALTER COLUMN created_at SET (pg_attver=25783072);
-ALTER TABLE ONLY public.solid_cable_messages ALTER COLUMN channel_hash SET (pg_attver=25783072);
 
 
 --
@@ -3026,12 +2490,6 @@ CREATE TABLE public.solid_cache_entries (
     key_hash bigint NOT NULL,
     byte_size integer NOT NULL
 );
-ALTER TABLE ONLY public.solid_cache_entries ALTER COLUMN id SET (pg_attver=25800504);
-ALTER TABLE ONLY public.solid_cache_entries ALTER COLUMN key SET (pg_attver=25800504);
-ALTER TABLE ONLY public.solid_cache_entries ALTER COLUMN value SET (pg_attver=25800504);
-ALTER TABLE ONLY public.solid_cache_entries ALTER COLUMN created_at SET (pg_attver=25800504);
-ALTER TABLE ONLY public.solid_cache_entries ALTER COLUMN key_hash SET (pg_attver=25800504);
-ALTER TABLE ONLY public.solid_cache_entries ALTER COLUMN byte_size SET (pg_attver=25800504);
 
 
 --
@@ -3063,10 +2521,6 @@ CREATE TABLE public.solid_queue_batch_executions (
     batch_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_batch_executions ALTER COLUMN id SET (pg_attver=25817496);
-ALTER TABLE ONLY public.solid_queue_batch_executions ALTER COLUMN job_id SET (pg_attver=25817496);
-ALTER TABLE ONLY public.solid_queue_batch_executions ALTER COLUMN batch_id SET (pg_attver=25817496);
-ALTER TABLE ONLY public.solid_queue_batch_executions ALTER COLUMN created_at SET (pg_attver=25817496);
 
 
 --
@@ -3109,21 +2563,6 @@ CREATE TABLE public.solid_queue_batches (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN id SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN active_job_batch_id SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN description SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN on_finish SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN on_success SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN on_failure SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN metadata SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN total_jobs SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN completed_jobs SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN failed_jobs SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN enqueued_at SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN finished_at SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN failed_at SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN created_at SET (pg_attver=25827296);
-ALTER TABLE ONLY public.solid_queue_batches ALTER COLUMN updated_at SET (pg_attver=25827296);
 
 
 --
@@ -3158,13 +2597,6 @@ CREATE TABLE public.solid_queue_blocked_executions (
     expires_at timestamp(6) without time zone NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_blocked_executions ALTER COLUMN id SET (pg_attver=25851064);
-ALTER TABLE ONLY public.solid_queue_blocked_executions ALTER COLUMN job_id SET (pg_attver=25851064);
-ALTER TABLE ONLY public.solid_queue_blocked_executions ALTER COLUMN queue_name SET (pg_attver=25851064);
-ALTER TABLE ONLY public.solid_queue_blocked_executions ALTER COLUMN priority SET (pg_attver=25851064);
-ALTER TABLE ONLY public.solid_queue_blocked_executions ALTER COLUMN concurrency_key SET (pg_attver=25851064);
-ALTER TABLE ONLY public.solid_queue_blocked_executions ALTER COLUMN expires_at SET (pg_attver=25851064);
-ALTER TABLE ONLY public.solid_queue_blocked_executions ALTER COLUMN created_at SET (pg_attver=25851064);
 
 
 --
@@ -3196,10 +2628,6 @@ CREATE TABLE public.solid_queue_claimed_executions (
     process_id bigint,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_claimed_executions ALTER COLUMN id SET (pg_attver=25869472);
-ALTER TABLE ONLY public.solid_queue_claimed_executions ALTER COLUMN job_id SET (pg_attver=25869472);
-ALTER TABLE ONLY public.solid_queue_claimed_executions ALTER COLUMN process_id SET (pg_attver=25869472);
-ALTER TABLE ONLY public.solid_queue_claimed_executions ALTER COLUMN created_at SET (pg_attver=25869472);
 
 
 --
@@ -3231,10 +2659,6 @@ CREATE TABLE public.solid_queue_failed_executions (
     error text,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_failed_executions ALTER COLUMN id SET (pg_attver=25879376);
-ALTER TABLE ONLY public.solid_queue_failed_executions ALTER COLUMN job_id SET (pg_attver=25879376);
-ALTER TABLE ONLY public.solid_queue_failed_executions ALTER COLUMN error SET (pg_attver=25879376);
-ALTER TABLE ONLY public.solid_queue_failed_executions ALTER COLUMN created_at SET (pg_attver=25879376);
 
 
 --
@@ -3274,18 +2698,6 @@ CREATE TABLE public.solid_queue_jobs (
     updated_at timestamp(6) without time zone NOT NULL,
     batch_id bigint
 );
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN id SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN queue_name SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN class_name SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN arguments SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN priority SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN active_job_id SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN scheduled_at SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN finished_at SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN concurrency_key SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN created_at SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN updated_at SET (pg_attver=25895624);
-ALTER TABLE ONLY public.solid_queue_jobs ALTER COLUMN batch_id SET (pg_attver=25895624);
 
 
 --
@@ -3316,9 +2728,6 @@ CREATE TABLE public.solid_queue_pauses (
     queue_name character varying NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_pauses ALTER COLUMN id SET (pg_attver=25915368);
-ALTER TABLE ONLY public.solid_queue_pauses ALTER COLUMN queue_name SET (pg_attver=25915368);
-ALTER TABLE ONLY public.solid_queue_pauses ALTER COLUMN created_at SET (pg_attver=25915368);
 
 
 --
@@ -3355,15 +2764,6 @@ CREATE TABLE public.solid_queue_processes (
     created_at timestamp(6) without time zone NOT NULL,
     name character varying NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN id SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN kind SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN last_heartbeat_at SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN supervisor_id SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN pid SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN hostname SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN metadata SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN created_at SET (pg_attver=25932480);
-ALTER TABLE ONLY public.solid_queue_processes ALTER COLUMN name SET (pg_attver=25932480);
 
 
 --
@@ -3396,11 +2796,6 @@ CREATE TABLE public.solid_queue_ready_executions (
     priority integer DEFAULT 0 NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_ready_executions ALTER COLUMN id SET (pg_attver=25954120);
-ALTER TABLE ONLY public.solid_queue_ready_executions ALTER COLUMN job_id SET (pg_attver=25954120);
-ALTER TABLE ONLY public.solid_queue_ready_executions ALTER COLUMN queue_name SET (pg_attver=25954120);
-ALTER TABLE ONLY public.solid_queue_ready_executions ALTER COLUMN priority SET (pg_attver=25954120);
-ALTER TABLE ONLY public.solid_queue_ready_executions ALTER COLUMN created_at SET (pg_attver=25954120);
 
 
 --
@@ -3433,11 +2828,6 @@ CREATE TABLE public.solid_queue_recurring_executions (
     run_at timestamp(6) without time zone NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_recurring_executions ALTER COLUMN id SET (pg_attver=25971432);
-ALTER TABLE ONLY public.solid_queue_recurring_executions ALTER COLUMN job_id SET (pg_attver=25971432);
-ALTER TABLE ONLY public.solid_queue_recurring_executions ALTER COLUMN task_key SET (pg_attver=25971432);
-ALTER TABLE ONLY public.solid_queue_recurring_executions ALTER COLUMN run_at SET (pg_attver=25971432);
-ALTER TABLE ONLY public.solid_queue_recurring_executions ALTER COLUMN created_at SET (pg_attver=25971432);
 
 
 --
@@ -3477,18 +2867,6 @@ CREATE TABLE public.solid_queue_recurring_tasks (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN id SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN key SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN schedule SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN command SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN class_name SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN arguments SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN queue_name SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN priority SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN static SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN description SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN created_at SET (pg_attver=25988784);
-ALTER TABLE ONLY public.solid_queue_recurring_tasks ALTER COLUMN updated_at SET (pg_attver=25988784);
 
 
 --
@@ -3522,12 +2900,6 @@ CREATE TABLE public.solid_queue_scheduled_executions (
     scheduled_at timestamp(6) without time zone NOT NULL,
     created_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_scheduled_executions ALTER COLUMN id SET (pg_attver=26009968);
-ALTER TABLE ONLY public.solid_queue_scheduled_executions ALTER COLUMN job_id SET (pg_attver=26009968);
-ALTER TABLE ONLY public.solid_queue_scheduled_executions ALTER COLUMN queue_name SET (pg_attver=26009968);
-ALTER TABLE ONLY public.solid_queue_scheduled_executions ALTER COLUMN priority SET (pg_attver=26009968);
-ALTER TABLE ONLY public.solid_queue_scheduled_executions ALTER COLUMN scheduled_at SET (pg_attver=26009968);
-ALTER TABLE ONLY public.solid_queue_scheduled_executions ALTER COLUMN created_at SET (pg_attver=26009968);
 
 
 --
@@ -3561,12 +2933,6 @@ CREATE TABLE public.solid_queue_semaphores (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN id SET (pg_attver=26027744);
-ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN key SET (pg_attver=26027744);
-ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN value SET (pg_attver=26027744);
-ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN expires_at SET (pg_attver=26027744);
-ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN created_at SET (pg_attver=26027744);
-ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN updated_at SET (pg_attver=26027744);
 
 
 --
@@ -3599,11 +2965,6 @@ CREATE TABLE public.starburst_announcement_views (
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
-ALTER TABLE ONLY public.starburst_announcement_views ALTER COLUMN id SET (pg_attver=26049976);
-ALTER TABLE ONLY public.starburst_announcement_views ALTER COLUMN user_id SET (pg_attver=26049976);
-ALTER TABLE ONLY public.starburst_announcement_views ALTER COLUMN announcement_id SET (pg_attver=26049976);
-ALTER TABLE ONLY public.starburst_announcement_views ALTER COLUMN created_at SET (pg_attver=26049976);
-ALTER TABLE ONLY public.starburst_announcement_views ALTER COLUMN updated_at SET (pg_attver=26049976);
 
 
 --
@@ -3640,15 +3001,6 @@ CREATE TABLE public.starburst_announcements (
     updated_at timestamp without time zone NOT NULL,
     category text
 );
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN id SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN title SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN body SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN start_delivering_at SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN stop_delivering_at SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN limit_to_users SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN created_at SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN updated_at SET (pg_attver=26061152);
-ALTER TABLE ONLY public.starburst_announcements ALTER COLUMN category SET (pg_attver=26061152);
 
 
 --
@@ -3681,11 +3033,6 @@ CREATE TABLE public.team_sections (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.team_sections ALTER COLUMN id SET (pg_attver=26079112);
-ALTER TABLE ONLY public.team_sections ALTER COLUMN team_id SET (pg_attver=26079112);
-ALTER TABLE ONLY public.team_sections ALTER COLUMN section_id SET (pg_attver=26079112);
-ALTER TABLE ONLY public.team_sections ALTER COLUMN created_at SET (pg_attver=26079112);
-ALTER TABLE ONLY public.team_sections ALTER COLUMN updated_at SET (pg_attver=26079112);
 
 
 --
@@ -3718,11 +3065,6 @@ CREATE TABLE public.teams (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.teams ALTER COLUMN id SET (pg_attver=26089280);
-ALTER TABLE ONLY public.teams ALTER COLUMN club_id SET (pg_attver=26089280);
-ALTER TABLE ONLY public.teams ALTER COLUMN name SET (pg_attver=26089280);
-ALTER TABLE ONLY public.teams ALTER COLUMN created_at SET (pg_attver=26089280);
-ALTER TABLE ONLY public.teams ALTER COLUMN updated_at SET (pg_attver=26089280);
 
 
 --
@@ -3754,10 +3096,6 @@ CREATE TABLE public.training_invitations (
     created_at timestamp without time zone,
     updated_at timestamp without time zone
 );
-ALTER TABLE ONLY public.training_invitations ALTER COLUMN id SET (pg_attver=26099440);
-ALTER TABLE ONLY public.training_invitations ALTER COLUMN training_id SET (pg_attver=26099440);
-ALTER TABLE ONLY public.training_invitations ALTER COLUMN created_at SET (pg_attver=26099440);
-ALTER TABLE ONLY public.training_invitations ALTER COLUMN updated_at SET (pg_attver=26099440);
 
 
 --
@@ -3792,13 +3130,6 @@ CREATE TABLE public.training_presences (
     updated_at timestamp without time zone,
     presence_validated boolean
 );
-ALTER TABLE ONLY public.training_presences ALTER COLUMN id SET (pg_attver=26109256);
-ALTER TABLE ONLY public.training_presences ALTER COLUMN user_id SET (pg_attver=26109256);
-ALTER TABLE ONLY public.training_presences ALTER COLUMN training_id SET (pg_attver=26109256);
-ALTER TABLE ONLY public.training_presences ALTER COLUMN is_present SET (pg_attver=26109256);
-ALTER TABLE ONLY public.training_presences ALTER COLUMN created_at SET (pg_attver=26109256);
-ALTER TABLE ONLY public.training_presences ALTER COLUMN updated_at SET (pg_attver=26109256);
-ALTER TABLE ONLY public.training_presences ALTER COLUMN presence_validated SET (pg_attver=26109256);
 
 
 --
@@ -3835,15 +3166,6 @@ CREATE TABLE public.trainings (
     updated_at timestamp without time zone,
     max_capacity integer
 );
-ALTER TABLE ONLY public.trainings ALTER COLUMN id SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN start_datetime SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN end_datetime SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN location_id SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN cancelled SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN cancel_reason SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN created_at SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN updated_at SET (pg_attver=26120072);
-ALTER TABLE ONLY public.trainings ALTER COLUMN max_capacity SET (pg_attver=26120072);
 
 
 --
@@ -3884,19 +3206,6 @@ CREATE TABLE public.user_championship_stats (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN id SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN user_id SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN championship_id SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN match_played SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN goals SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN saves SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN goal_average SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN save_average SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN player_id SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN first_name SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN last_name SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN created_at SET (pg_attver=26140184);
-ALTER TABLE ONLY public.user_championship_stats ALTER COLUMN updated_at SET (pg_attver=26140184);
 
 
 --
@@ -3931,13 +3240,6 @@ CREATE TABLE public.user_channel_messages (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.user_channel_messages ALTER COLUMN id SET (pg_attver=26160440);
-ALTER TABLE ONLY public.user_channel_messages ALTER COLUMN user_id SET (pg_attver=26160440);
-ALTER TABLE ONLY public.user_channel_messages ALTER COLUMN channel_id SET (pg_attver=26160440);
-ALTER TABLE ONLY public.user_channel_messages ALTER COLUMN message_id SET (pg_attver=26160440);
-ALTER TABLE ONLY public.user_channel_messages ALTER COLUMN read SET (pg_attver=26160440);
-ALTER TABLE ONLY public.user_channel_messages ALTER COLUMN created_at SET (pg_attver=26160440);
-ALTER TABLE ONLY public.user_channel_messages ALTER COLUMN updated_at SET (pg_attver=26160440);
 
 
 --
@@ -3972,13 +3274,6 @@ CREATE TABLE public.user_contact_emails (
     updated_at timestamp(6) without time zone NOT NULL,
     last_link_sent_at timestamp(6) without time zone
 );
-ALTER TABLE ONLY public.user_contact_emails ALTER COLUMN id SET (pg_attver=26172080);
-ALTER TABLE ONLY public.user_contact_emails ALTER COLUMN user_id SET (pg_attver=26172080);
-ALTER TABLE ONLY public.user_contact_emails ALTER COLUMN email SET (pg_attver=26172080);
-ALTER TABLE ONLY public.user_contact_emails ALTER COLUMN label SET (pg_attver=26172080);
-ALTER TABLE ONLY public.user_contact_emails ALTER COLUMN created_at SET (pg_attver=26172080);
-ALTER TABLE ONLY public.user_contact_emails ALTER COLUMN updated_at SET (pg_attver=26172080);
-ALTER TABLE ONLY public.user_contact_emails ALTER COLUMN last_link_sent_at SET (pg_attver=26172080);
 
 
 --
@@ -4035,35 +3330,6 @@ CREATE TABLE public.users (
     new_design boolean DEFAULT false NOT NULL,
     last_announcement_seen_at timestamp(6) without time zone
 );
-ALTER TABLE ONLY public.users ALTER COLUMN id SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN email SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN encrypted_password SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN reset_password_token SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN reset_password_sent_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN remember_created_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN sign_in_count SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN current_sign_in_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN last_sign_in_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN current_sign_in_ip SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN last_sign_in_ip SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN created_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN updated_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN first_name SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN last_name SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN nickname SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN phone_number SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN authentication_token SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invitation_token SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invitation_created_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invitation_sent_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invitation_accepted_at SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invitation_limit SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invited_by_id SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invited_by_type SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN invitations_count SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN super_admin SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN new_design SET (pg_attver=26194280);
-ALTER TABLE ONLY public.users ALTER COLUMN last_announcement_seen_at SET (pg_attver=26194280);
 
 
 --
@@ -4098,13 +3364,6 @@ CREATE TABLE public.webpush_subscriptions (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
-ALTER TABLE ONLY public.webpush_subscriptions ALTER COLUMN id SET (pg_attver=26227192);
-ALTER TABLE ONLY public.webpush_subscriptions ALTER COLUMN endpoint SET (pg_attver=26227192);
-ALTER TABLE ONLY public.webpush_subscriptions ALTER COLUMN p256dh_key SET (pg_attver=26227192);
-ALTER TABLE ONLY public.webpush_subscriptions ALTER COLUMN auth_key SET (pg_attver=26227192);
-ALTER TABLE ONLY public.webpush_subscriptions ALTER COLUMN user_id SET (pg_attver=26227192);
-ALTER TABLE ONLY public.webpush_subscriptions ALTER COLUMN created_at SET (pg_attver=26227192);
-ALTER TABLE ONLY public.webpush_subscriptions ALTER COLUMN updated_at SET (pg_attver=26227192);
 
 
 --
@@ -6067,31 +5326,38 @@ CREATE INDEX index_math_trainer_fights_on_user_id ON public.math_trainer_fights 
 
 
 --
--- Name: index_math_trainer_index_users_on_confirmation_token; Type: INDEX; Schema: public; Owner: -
+-- Name: index_math_trainer_time_sessions_on_user_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_math_trainer_index_users_on_confirmation_token ON public.math_trainer_users USING btree (confirmation_token);
-
-
---
--- Name: index_math_trainer_index_users_on_email; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_math_trainer_index_users_on_email ON public.math_trainer_users USING btree (email);
+CREATE INDEX index_math_trainer_time_sessions_on_user_id ON public.math_trainer_time_sessions USING btree (user_id);
 
 
 --
--- Name: index_math_trainer_index_users_on_reset_password_token; Type: INDEX; Schema: public; Owner: -
+-- Name: index_math_trainer_users_on_confirmation_token; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_math_trainer_index_users_on_reset_password_token ON public.math_trainer_users USING btree (reset_password_token);
+CREATE UNIQUE INDEX index_math_trainer_users_on_confirmation_token ON public.math_trainer_users USING btree (confirmation_token);
 
 
 --
--- Name: index_math_trainer_index_users_on_uuid; Type: INDEX; Schema: public; Owner: -
+-- Name: index_math_trainer_users_on_email; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_math_trainer_index_users_on_uuid ON public.math_trainer_users USING btree (uuid);
+CREATE UNIQUE INDEX index_math_trainer_users_on_email ON public.math_trainer_users USING btree (email);
+
+
+--
+-- Name: index_math_trainer_users_on_reset_password_token; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_math_trainer_users_on_reset_password_token ON public.math_trainer_users USING btree (reset_password_token);
+
+
+--
+-- Name: index_math_trainer_users_on_uuid; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_math_trainer_users_on_uuid ON public.math_trainer_users USING btree (uuid);
 
 
 --
@@ -6711,13 +5977,6 @@ CREATE INDEX index_teams_on_club_id ON public.teams USING btree (club_id);
 
 
 --
--- Name: index_time_sessions_on_user_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_time_sessions_on_user_id ON public.math_trainer_time_sessions USING btree (user_id);
-
-
---
 -- Name: index_training_invitations_on_training_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -6935,6 +6194,14 @@ ALTER TABLE ONLY public.group_memberships
 
 ALTER TABLE ONLY public.club_documents
     ADD CONSTRAINT fk_rails_14e1e9aee8 FOREIGN KEY (uploaded_by_id) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
+-- Name: math_trainer_card_session_problems fk_rails_1a68b9ce67; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.math_trainer_card_session_problems
+    ADD CONSTRAINT fk_rails_1a68b9ce67 FOREIGN KEY (card_session_id) REFERENCES public.math_trainer_card_sessions(id);
 
 
 --
@@ -7266,19 +6533,19 @@ ALTER TABLE ONLY public.match_invitations
 
 
 --
+-- Name: math_trainer_card_session_problems fk_rails_b6486247b0; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.math_trainer_card_session_problems
+    ADD CONSTRAINT fk_rails_b6486247b0 FOREIGN KEY (problem_id) REFERENCES public.math_trainer_problems(id);
+
+
+--
 -- Name: math_trainer_fights fk_rails_b854315c26; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.math_trainer_fights
     ADD CONSTRAINT fk_rails_b854315c26 FOREIGN KEY (user_id) REFERENCES public.math_trainer_users(id);
-
-
---
--- Name: math_trainer_card_session_problems fk_rails_b8ca7ca137; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.math_trainer_card_session_problems
-    ADD CONSTRAINT fk_rails_b8ca7ca137 FOREIGN KEY (problem_id) REFERENCES public.math_trainer_problems(id);
 
 
 --
@@ -7439,14 +6706,6 @@ ALTER TABLE ONLY public.math_trainer_card_sessions
 
 ALTER TABLE ONLY public.channels
     ADD CONSTRAINT fk_rails_f6471a0a6e FOREIGN KEY (section_id) REFERENCES public.sections(id);
-
-
---
--- Name: math_trainer_card_session_problems fk_rails_f73c9568f8; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.math_trainer_card_session_problems
-    ADD CONSTRAINT fk_rails_f73c9568f8 FOREIGN KEY (card_session_id) REFERENCES public.math_trainer_card_sessions(id);
 
 
 --

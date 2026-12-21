@@ -5,7 +5,7 @@ eyebrow: Paris 19e · Fondé en 1978
 stats:
   - value: "1978"
     label: Année de fondation
-  - value: "11"
+  - value: "13"
     label: Équipes
   - value: "230"
     label: Licencié·es

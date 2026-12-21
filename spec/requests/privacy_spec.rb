@@ -15,6 +15,12 @@ describe 'Privacy (RGPD)' do
     expect(response.body).to include('admin@martigua.org')
   end
 
+  it 'shows the terms of sale page to anonymous visitors' do
+    get terms_path
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include('Droit de rétractation', privacy_path)
+  end
+
   it 'lets a member delete their own account and its data' do
     create(:absence, user:)
     sign_in user, scope: :user

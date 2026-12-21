@@ -17,3 +17,7 @@ production:
     command: "User.anonymize_inactive!"
     schedule: "0 4 1 * *"
     description: 'RGPD : anonymise les comptes sans inscription ni connexion depuis 3 ans'
+  purge_old_contact_messages:
+    command: "ContactMessage.where(created_at: ...1.year.ago).delete_all"
+    schedule: "30 4 1 * *"
+    description: 'RGPD : supprime les messages du formulaire de contact de plus de 1 an'

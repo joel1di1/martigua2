@@ -1,0 +1,45 @@
+- h2_class = 'mt-8 text-lg font-semibold text-gray-900'
+- link_class = 'text-indigo-600 hover:text-indigo-500'
+
+div class="mx-auto max-w-3xl pb-16 text-sm/6 text-gray-700 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5"
+  h1 class="text-2xl font-bold text-gray-900" Conditions générales de vente
+
+  h2 class=h2_class Vendeur
+  p
+    | Les articles de la boutique sont vendus par l'association Martigua Sports Culture Loisirs (loi 1901), 27 rue Riquet, 75019 Paris, n° RNA [à compléter]. Contact : 
+    = mail_to 'admin@martigua.org', nil, class: link_class
+    | .
+
+  h2 class=h2_class Articles et prix
+  p
+    | Les articles sont décrits et photographiés sur chaque fiche produit. Les prix sont indiqués en euros, toutes taxes comprises. L'association n'est pas assujettie à la TVA [à vérifier]. Le prix applicable est celui affiché au moment de la commande.
+
+  h2 class=h2_class Commande et paiement
+  p
+    | La commande est validée au paiement. Le paiement se fait par carte bancaire sur la plateforme sécurisée HelloAsso ; le club n'a jamais accès à vos données bancaires. Un email de confirmation est envoyé à l'adresse indiquée.
+
+  h2 class=h2_class Retrait
+  p
+    | Il n'y a pas de livraison : les articles sont à retirer au gymnase, auprès du club. Le club vous prévient quand ils sont prêts.
+
+  h2 class=h2_class Droit de rétractation
+  p
+    | Vous disposez de 14 jours après le retrait pour vous rétracter, sans avoir à vous justifier, en écrivant à 
+    = mail_to 'admin@martigua.org', nil, class: link_class
+    | . L'article doit être rendu au club non porté et dans son état d'origine ; vous êtes remboursé sous 14 jours par le même moyen de paiement.
+  p
+    | Ce droit ne s'applique pas aux articles personnalisés (nom, numéro, flocage), conformément à l'article L221-28 du Code de la consommation.
+
+  h2 class=h2_class Garanties
+  p
+    | Les articles bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil). En cas de défaut, contactez le club.
+
+  h2 class=h2_class Données personnelles
+  p
+    | Les données nécessaires à la commande sont traitées comme décrit dans la page 
+    = link_to 'Mentions légales et confidentialité', privacy_path, class: link_class
+    | .
+
+  h2 class=h2_class Litiges
+  p
+    | En cas de désaccord, contactez d'abord le club pour trouver une solution amiable. Vous pouvez aussi recourir gratuitement au médiateur de la consommation : [à compléter]. Ces conditions sont soumises au droit français.

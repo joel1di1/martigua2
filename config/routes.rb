@@ -124,6 +124,7 @@ Rails.application.routes.draw do
 
   root to: 'visitors#index'
   get 'confidentialite' => 'visitors#privacy', as: :privacy
+  get 'cgv' => 'visitors#terms', as: :terms
   get 'boutique' => 'shop#index', as: :shop
   get 'boutique/:slug' => 'shop#show', as: :shop_product
   resource :cart, path: 'panier', only: %i[show] do

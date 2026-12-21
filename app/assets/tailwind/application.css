@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Self-hosted (rsms.me/inter) so visitors' IPs are not sent to Google Fonts. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/InterVariable.woff2") format("woff2");
+}
+
 @theme {
   --color-martigua: #FFB800;
   --color-martigua-hover: #E0A200;

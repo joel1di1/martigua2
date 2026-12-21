@@ -59,6 +59,10 @@ section class="min-h-screen bg-[#F4F4F1] text-neutral-900 pt-28 pb-24 px-6 lg:px
 
           = f.submit 'Payer avec HelloAsso →', class: 'mt-2 w-full rounded-md bg-martigua py-4 text-sm font-extrabold tracking-wider uppercase text-martigua-dark hover:bg-martigua-hover transition-colors cursor-pointer'
           p class="text-xs text-neutral-500 text-center" Paiement 100 % sécurisé par carte bancaire via HelloAsso (retrait au gymnase).
+          p class="text-xs text-neutral-500 text-center"
+            | En payant, vous acceptez les 
+            = link_to 'conditions générales de vente', terms_path, class: 'underline hover:text-martigua-ink'
+            | .
     - else
       div class="rounded-2xl border border-dashed border-[#D6D6CF] bg-white p-12 text-center"
         p class="text-neutral-600 mb-5" Votre panier est vide.

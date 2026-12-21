@@ -22,6 +22,8 @@ class VisitorsController < ApplicationController
 
   def privacy; end
 
+  def terms; end
+
   private
 
   def visitors_layout

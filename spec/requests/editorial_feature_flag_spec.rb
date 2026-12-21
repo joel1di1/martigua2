@@ -18,7 +18,7 @@ RSpec.describe 'Editorial feature flag' do
     get '/'
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("C'est bon")
+    expect(response.body).to include('Le site des joueurs de Martigua')
   end
 
   it 'redirects regular signed-in users to their section when flag is off' do
@@ -50,6 +50,6 @@ RSpec.describe 'Editorial feature flag' do
     expect(response.body).to include('MARTIGUA')
 
     get '/', params: { editorial_preview: 'off' }
-    expect(response.body).to include("C'est bon")
+    expect(response.body).to include('Le site des joueurs de Martigua')
   end
 end

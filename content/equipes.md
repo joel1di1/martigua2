@@ -25,7 +25,7 @@ teams:
     image: editorial/equipes/u18.jpg
   - name: Catégorie U15
     description: Formation 14–16 ans
-    badge: Mixte
+    badge: Garçons
     emoji: "🤾"
     image: editorial/equipes/u15.jpg
   - name: Catégories U13

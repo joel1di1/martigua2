@@ -34,6 +34,10 @@ RSpec.describe 'Visitors' do
         expect(response.body).to match(/Seniors M1.*Seniors M2.*Seniors F1.*Seniors F2/m)
       end
 
+      it 'labels the U15 team as Garçons' do
+        expect(response.body).to match(%r{Catégorie U15(?:(?!</article>).)*Garçons}m)
+      end
+
       it 'renders the Instagram button with gradient styling and icon' do
         expect(response.body).to include('href="https://www.instagram.com/martiguahandball/"')
         expect(response.body).to include('bg-linear-to-tr')

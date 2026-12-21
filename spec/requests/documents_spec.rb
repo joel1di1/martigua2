@@ -63,6 +63,56 @@ RSpec.describe 'Documents' do
     end
   end
 
+  describe 'document visibility' do
+    let!(:members_doc) { ClubDocument.create!(title: 'Charte adhérents', file: upload_pdf) }
+    let!(:admins_doc) { ClubDocument.create!(title: 'CR Bureau', private: true, file: upload_pdf) }
+
+    def upload_pdf
+      Rack::Test::UploadedFile.new(
+        StringIO.new('%PDF-1.4 test content'),
+        'application/pdf',
+        original_filename: 'doc.pdf'
+      )
+    end
+
+    it 'defaults new documents to visible by members' do
+      expect(members_doc.private?).to be(false)
+    end
+
+    it 'hides admin-only documents from regular members in list, search and direct link' do
+      sign_in member, scope: :user
+
+      get documents_path
+      expect(response.body).to include('Charte adhérents')
+      expect(response.body).not_to include('CR Bureau')
+
+      get documents_path(q: 'Bureau')
+      expect(response.body).not_to include('CR Bureau')
+
+      get document_path(admins_doc)
+      expect(response).to redirect_to(documents_path)
+      expect(flash[:alert]).to be_present
+    end
+
+    it 'shows all documents with visibility badges to admins and lets them create/update visibility' do
+      sign_in com_user, scope: :user
+
+      get documents_path
+      expect(response.body).to include('Charte adhérents', 'CR Bureau', 'Admins uniquement', 'Adhérents')
+
+      get document_path(admins_doc)
+      expect(response).to have_http_status(:found)
+      expect(response.location).to include('/rails/active_storage/blobs/')
+
+      post documents_path, params: { club_document: { title: 'Budget prévisionnel', private: true, file: upload_pdf } }
+      created = ClubDocument.find_by!(title: 'Budget prévisionnel')
+      expect(created.private?).to be(true)
+
+      patch document_path(created), params: { club_document: { private: false } }
+      expect(created.reload.private?).to be(false)
+    end
+  end
+
   describe 'admin management' do
     it 'allows communication role to create folders, upload and delete documents' do
       sign_in com_user, scope: :user

@@ -21,6 +21,14 @@ RSpec.describe 'Visitors' do
           'Depuis 1978.'
         )
       end
+
+      it 'displays the updated 2026-2027 membership fees' do
+        expect(response.body).to include('188,50 €', '257 €', '270 €', 'À partir de')
+        expect(response.body).to include('Baby hand, U9, U11, U13', 'U15, U18', '/ saison – Senior')
+        expect(response.body).to include('1 ou 2 entraînements / semaine', 'Championnat 75/92')
+        expect(response.body).to include('Hors frais de mutation éventuels')
+        expect(response.body).not_to include('Maillot offert', 'Maillot fourni', 'Équipement complet')
+      end
     end
 
     context 'when signed in as a user with a section' do

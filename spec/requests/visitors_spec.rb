@@ -22,6 +22,13 @@ RSpec.describe 'Visitors' do
         )
       end
 
+      it 'renders the Instagram button with gradient styling and icon' do
+        expect(response.body).to include('href="https://www.instagram.com/martiguahandball/"')
+        expect(response.body).to include('bg-linear-to-tr')
+        expect(response.body).to include('text-white')
+        expect(response.body).to include('<svg')
+      end
+
       it 'displays the club phone number as a clickable tel link' do
         expect(response.body).to include('href="tel:0615222025"')
         expect(response.body).to include('06 15 22 20 25')

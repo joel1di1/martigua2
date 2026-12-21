@@ -12,6 +12,16 @@ RSpec.describe 'Visitors' do
       it { expect(response.body).to include('MARTIGUA') }
       it { expect(response.body).to include('Connexion') }
 
+      it 'displays the club hero presentation with line breaks' do
+        expect(response.body).to include(
+          "Dans le 19ème. En Jaune et Noir.<br />\n" \
+          "Des femmes, des hommes, des valeurs.<br />\n" \
+          "De Jaurès à Hautpoul.<br />\n" \
+          "Populaire, inclusif et solidaire.<br />\n" \
+          'Depuis 1978.'
+        )
+      end
+
       it 'displays the club phone number as a clickable tel link' do
         expect(response.body).to include('href="tel:0615222025"')
         expect(response.body).to include('06 15 22 20 25')

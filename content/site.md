@@ -5,7 +5,7 @@ eyebrow: Paris 19e · Fondé en 1978
 stats:
   - value: "1978"
     label: Année de fondation
-  - value: "11"
+  - value: "13"
     label: Équipes
   - value: "230"
     label: Licencié·es
@@ -29,4 +29,8 @@ socials:
   x: ""
 ---
 
-Depuis 1978, le Martigua SCL forme des joueurs et joueuses, crée des liens et porte les couleurs du 19e arrondissement sur tous les terrains. Rejoignez la famille jaune et noire.
+Dans le 19ème. En Jaune et Noir.<br>
+Des femmes, des hommes, des valeurs.<br>
+De Jaurès à Hautpoul.<br>
+Populaire, inclusif et solidaire.<br>
+Depuis 1978.

@@ -4,7 +4,7 @@ footnote: Hors frais de mutation éventuels
 plans:
   - category: École de handball
     price_prefix: À partir de
-    price: 188,50 €
+    price: 189 €
     period: / saison – Baby hand, U9, U11, U13
     features:
       - Licence FFHB incluse

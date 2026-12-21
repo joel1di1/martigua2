@@ -25,6 +25,18 @@ RSpec.describe 'Visitors' do
       it 'displays the four senior teams in order' do
         expect(response.body).to match(/Seniors M1.*Seniors M2.*Seniors F1.*Seniors F2/m)
       end
+
+      it 'renders the Instagram button with gradient styling and icon' do
+        expect(response.body).to include('href="https://www.instagram.com/martiguahandball/"')
+        expect(response.body).to include('bg-linear-to-tr')
+        expect(response.body).to include('text-white')
+        expect(response.body).to include('<svg')
+      end
+
+      it 'displays the club phone number as a clickable tel link' do
+        expect(response.body).to include('href="tel:0615222025"')
+        expect(response.body).to include('06 15 22 20 25')
+      end
     end
 
     context 'when signed in as a user with a section' do

@@ -11,6 +11,11 @@ RSpec.describe 'Visitors' do
       it { expect(response).to render_template('index') }
       it { expect(response.body).to include('MARTIGUA') }
       it { expect(response.body).to include('Connexion') }
+
+      it 'displays the club phone number as a clickable tel link' do
+        expect(response.body).to include('href="tel:0615222025"')
+        expect(response.body).to include('06 15 22 20 25')
+      end
     end
 
     context 'when signed in as a user with a section' do

@@ -16,7 +16,7 @@ contact:
     - Martigua SCL
     - 27 Rue de Crimée, 75019 Paris
   email: martiguascl@gmail.com
-  phone: "+33 7 XX XX XX XX"
+  phone: "06 15 22 20 25"
   subjects:
     - Inscription au club
     - Renseignements tarifs

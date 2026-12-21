@@ -11,6 +11,13 @@ RSpec.describe 'Visitors' do
       it { expect(response).to render_template('index') }
       it { expect(response.body).to include('MARTIGUA') }
       it { expect(response.body).to include('Connexion') }
+
+      it 'renders the Instagram button with gradient styling and icon' do
+        expect(response.body).to include('href="https://www.instagram.com/martiguahandball/"')
+        expect(response.body).to include('bg-linear-to-tr')
+        expect(response.body).to include('text-white')
+        expect(response.body).to include('<svg')
+      end
     end
 
     context 'when signed in as a user with a section' do

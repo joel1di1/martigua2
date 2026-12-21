@@ -21,6 +21,13 @@ RSpec.describe 'Visitors' do
           'Depuis 1978.'
         )
       end
+
+      it 'renders the Instagram button with gradient styling and icon' do
+        expect(response.body).to include('href="https://www.instagram.com/martiguahandball/"')
+        expect(response.body).to include('bg-linear-to-tr')
+        expect(response.body).to include('text-white')
+        expect(response.body).to include('<svg')
+      end
     end
 
     context 'when signed in as a user with a section' do

@@ -21,12 +21,10 @@ teams:
     description: Formation 16–18 ans
     badge: Garçons
     emoji: "🤾"
-    image: editorial/equipes/u18.jpg
   - name: Catégorie U15
     description: Formation 14–16 ans
     badge: Garçons
     emoji: "🤾"
-    image: editorial/equipes/u15.jpg
   - name: Catégories U13
     description: Apprentissage 11–13 ans
     badge: Garçons

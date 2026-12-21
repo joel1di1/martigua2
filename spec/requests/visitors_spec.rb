@@ -68,6 +68,12 @@ RSpec.describe 'Visitors' do
         expect(response.body).to include('06 15 22 20 25')
       end
 
+      it 'uses the handball icon on dark background for U18 and U15 instead of photos' do
+        expect(response.body).not_to include('editorial/equipes/u18', 'editorial/equipes/u15')
+        expect(response.body).to match(%r{bg-martigua-dark[^>]*>🤾</div>(?:(?!</article>).)*Catégories U18}m)
+        expect(response.body).to match(%r{bg-martigua-dark[^>]*>🤾</div>(?:(?!</article>).)*Catégorie U15}m)
+      end
+
       it 'includes SCL in the club name across title, navbar, footer and teams intro' do
         expect(response.body).to include('<title>Martigua SCL Handball – Paris 19e</title>')
         expect(response.body).to include('Martigua SCL<br />Handball')

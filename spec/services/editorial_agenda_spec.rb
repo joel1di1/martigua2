@@ -52,22 +52,31 @@ RSpec.describe EditorialAgenda do
       expect(items.map(&:title).uniq).to eq(['Martigua 1H vs Pantin HC'])
     end
 
-    it 'sorts by day then time, with unknown times last, and includes weekend events' do
+    it 'mixes weekend matches with upcoming events sorted by date, matches without time closing their weekend' do
       create_match(nil)
       create_match(Time.zone.local(2027, 1, 17, 11))
       create_match(Time.zone.local(2027, 1, 16, 18))
       create(:club_event, title: 'Soirée', starts_at: Time.zone.local(2027, 1, 16, 20))
-      create(:club_event, title: 'Plus tard', starts_at: Time.zone.local(2027, 1, 23, 20))
+      create(:club_event, title: 'Plus tard', starts_at: Time.zone.local(2027, 2, 6, 20))
+      create(:club_event, title: 'Passé', starts_at: Time.zone.local(2027, 1, 10, 20))
 
       _, items = weekend_items
 
       expect(items.map { |item| [item.kind, item.starts_at] }).to eq(
         [[:match, Time.zone.local(2027, 1, 16, 18)], [:event, Time.zone.local(2027, 1, 16, 20)],
-         [:match, Time.zone.local(2027, 1, 17, 11)], [:match, nil]]
+         [:match, Time.zone.local(2027, 1, 17, 11)], [:match, nil], [:event, Time.zone.local(2027, 2, 6, 20)]]
       )
     end
 
-    it 'skips to the next weekend with matches when the weekend has neither matches nor events' do
+    it 'limits upcoming events to 8' do
+      9.times { |i| create(:club_event, starts_at: Time.zone.local(2027, 2, 1 + i, 20)) }
+
+      _, items = weekend_items
+
+      expect(items.size).to eq(8)
+    end
+
+    it 'skips to the next weekend with matches when the weekend has none' do
       later_day = create(:day, period_start_date: Date.new(2027, 1, 30), period_end_date: Date.new(2027, 1, 31))
       create_match(Time.zone.local(2027, 1, 20, 20), match_day: later_day) # weekday match, ignored
       create_match(Time.zone.local(2027, 1, 31, 15), match_day: later_day)
@@ -78,14 +87,14 @@ RSpec.describe EditorialAgenda do
       expect(items.map(&:starts_at)).to eq([Time.zone.local(2027, 1, 31, 15)])
     end
 
-    it 'stays on a weekend that only has club events' do
+    it 'skips a weekend without matches even if it has club events' do
       create(:club_event, title: 'AG', starts_at: Time.zone.local(2027, 1, 17, 10))
       create_match(Time.zone.local(2027, 1, 23, 14))
 
       chosen_saturday, items = weekend_items
 
-      expect(chosen_saturday).to eq(saturday)
-      expect(items.map(&:title)).to eq(['AG'])
+      expect(chosen_saturday).to eq(Date.new(2027, 1, 23))
+      expect(items.map(&:kind)).to eq(%i[event match])
     end
 
     it 'keeps the current weekend, empty, when no future match exists' do

@@ -10,10 +10,10 @@ RSpec.describe 'ClubEvents & ClubAnnouncements' do
   end
 
   describe 'ClubEvents' do
-    it 'displays the weekend club events in the public homepage agenda' do
+    it 'displays upcoming club events in the public homepage agenda' do
       Timecop.freeze(Time.zone.local(2027, 1, 13, 10)) do
         create(:club_event, title: 'Forum des assos 19e', category: 'Forum des assos',
-                            starts_at: Time.zone.local(2027, 1, 16, 14))
+                            starts_at: Time.zone.local(2027, 2, 20, 14))
 
         get '/'
       end

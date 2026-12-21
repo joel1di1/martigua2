@@ -4,24 +4,24 @@ class EditorialAgenda
   Item = Struct.new(:kind, :starts_at, :title, :subtitle, :badge, keyword_init: true)
   CALCULATED_DATE_SQL = 'COALESCE(start_datetime, days.period_start_date)'
 
-  # Returns [saturday, items] for the weekend to display: the current/upcoming one,
-  # or the next weekend with matches when it has neither matches nor events.
-  def self.weekend_items(club: main_club)
+  # Returns [saturday, items]: the matches of the current/upcoming weekend (or of the next
+  # weekend with matches when it has none) mixed with the upcoming club events.
+  def self.weekend_items(club: main_club, events_limit: 8)
     saturday = saturday_for(Time.zone.today)
     matches = weekend_matches(saturday, club:).to_a
-    events = weekend_events(saturday).to_a
-
-    if matches.empty? && events.empty?
+    if matches.empty?
       next_saturday = next_weekend_with_matches(saturday, club:)
       if next_saturday
         saturday = next_saturday
         matches = weekend_matches(saturday, club:).to_a
-        events = weekend_events(saturday).to_a
       end
     end
 
-    items = matches.map { |match| build_match_item(match) } + events.map { |event| build_event_item(event) }
-    [saturday, items.sort_by { |item| item.starts_at ? [0, item.starts_at] : [1, Time.zone.at(0)] }]
+    items = matches.map { |match| build_match_item(match) }
+    items += ClubEvent.upcoming.limit(events_limit).map { |event| build_event_item(event) }
+    # Matches without a time close their weekend.
+    weekend_end = weekend_range(saturday).end
+    [saturday, items.sort_by { |item| item.starts_at ? [item.starts_at, 0] : [weekend_end, 1] }]
   end
 
   def self.saturday_for(date)
@@ -44,10 +44,6 @@ class EditorialAgenda
   def self.weekend_matches(saturday, club: main_club)
     range = weekend_range(saturday)
     club_matches(club).where("#{CALCULATED_DATE_SQL} BETWEEN ? AND ?", range.begin, range.end)
-  end
-
-  def self.weekend_events(saturday)
-    ClubEvent.where(starts_at: weekend_range(saturday))
   end
 
   def self.next_weekend_with_matches(saturday, club:)

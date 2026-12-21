@@ -12,7 +12,7 @@ section id="equipes" class="bg-[#F4F4F1] text-neutral-900 py-20 lg:py-24 px-6 lg
           - if team['image'].present?
             = image_tag team['image'], alt: team['name'], class: 'h-44 w-full object-cover border-b-[3px] border-martigua', loading: 'lazy'
           - else
-            div class="h-32 w-full bg-martigua-dark border-b-[3px] border-martigua flex items-center justify-center text-5xl"
+            div class="h-44 w-full bg-martigua-dark border-b-[3px] border-martigua flex items-center justify-center text-5xl"
               = team['emoji'].presence || '🤾'
           div class="flex flex-1 flex-col p-6 text-center"
             h3 class="font-display text-xl text-neutral-900 mb-1" = team['name']

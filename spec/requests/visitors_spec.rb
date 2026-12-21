@@ -74,6 +74,11 @@ RSpec.describe 'Visitors' do
         expect(response.body).to include('Martigua SCL Handball</h2>')
         expect(response.body).to include('le Martigua SCL accueille tout le monde')
       end
+
+      it 'displays the updated club address in Contact' do
+        expect(response.body).to include('27 rue Riquet, 75019 Paris')
+        expect(response.body).not_to include('27 Rue de Crimée')
+      end
     end
 
     context 'when signed in as a user with a section' do

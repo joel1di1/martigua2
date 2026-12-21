@@ -42,4 +42,4 @@ teams:
     emoji: "🤝"
 ---
 
-De la plus jeune débutante au plus expérimenté, le Martigua handball accueille tout le monde. Un club inclusif, ouvert à toutes et à tous.
+De la plus jeune débutante au plus expérimenté, le Martigua SCL accueille tout le monde. Un club inclusif, ouvert à toutes et à tous.

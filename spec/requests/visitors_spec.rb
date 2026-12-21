@@ -21,6 +21,13 @@ RSpec.describe 'Visitors' do
           'Depuis 1978.'
         )
       end
+
+      it 'includes SCL in the club name across title, navbar, footer and teams intro' do
+        expect(response.body).to include('<title>Martigua SCL Handball – Paris 19e</title>')
+        expect(response.body).to include('Martigua SCL<br />Handball')
+        expect(response.body).to include('Martigua SCL Handball</h2>')
+        expect(response.body).to include('le Martigua SCL accueille tout le monde')
+      end
     end
 
     context 'when signed in as a user with a section' do

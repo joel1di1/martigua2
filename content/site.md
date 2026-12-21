@@ -2,7 +2,6 @@
 club_name: Martigua Handball
 subtitle: Martigua Sports Culture Loisirs
 eyebrow: Paris 19e · Fondé en 1978
-hero_video: https://assets.mixkit.co/videos/44464/44464-720.mp4
 stats:
   - value: "1978"
     label: Année de fondation

@@ -13,11 +13,18 @@ RSpec.describe 'Visitors' do
       it { expect(response.body).to include('Connexion') }
 
       it 'displays the updated 2026-2027 membership fees' do
-        expect(response.body).to include('188,50 €', '257 €', '270 €', 'À partir de')
+        expect(response.body).to include('189 €', '257 €', '270 €', 'À partir de')
+        expect(response.body).not_to include('188,50 €')
         expect(response.body).to include('Baby hand, U9, U11, U13', 'U15, U18', '/ saison – Senior')
         expect(response.body).to include('1 ou 2 entraînements / semaine', 'Championnat 75/92')
         expect(response.body).to include('Hors frais de mutation éventuels')
         expect(response.body).not_to include('Maillot offert', 'Maillot fourni', 'Équipement complet')
+      end
+
+      it 'displays the president initials VT on club yellow instead of a photo' do
+        expect(response.body).not_to include('vincent-travailleur')
+        expect(response.body).to include('background-color: var(--color-martigua)')
+        expect(response.body).to include('>VT<')
       end
 
       it 'displays the club hero presentation with line breaks' do
@@ -30,8 +37,18 @@ RSpec.describe 'Visitors' do
         )
       end
 
+      it 'displays the four real club partners with grayscale hover effect' do
+        expect(response.body).to include('L&#39;Alliance', 'TDTF', 'Leetchi', 'Outsiders Handball')
+        expect(response.body).to include('grayscale opacity-75 group-hover:grayscale-0')
+        expect(response.body).not_to include('Le Comptoir du Canal', 'Atelier 19', 'Crimée Santé')
+      end
+
       it 'displays the four senior teams in order' do
         expect(response.body).to match(/Seniors M1.*Seniors M2.*Seniors F1.*Seniors F2/m)
+      end
+
+      it 'labels the U15 team as Garçons' do
+        expect(response.body).to match(%r{Catégorie U15(?:(?!</article>).)*Garçons}m)
       end
 
       it 'renders the Instagram button with gradient styling and icon' do
@@ -39,6 +56,11 @@ RSpec.describe 'Visitors' do
         expect(response.body).to include('bg-linear-to-tr')
         expect(response.body).to include('text-white')
         expect(response.body).to include('<svg')
+      end
+
+      it 'uses the medal icon on dark background for Seniors M2 instead of a photo' do
+        expect(response.body).not_to include('seniors-m')
+        expect(response.body).to match(%r{bg-martigua-dark[^>]*>🏅</div>(?:(?!</article>).)*Seniors M2}m)
       end
 
       it 'displays the club phone number as a clickable tel link' do
@@ -57,6 +79,11 @@ RSpec.describe 'Visitors' do
         expect(response.body).to include('Martigua SCL<br />Handball')
         expect(response.body).to include('Martigua SCL Handball</h2>')
         expect(response.body).to include('le Martigua SCL accueille tout le monde')
+      end
+
+      it 'displays the updated club address in Contact' do
+        expect(response.body).to include('27 rue Riquet, 75019 Paris')
+        expect(response.body).not_to include('27 Rue de Crimée')
       end
     end
 

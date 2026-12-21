@@ -14,7 +14,7 @@ stats:
 contact:
   address:
     - Martigua SCL
-    - 27 Rue de Crimée, 75019 Paris
+    - 27 rue Riquet, 75019 Paris
   email: martiguascl@gmail.com
   phone: "06 15 22 20 25"
   subjects:

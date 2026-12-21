@@ -6,7 +6,6 @@ members:
     last_name: Travailleur
     description: À la tête du club depuis 2015, il porte la vision du Martigua SCL avec passion.
     president: true
-    image: editorial/bureau/vincent-travailleur.jpg
   - role: Vice-Président
     first_name: Adrien
     last_name: Regne

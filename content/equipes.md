@@ -9,7 +9,6 @@ teams:
     description: Division 2 Territoriale 92-75
     badge: Hommes
     emoji: "🏅"
-    image: editorial/equipes/seniors-m.jpg
   - name: Seniors F1
     description: Division 1 Territoriale 92-75
     badge: Femmes
@@ -24,7 +23,7 @@ teams:
     emoji: "🤾"
   - name: Catégorie U15
     description: Formation 14–16 ans
-    badge: Mixte
+    badge: Garçons
     emoji: "🤾"
   - name: Catégories U13
     description: Apprentissage 11–13 ans

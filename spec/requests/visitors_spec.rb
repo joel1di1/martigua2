@@ -41,6 +41,11 @@ RSpec.describe 'Visitors' do
         expect(response.body).to include('<svg')
       end
 
+      it 'uses the medal icon on dark background for Seniors M2 instead of a photo' do
+        expect(response.body).not_to include('seniors-m')
+        expect(response.body).to match(%r{bg-martigua-dark[^>]*>🏅</div>(?:(?!</article>).)*Seniors M2}m)
+      end
+
       it 'displays the club phone number as a clickable tel link' do
         expect(response.body).to include('href="tel:0615222025"')
         expect(response.body).to include('06 15 22 20 25')

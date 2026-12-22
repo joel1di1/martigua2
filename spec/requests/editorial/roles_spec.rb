@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Editorial::Roles' do
-  let!(:club) { create(:club, name: 'Martigua SLC') }
+  let!(:club) { create(:club, name: 'Martigua SCL') }
   let(:super_admin) { create(:user, super_admin: true) }
   let(:com_user) do
     create(:user).tap { |u| ClubAdminRole.create!(club:, user: u, name: ClubAdminRole::COMMUNICATION) }

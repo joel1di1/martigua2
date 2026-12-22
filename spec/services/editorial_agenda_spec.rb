@@ -17,7 +17,7 @@ RSpec.describe EditorialAgenda do
   end
 
   describe '.weekend_items' do
-    let(:martigua) { create(:club, name: 'Martigua SLC') }
+    let(:martigua) { create(:club, name: 'Martigua SCL') }
     let(:other_club) { create(:club, name: 'Vertou HB') }
     let(:martigua_team) { create(:team, name: 'Martigua 1H', club: martigua) }
     let(:other_team) { create(:team, name: 'VHB 2', club: other_club) }

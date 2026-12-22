@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:14
+    image: postgres:16.15
     container_name: postgres_martigua2
     ports:
      - '127.0.0.1:54321:5432'

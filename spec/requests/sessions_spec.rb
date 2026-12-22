@@ -12,6 +12,15 @@ describe 'Sessions' do
     end
   end
 
+  describe 'GET new' do
+    it 'uses the club colours' do
+      get new_user_session_path
+
+      expect(response.body).to include('bg-black', 'bg-martigua', 'bg-[#FFFBE5]', 'Se souvenir de moi')
+      expect(response.body).not_to include('bg-indigo', 'text-indigo')
+    end
+  end
+
   describe 'POST create' do
     it 'signs a player in with the right password' do
       post_login(user.email, 'secret123')

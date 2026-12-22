@@ -37,10 +37,11 @@ RSpec.describe 'Visitors' do
         )
       end
 
-      it 'displays the four real club partners with grayscale hover effect' do
-        expect(response.body).to include('L&#39;Alliance', 'TDTF', 'Leetchi', 'Outsiders Handball')
+      it 'displays the club partners with grayscale hover effect' do
+        expect(response.body).to include('TDTF', 'Leetchi', 'Outsiders Handball', 'Paname Brewing Co', 'FFHandball',
+                                         'Comité de Paris de Handball (75)', 'Alliance 3', 'Mairie du 19e')
         expect(response.body).to include('grayscale opacity-75 group-hover:grayscale-0')
-        expect(response.body).not_to include('Le Comptoir du Canal', 'Atelier 19', 'Crimée Santé')
+        expect(response.body).not_to include('L&#39;Alliance', 'Le Comptoir du Canal', 'Atelier 19', 'Crimée Santé')
       end
 
       it 'displays the four senior teams in order' do

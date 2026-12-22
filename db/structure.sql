@@ -6732,6 +6732,7 @@ ALTER TABLE ONLY public.section_trainings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261222100000'),
 ('20261221232350'),
 ('20261221224037'),
 ('20261220120000'),
